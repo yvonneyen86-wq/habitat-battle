@@ -625,7 +625,7 @@ G | How many words do you know?
 # speak-write
 SP | A: What did you learn about animals? | B: I learned that {honeybees communicate by dancing}. | A: What else did you learn? | B: I learned that hippos bellow to defend their territory. | honeybees communicate by dancing / hippos bellow underwater / rabbits thump their back paws / rattlesnakes shake their rattles / wolves growl and show their teeth / parrots imitate words
 SW | {Dolphins} are communicative animals. {They} use sounds and movement. Everybody {likes} dolphins. | Write three sentences about an animal, and make sure each pronoun and verb matches its noun.
-## U9 (partial) | Journey Back in Time: Ancient Civilizations | What can we learn from ancient civilizations?
+## U9 (partial) | Journey Back in Time: Ancient Civilizations | What do different cultures give to the world?
 # learn
 C | What did the Mesopotamians invent five thousand years ago? | Five thousand years ago, the Mesopotamians invented a new type of sailboat.
 C | How did the people in Sumer tell a story? | They made pictures on clay tablets to tell a story.
@@ -698,7 +698,7 @@ G | Who did you see yesterday?
 # speak-write
 SP | A: What invention do you think is important? | B: I think the {compass} is a very important invention. | A: Who invented it? | B: It was invented a long time ago, and we still use it today. | compass / sailboat / paper / whiteboard / telephone / computer
 SW | {Madrid} ({the capital of Spain}) is a beautiful city. {Mr. Sonn} ({my math teacher}) lives near my house. | Write two sentences that use parentheses to give extra information.
-## U10 (partial) | Choco Choco Boom Boom! | What can we learn from ancient civilizations?
+## U10 (partial) | Choco Choco Boom Boom! | What do different cultures give to the world?
 # learn
 C | How did Akiko travel to Brussels? | Akiko traveled to Brussels, the capital of Belgium, by train.
 C | What did Akiko spot on the roof of the palace? | She spotted a black, yellow, and red flag on the roof.

@@ -132,4 +132,22 @@ for f in sorted(glob.glob(os.path.join(root, 'bank', 'OD*.txt')) + glob.glob(os.
         elif mode is None and cur: bad(f'{f}:{i}: line outside a # section')
     close_unit()
     print(os.path.basename(f), units, 'units,', lt, 'with Learning Time activities')
+# Big Questions as printed in the Oxford Discover Student Books (Scope and Sequence pages and the Big Question opener pages
+# in the teacher's Drive scans, checked 2026-11-29). One Big Question covers two units: BQ k = units 2k-1 and 2k.
+BIG_Q = {
+  'OD1': ['Who are your family and friends?', 'Where can we see colors?', 'Where do animals live?', 'How are seasons different?', 'How do numbers help us?', 'What do we need?', 'Where do we live?', 'How can we make music?', 'What are living things?'],
+  'OD2': ['How are animals different from one another?', 'How do things change?', 'How are things different now from long ago?', 'When do we use subtraction?', 'How do people get along with each other?', 'Why should we take care of the Earth?', 'How does music make us feel?', 'What makes things move?', 'How do we make art?'],
+  'OD3': ['How do people have fun?', 'Why do people move to new places?', 'Why do people write poems?', 'How do we measure time?', 'Where does energy come from?', 'How do people make music?', 'How do inventions change our lives?', 'Why do we need plants?', 'Why do we explore?'],
+  'OD4': ['Where are we in the universe?', 'How do we know what happened long ago?', 'Where does our food come from?', 'Why do we make art?', 'What is a city?', 'How do our bodies work?', 'What is the mass media?', "What can we learn from nature's power?", 'Why are biomes important?'],
+  'OD5': ['Why do we protect animals?', 'What are teeth for?', 'Why are wheels important?', 'How do animals communicate?', 'What do different cultures give to the world?', 'Why are mountains important?', 'Why do we use money?', 'How do we express ourselves?', 'Why do we make buildings?'],
+}
+for lv, qs in BIG_Q.items():
+    f = os.path.join(root, 'bank', lv + '.txt')
+    if not os.path.exists(f): continue
+    for i, l in enumerate(open(f, encoding='utf-8').read().split('\n'), 1):
+        m = re.match(r'##\s*U(\d+)', l)
+        if not m: continue
+        n = int(m.group(1)); p = [x.strip() for x in l.split('|')]
+        want = qs[(n - 1) // 2] if 1 <= n <= 18 else None
+        if want and (len(p) < 3 or p[2] != want): bad(f'{f}:{i}: U{n} Big Question should be the book\'s "{want}", not "{p[2] if len(p) > 2 else ""}"')
 print('OK' if ok else 'PROBLEMS FOUND'); sys.exit(0 if ok else 1)

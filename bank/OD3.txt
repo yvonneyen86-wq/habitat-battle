@@ -1040,7 +1040,7 @@ G | I get up later than you in the morning.
 # speak-write
 SP | A: What did you do when you were little? | B: When I was little, I used to {play in the park} with my grandmother. | A: Do you still do that? | B: No, I don't do that anymore. | play in the park / sleep with a teddy bear / color pictures with crayons / watch cartoons / ride a tricycle / sing songs
 SW | Before the invention of {eyeglasses}, {many people couldn't see well}. After the invention of {the airplane}, {the world became a smaller place}. | Write about how life was before and after an invention.
-## U15 | The Life of a Sunflower | What do plants give us?
+## U15 | The Life of a Sunflower | Why do we need plants?
 # learn
 C | What does a sunflower's life begin with? | A sunflower's life begins with a seed.
 C | Where do the roots get water and food? | The roots get water and food from the soil.
@@ -1111,7 +1111,7 @@ G | We bought a kilogram of apples.
 # speak-write
 SP | A: May I borrow your {pencil}? | B: Sure. Here you are. | A: Thanks! Are you using those scissors? | B: No, I'm not. Here, you can use them. | pencil / eraser / ruler / glue / crayons / notebook
 SW | First, {fill a pot with soil}. Second, {plant the seed under the soil}. Finally, {water the soil and wait for it to sprout}. | Write the steps to grow a plant using first, second, and finally.
-## U16 | The Garden of Happiness | What do plants give us?
+## U16 | The Garden of Happiness | Why do we need plants?
 # learn
 C | Where did Marisol plant her single seed? | Marisol planted her seed in a small community garden.
 C | How often did Marisol water her plant? | Marisol watered her plant every day.

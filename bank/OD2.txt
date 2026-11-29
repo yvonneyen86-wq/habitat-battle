@@ -442,7 +442,7 @@ G | He traveled to New York.
 # speak-write
 SP | A: Where did you travel? | B: I traveled to Washington. | A: How did you travel there? | B: I traveled by {train} from New York. | train / ship / boat / bus / horse / airplane
 SW | A hundred years ago, people traveled to {New York} by {ship}. It took {ten days}. Today we go there by airplane in {nine hours}. | Write about traveling to a place 100 years ago and today.
-## U7 | Subtraction | How do we use numbers?
+## U7 | Subtraction | When do we use subtraction?
 # learn
 C | What do we do when we subtract things? | We take them away from other things.
 C | What sign do all subtraction problems have? | All subtraction math problems have a minus sign.
@@ -513,7 +513,7 @@ G | How many cookies were left on Billy's plate?
 # speak-write
 SP | A: Would you like some {fruit}? | B: No, thank you. I'm full. | A: How about some water? | B: Yes, please. I'm thirsty. | fruit / pasta / salad / soup / juice / tea
 SW | I had {ten} {cookies}. I ate {four}. Now I have {six} left. | Write an interesting subtraction problem of your own.
-## U8 | Bandar, the Greedy Monkey | How do we use numbers?
+## U8 | Bandar, the Greedy Monkey | When do we use subtraction?
 # learn
 C | Where did Bandar live? | He lived in the woods near a small town.
 C | How many cookies did Bandar see at the bakery? | He saw thirty beautiful cookies.
