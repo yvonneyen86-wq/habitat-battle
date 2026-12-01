@@ -1060,6 +1060,10 @@ const EMOJI_FONT='"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-s
 const FX={on:store('habitat-fx')!==false,lite:store('habitat-fx')==='lite',parts:[],projs:[],amb:[],last:0,t:0,w:0,h:0,stars:[],timers:[],slow:0,frames:0};
 const fxOn=()=>FX.on&&!RM;
 function setLite(on,why){FX.lite=!!on;document.body.classList.toggle('lite',FX.lite);FX.parts=FX.parts.slice(-30);FX.amb=[];if(why)toast(why);renderHeader();}
+/* a slow board (e.g. an old classroom panel) can freeze in the middle of a battle: 3 very slow frames within 20 s → lite, 3 more → animations off (not saved; the ✨ button still decides) */
+function fxAutoOff(why){FX.on=false;FX.lite=true;FX.parts=[];FX.amb=[];FX.projs.forEach(p=>p.res());FX.projs=[];document.body.classList.add('nofx','lite');if(why)toast(why);renderHeader();}
+function fxSlowWatch(raw){const now=performance.now();if(!FX.on||raw<.35||now<8000)return;/* first 8 s = page still loading */FX.vs=(FX.vs||[]).filter(t=>now-t<20000);FX.vs.push(now);if(FX.vs.length<3)return;FX.vs=[];FX.frames=0;FX.slow=0;
+  if(!FX.lite)setLite(true,'Animations reduced to keep the screen smooth. (✨ button changes this)');else fxAutoOff('Animations turned off to keep the screen smooth. (✨ button changes this)');}
 const AMB={
   jungle:[{e:['🍃','🌿','🍂'],every:1.1,kind:'fall'},{e:['🦋'],every:5,kind:'flutter',max:3},{e:['🐦','🦜'],every:8,kind:'cross',max:1}],
   dino:[{e:['☁️'],every:1.8,kind:'rise'},{e:['☄️'],every:6,kind:'meteor'},{e:['🦕','🦖'],every:10,kind:'walk',max:1},{e:['🦅'],every:13,kind:'cross',max:1}],
@@ -1071,7 +1075,7 @@ function fxSetup(){
   FX.av=document.createElement('canvas');FX.av.className='amb-canvas';st.prepend(FX.av);FX.ax=FX.av.getContext('2d');
   FX.cv=document.createElement('canvas');FX.cv.className='fx-canvas';st.appendChild(FX.cv);FX.cx=FX.cv.getContext('2d');
   try{new ResizeObserver(fxResize).observe(st);}catch(e){}
-  fxResize();document.body.classList.toggle('nofx',!fxOn());if(!FX.lite&&typeof hasWebGL==='function'&&!hasWebGL())FX.lite=true;document.body.classList.toggle('lite',FX.lite);requestAnimationFrame(fxLoop);
+  fxResize();document.addEventListener('visibilitychange',()=>{FX.last=0;});document.body.classList.toggle('nofx',!fxOn());if(!FX.lite&&typeof hasWebGL==='function'&&!hasWebGL())FX.lite=true;document.body.classList.toggle('lite',FX.lite);requestAnimationFrame(fxLoop);
 }
 function fxResize(){
   if(!FX.cv)return;const d=Math.min(2,window.devicePixelRatio||1),r=$('#stage').getBoundingClientRect();
@@ -1080,7 +1084,7 @@ function fxResize(){
   FX.stars=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),p:Math.random()*6.3,r:.6+Math.random()*1.8}));
 }
 function fxLoop(ts){
-  const raw=(ts-(FX.last||ts))/1000,dt=Math.min(.05,raw);FX.last=ts;FX.t+=dt;
+  const raw=(ts-(FX.last||ts))/1000,dt=Math.min(.05,raw);FX.last=ts;FX.t+=dt;fxSlowWatch(raw);
   if(!FX.lite&&FX.on&&(FX.parts.length||FX.projs.length)){FX.frames++;if(raw>.07)FX.slow++;if(FX.frames>=90){if(FX.slow>=45)setLite(true,'Animations reduced to keep the screen smooth. (✨ button changes this)');FX.frames=0;FX.slow=0;}}
   const st3=$('#stage');if(st3&&st3.classList.contains('is3d')){if(FX.parts.length||FX.projs.length){FX.projs.forEach(p=>p.res());FX.projs=[];FX.parts=[];FX.cx.clearRect(0,0,FX.w,FX.h);FX.ax&&FX.ax.clearRect(0,0,FX.w,FX.h);}requestAnimationFrame(fxLoop);return;}
   if(FX.parts.length>90)FX.parts.splice(0,FX.parts.length-90);
@@ -1978,6 +1982,7 @@ function crStart(){if(CR.inRunner&&S&&!S.crStarted){S.crStarted=true;crEvent('st
 /* runner lines → Learning Time (L) and battle (B) questions; any other section of a full unit (# words, # reading, # grammar, # speak-write, phonics or exam sections) is not a question and is skipped here (crLoadUnit reads it for Learning Time) */
 function crSplitLines(ls){const L=[],B=[];let mode=null;for(const raw of ls){const l=String(raw).trim();if(l==='# learn'){mode='L';continue;}if(l==='# battle'){mode='B';continue;}if(/^#\s*[a-z]/i.test(l)&&!l.startsWith('##')){mode='X';continue;}if(mode==='X'||!l||l.startsWith('//')||l.startsWith('##')||l.startsWith('===')||l.startsWith('>'))continue;const t=l.split('|')[0].trim().toUpperCase();const isB=mode==='B'||(mode==null&&!!QTYPES[t]&&l.includes('|'));(isB?B:L).push(l);}return{L,B};}
 function crHostSetup(){const init=CR.init;const sess=init.session||{};
+  if(store('habitat-fx')==null&&FX.on&&!FX.lite){FX.lite=true;FX.amb=[];document.body.classList.add('lite');}/* runner big board: lite until the teacher chooses with ✨ (2026-12-01 a classroom panel froze in battle with full animations) */
   if(S.crSession!==sess.id){const wasG=S.crGrouped;S=newState({scene:S.scene,teamCount:wasG?2:S.teamCount,teams:wasG?TEAM_DEFAULT.map(t=>({...t})):S.teams,battleMin:(init.card&&init.card.minutes)||S.battleMin});S.crSession=sess.id;}
   S.showQR=false;
   const qs=init.questions&&Array.isArray(init.questions.lines)?init.questions.lines.map(String):null;

@@ -229,5 +229,25 @@ const useUnit=async(host,lv,n)=>{await host.click('[data-act="bank"]');await hos
     T('buzzer: ⏭ Next question moves on',await host.evaluate(()=>S.battle.round===3));
     T('buzzer: no page errors',w.errors.length===0,w.errors.join(' | ').slice(0,300));
     await w.close();}
+  // ---------- animations on a slow board (2026-12-01: a classroom panel froze in a runner battle with full animations) ----------
+  {const {w,host}=await setup([['Amy'],['Ben']]);
+    const fx=()=>host.evaluate(()=>({on:FX.on,lite:FX.lite,nofx:document.body.classList.contains('nofx'),litec:document.body.classList.contains('lite'),label:(document.querySelector('[data-act="fx"]')||{}).textContent||'',saved:store('habitat-fx')}));
+    await host.evaluate(()=>{localStorage.removeItem('habitat-fx');FX.on=true;FX.lite=false;document.body.classList.remove('lite','nofx');CR.init={session:{id:'fx-test'},students:[]};crHostSetup();renderHeader();});
+    let f=await fx();T('runner board: lite animations when the teacher has not chosen',f.on&&f.lite&&f.litec&&/lite/.test(f.label),JSON.stringify(f));
+    await host.click('[data-act="fx"]');await sleep(150);f=await fx();
+    T('runner board: one ✨ tap turns animations off and remembers it',!f.on&&f.nofx&&f.saved===false&&/off/.test(f.label),JSON.stringify(f));
+    await host.evaluate(()=>{store('habitat-fx',true);FX.on=true;FX.lite=false;document.body.classList.remove('lite','nofx');crHostSetup();renderHeader();});f=await fx();
+    T('runner board: a teacher who chose full animations keeps them',f.on&&!f.lite&&!f.litec,JSON.stringify(f));
+    await host.waitForFunction(()=>performance.now()>8500,null,{timeout:20000});
+    const block=()=>host.evaluate(async()=>{for(let i=0;i<3;i++){await new Promise(r=>requestAnimationFrame(r));const t=performance.now();while(performance.now()-t<450){}}await new Promise(r=>setTimeout(r,120));});
+    await host.evaluate(()=>{for(let i=0;i<3;i++){const t=performance.now();while(performance.now()-t<5){}}});await sleep(300);f=await fx();
+    T('fast board: animations stay full',f.on&&!f.lite,JSON.stringify(f));
+    await block();f=await fx();T('slow board: 3 very slow frames → lite animations',f.on&&f.lite&&f.litec,JSON.stringify(f));
+    await block();f=await fx();T('still slow → animations off (lite look kept)',!f.on&&f.nofx&&f.litec&&/off/.test(f.label),JSON.stringify(f));
+    T('automatic change is not saved (the ✨ choice stays)',f.saved===true,JSON.stringify(f));
+    T('toast is English',await host.evaluate(()=>/^[ -~✨]+$/.test(document.querySelector('#toast').textContent)));
+    await host.click('[data-act="fx"]');await sleep(150);f=await fx();T('✨ after auto-off brings full animations back',f.on&&!f.lite&&!f.nofx&&!f.litec,JSON.stringify(f));
+    T('animations: no page errors',w.errors.length===0,w.errors.join(' | ').slice(0,300));
+    await w.close();}
   const bad=res.filter(r=>!r[1]);console.log(`\n${res.length-bad.length}/${res.length} passed`);process.exit(bad.length?1:0);
 })().catch(e=>{console.error('SCRIPT FAIL',e);process.exit(2);});
