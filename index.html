@@ -505,6 +505,13 @@ body.lite .amb-canvas{display:none}
 .qbar .buzz{display:flex;gap:1.4cqmin;flex-wrap:wrap}
 .qbar .buzz span{background:#f1f3f5;border-radius:99px;padding:.4cqmin 1.8cqmin;font-size:2.6cqmin;font-weight:900;color:var(--muted)}
 .qbar .buzz span.on{background:#fff3bf;color:var(--ink);animation:popin .4s}
+.qbar .bzj{display:flex;align-items:center;gap:1.2cqmin;flex-wrap:wrap;background:#fff9db;border:.3cqmin solid #fab005;border-radius:1.4cqmin;padding:1cqmin 1.6cqmin;animation:popin .4s}
+.qbar .bzj.ok{background:#ebfbee;border-color:#40c057}
+.qbar .bzj.idle{background:none;border:0;padding:0;animation:none}
+.qbar .bzj .bzw{font-family:var(--display);font-size:3cqmin;flex:1 1 20cqmin;min-width:0}
+.qbar .bzj.idle .bzw{font-family:var(--body);font-size:2.2cqmin;color:var(--muted)}
+.qbar .bzj .btn{font-size:2.6cqmin;padding:1cqmin 2.4cqmin;border-radius:1.2cqmin;font-weight:900}
+.console .row.bzcur{background:#fff3bf;border-radius:8px;padding:4px}
 .qbar.def{background:rgba(231,245,255,.97);border:.4cqmin solid #1971c2}
 .boss{display:flex;align-items:center;gap:2cqmin;align-self:center;background:linear-gradient(90deg,rgba(95,61,196,.94),rgba(132,94,247,.94));color:#fff;border-radius:2.2cqmin;padding:.6cqmin 2.6cqmin;box-shadow:0 .8cqmin 0 rgba(0,0,0,.18)}
 .boss .be{font-family:var(--emoji);font-size:11cqmin;line-height:1;animation:breathe 2.4s ease-in-out infinite;filter:drop-shadow(0 1cqmin .6cqmin rgba(0,0,0,.35))}
@@ -1210,7 +1217,7 @@ function pub(){
   return{code:S.code,scene:S.scene,phase:S.phase,teams:S.teams.slice(0,S.teamCount),teamCount:S.teamCount,players:S.players,log:S.log.slice(-4),battle:bp,results:S.results,tab3d:!!S.tab3d,lt:ltPub(),rush:rushPub(),vox:voxSync().key};
 }
 function myView(pid){const b=S.battle,lt=ltMy(pid),rush=rushMy(pid);if(!pid||!b)return (lt||rush)?{lt,rush}:null;const sb=b.subs[pid],v=b.vote,p=P(pid);
-  return{qid:b.qid,ok:b.ok[pid]||0,act:b.acts[pid]||null,sub:sb?{text:sb.text,ok:sb.ok}:null,choice:b.choice[pid]??-1,buzz:b.buzz.indexOf(pid),
+  return{qid:b.qid,ok:b.ok[pid]||0,act:b.acts[pid]||null,sub:sb?{text:sb.text,ok:sb.ok}:null,choice:b.choice[pid]??-1,buzz:b.buzz.indexOf(pid),bzNo:!!(b.bzNo&&b.bzNo[pid]),bzTurn:bzTurn(b)===pid,
     defender:!!(b.def&&p&&b.def.teams.includes(p.team)),blocked:!!(b.def&&b.def.blocks[pid]),spell:!!b.spells[pid],voice:voxMine(pid),
     vote:v?{mine:v.items.findIndex(x=>x.pid===pid),voted:v.votes[pid]??-1}:null,lt,rush};}
 function broadcast(){const s=pub();for(const[conn,info]of H.conns){if(conn.open){const me=info.pid&&S.players[info.pid]?info.pid:null;try{conn.send({t:'state',s,me,my:myView(me)});}catch(e){}}}}
@@ -1378,7 +1385,7 @@ function buy(pid,item){
 
 /* ----- battle ----- */
 const bossOn=()=>!!(S.battle&&S.battle.boss&&!S.battle.boss.defeated);
-function freshBattle(){return{round:0,step:'idle',q:null,qid:0,ok:{},subs:{},acts:{},approved:[],choice:{},buzz:[],tries:{},def:null,boss:null,vote:null,spells:{},endsAt:Date.now()+S.battleMin*60000,timeUpShown:false};}
+function freshBattle(){return{round:0,step:'idle',q:null,qid:0,ok:{},subs:{},acts:{},approved:[],choice:{},buzz:[],bzNo:{},tries:{},def:null,boss:null,vote:null,spells:{},endsAt:Date.now()+S.battleMin*60000,timeUpShown:false};}
 function ensureBattle(b){const f=freshBattle();for(const k in f)if(b[k]===undefined)b[k]=f[k];return b;}
 function startBattle(){
   if(!Object.keys(S.players).length)return toast('Add players first.');
@@ -1394,7 +1401,7 @@ async function nextRound(custom){
   const q=custom||easeQ(pick(battleQs,'bOrder','bPtr'));if(!q)return toast('Add battle questions in Setup.');
   H.busy=true;
   if(b.round>0)Object.values(S.players).forEach(p=>{p.streak=b.ok[p.pid]?(p.streak||0)+1:0;});
-  q.ci=crIndex(q.src);b.round++;b.qid++;b.q=q;crStart();Object.assign(b,{ok:{},subs:{},acts:{},choice:{},buzz:[],tries:{},def:null,vote:null,spells:{}});b.tallied={};b.step='question';H.showModel=false;Object.values(S.players).forEach(p=>{if(!p.pre)recOf(p.pid).bN++;});
+  q.ci=crIndex(q.src);b.round++;b.qid++;b.q=q;crStart();Object.assign(b,{ok:{},subs:{},acts:{},choice:{},buzz:[],bzNo:{},tries:{},def:null,vote:null,spells:{}});b.tallied={};b.step='question';H.showModel=false;Object.values(S.players).forEach(p=>{if(!p.pre)recOf(p.pid).bN++;});
     if(b.round>1)Object.values(S.players).forEach(p=>pairFlip(p));
   const revived=Object.values(S.players).filter(p=>p.down);
   revived.forEach(p=>{p.down=false;p.hp=Math.ceil(maxHp(p)/2);p.armor=0;});
@@ -1410,7 +1417,7 @@ async function nextRound(custom){
 function markCorrect(pid,tier=1,auto=false){
   const b=S.battle,p=P(pid);if(!b||!['question','defense'].includes(b.step)||!p)return;
   if(tier&&(b.ok[pid]||0)!==tier&&p.crId)crEvent('grade',{student:p.crId,question:b.q&&b.q.ci,level:['','good','great','amazing'][tier],points:0,auto:!!auto});
-  if(tier){const prev=b.ok[pid]||0;b.ok[pid]=tier;
+  if(tier){const prev=b.ok[pid]||0;b.ok[pid]=tier;if(b.bzNo)delete b.bzNo[pid];
     if(b.subs[pid]){b.subs[pid].ok=tier;if(!prev&&b.q&&TYPED.has(b.q.type)&&b.q.type!=='F'){b.approved=b.approved.filter(a=>!(a.pid===pid&&a.round===b.round));b.approved.push({pid,text:b.subs[pid].text,round:b.round});if(b.approved.length>40)b.approved.shift();}}
     if(prev!==tier){beep(tier===3?990:820);floatText(pid,tier===3?'🌟 AMAZING!':tier===2?'⭐ GREAT!':'✓',tier===3?'#e8590c':tier===2?'#f08c00':'#2f9e44');burst(pid,tier===3?['🌟','✨','⚡']:tier===2?['⭐','⚡']:['⚡'],tier===3?18:tier===2?10:5,{speed:18});
       if(!prev){log(`${p.name} ${tier===3?'gave an AMAZING answer! 🌟':tier===2?'gave a great answer! ⭐':'can take an action! ⚡'}`);if(!b.tallied)b.tallied={};if(!b.tallied[pid]){b.tallied[pid]=1;pairTally(p);const r=recOf(pid);r.bOk++;if(b.q&&['S','P','Z','C'].includes(b.q.type))r.sp++;if(recTyped(b,pid))r.wr++;}}if(tier>=2&&b.tallied&&b.tallied[pid]===1){b.tallied[pid]=2;const r=recOf(pid);r.bGreat++;if(recTyped(b,pid)){r.wrG++;recSent(pid,b.subs[pid].text);}}if(ui3d())H.hb3d.correct(pid,tier);sendTo(pid,{t:'fx',k:'cheer',tier});}
@@ -1437,6 +1444,18 @@ function onChoose(pid,i){const b=S.battle,p=P(pid);if(!b||b.step!=='question'||!
     if(i===b.q.ans){log(`${p.name} chose the right answer! ✅`);sendTo(pid,{t:'fx',k:'right'});markCorrect(pid,1,true);}else{sendTo(pid,{t:'fx',k:'wrong'});changed();}return;}
   if(b.q.type!=='C')return;if(b.choice[pid]!==undefined)return;b.choice[pid]=+i?1:0;beep(700,.05);changed();}
 function onBuzz(pid){const b=S.battle;if(!b||b.step!=='question'||!b.q||b.q.type!=='Z'||!P(pid))return;if(b.buzz.includes(pid))return;b.buzz.push(pid);const r=b.buzz.length;if(r<=3){beep(1250-r*180,.14,'square',.1);floatText(pid,['🥇','🥈','🥉'][r-1]);burst(pid,['🔔'],4,{speed:14});}changed();}
+/* Buzzer judging on the big screen (2026-11-30: teachers did not see the small 🔔 Buzzer panel and the game looked frozen):
+   the first team that buzzed and is not graded or marked ✗ answers out loud; ✓ Correct / ⭐ Great / ✗ Not quite sit on the stage. */
+function bzTurn(b){if(!b||!b.q||b.q.type!=='Z')return null;const no=b.bzNo||{};return (b.buzz||[]).find(pid=>P(pid)&&!b.ok[pid]&&!no[pid])||null;}
+function bzWrong(pid){const b=S.battle;if(!b||b.step!=='question'||!b.q||b.q.type!=='Z'||!P(pid)||!b.buzz.includes(pid)||H.busy)return;if(b.ok[pid])markCorrect(pid,0);if(!b.bzNo)b.bzNo={};b.bzNo[pid]=1;beep(240,.18,'sawtooth',.08);floatText(pid,'✗','#c92a2a');const nx=bzTurn(b);if(nx)floatText(nx,'🎤 Your turn!');changed();}
+function bzJudgeHTML(b){if(b.step!=='question')return '';const no=b.bzNo||{};
+  const got=(b.buzz||[]).filter(pid=>P(pid)&&b.ok[pid]);
+  if(got.length){const nAct=Object.keys(b.acts).length,nOk=Object.keys(b.ok).length;return `<div class="bzj ok"><span class="bzw">✓ ${got.map(pid=>esc(P(pid).name)).join(', ')}: choose your action on the tablet!</span><button class="btn war" data-act="resolve" ${H.busy?'disabled':''}>⚔️ Resolve (${nAct}/${nOk})</button></div>`;}
+  const t=bzTurn(b);
+  if(t){const p=P(t),r=b.buzz.indexOf(t);return `<div class="bzj"><span class="bzw">${r<3?['🥇','🥈','🥉'][r]:'🎤'} ${charById(p.char).e} ${esc(p.name)}, answer out loud!</span><button class="btn ok" data-act="tier" data-t="1" data-pid="${t}">✓ Correct</button><button class="btn gold" data-act="tier" data-t="2" data-pid="${t}">⭐ Great</button><button class="btn bad" data-act="bz-no" data-pid="${t}">✗ Not quite</button></div>`;}
+  if((b.buzz||[]).some(pid=>P(pid)&&no[pid]))return `<div class="bzj"><span class="bzw">Not yet! Anyone else? 🔔</span><button class="btn primary" data-act="next-round" ${H.busy?'disabled':''}>⏭ Next question</button></div>`;
+  return '<div class="bzj idle"><span class="bzw">Know the answer? Tap 🔔 I KNOW! on your tablet.</span></div>';
+}
 function onAct(pid,kind,target){
   const b=S.battle,p=P(pid);if(!b||!['question','defense'].includes(b.step)||!p)return;
   if(!b.ok[pid])return sendErr(pid,'Answer the question first!');if(b.acts[pid])return sendErr(pid,'You already chose. Watch the screen!');
@@ -1747,7 +1766,7 @@ function renderStage(){
       else if(q.type==='C'){const n=[0,1].map(i=>Object.values(b.choice).filter(v=>v===i).length),tot=Math.max(1,n[0]+n[1]);body=`<div class="qp">${esc(q.text)}</div><div class="opts">${q.opts.map((o,i)=>`<div class="opt ${i?'b':'a'}"><i style="width:${Math.round(n[i]/tot*100)}%"></i><span>${'AB'[i]}. ${esc(o)}</span><b>${n[i]}</b></div>`).join('')}</div>`;}
       else if(q.type==='M'){const rv=H.showModel||['resolving','done'].includes(b.step);body=`<div class="qp">${mcStem(q.text)}</div><div class="opts m4">${q.opts.map((o,i)=>`<div class="opt k${i}${rv&&i===q.ans?' hit':''}${rv&&i!==q.ans?' dim':''}"><span>${'ABCD'[i]}. ${esc(o)}</span>${rv&&i===q.ans?'<b>✓</b>':''}</div>`).join('')}</div>`;}
       else if(q.type==='S'&&q.word)body=`<div class="bombrow"><span class="bomb">💣 ${esc(q.word)}</span><span class="qp">${esc(q.text)}</span></div>`;
-      else if(q.type==='Z')body=`<div class="qp">${esc(q.text)}</div><div class="buzz">${[0,1,2].map(i=>{const pp=P(b.buzz[i]);return `<span class="${pp?'on':''}">${['🥇','🥈','🥉'][i]} ${pp?charById(pp.char).e+' '+esc(pp.name):'…'}</span>`;}).join('')}</div>`;
+      else if(q.type==='Z')body=`<div class="qp">${esc(q.text)}</div><div class="buzz">${[0,1,2].map(i=>{const pp=P(b.buzz[i]);return `<span class="${pp?'on':''}">${['🥇','🥈','🥉'][i]} ${pp?charById(pp.char).e+' '+esc(pp.name):'…'}</span>`;}).join('')}</div>`+bzJudgeHTML(b);
       else body=`<div class="qp">${esc(q.text)}</div>`;
       qb.className='qbar';qb.innerHTML=`<div class="qt"><span class="kind k-${q.type}">${QTYPES[q.type]}</span><span>Round ${b.round}</span><span class="cnt">${TYPED.has(q.type)?`📝 ${nSub} sent · `:''}✓ ${nOk} correct · ⚡ ${nAct} ready</span></div>${body}${H.showModel&&q.model?`<div class="model">Model: ${esc(q.model)}</div>`:''}`;}
     else{qb.className='qbar idle';qb.innerHTML='<div class="qp">Get ready! The first question is coming…</div>';}
@@ -1818,7 +1837,7 @@ function renderConsole(){
     if(q&&q.type==='C'&&live){const n=[0,1].map(i=>Object.values(b.choice).filter(v=>v===i).length);top+=`<h2>⚖️ Choices</h2><div class="panel"><div class="row"><span class="chipx a">A. ${esc(q.opts[0])}: <b>${n[0]}</b></span><span class="chipx b">B. ${esc(q.opts[1])}: <b>${n[1]}</b></span></div><small>Ask students to explain with "because". Grade the best reasons with ⭐ or 🌟.</small></div>`;}
     if(q&&q.type==='M'&&live){const ids=Object.keys(b.choice).filter(pid=>P(pid)),right=ids.filter(pid=>b.choice[pid]===q.ans),wrong=ids.filter(pid=>b.choice[pid]!==q.ans),wait=Object.values(S.players).filter(p=>!p.pre&&b.choice[p.pid]===undefined).length;
       top+=`<h2>✅ Answers</h2><div class="panel"><small>Answer: <b>${'ABCD'[q.ans]}. ${esc(q.model)}</b> · checked on the tablets, one try</small><div>${right.length?right.map(pid=>`<span class="chipx ok">${charById(P(pid).char).e} ${esc(P(pid).name)} ✓</span>`).join(''):'<small>No correct answers yet.</small>'}</div>${wrong.length?`<div>${wrong.map(pid=>`<span class="chipx">${esc(P(pid).name)} ✗ ${'ABCD'[b.choice[pid]]}</span>`).join('')}</div>`:''}<small>${wait} still thinking</small></div>`;}
-    if(q&&q.type==='Z'&&live){top+=`<h2>🔔 Buzzer</h2><div class="panel">${b.buzz.length?b.buzz.map((pid,i)=>{const p=P(pid);return p?`<div class="row"><b>${i<3?['🥇','🥈','🥉'][i]:'#'+(i+1)}</b><span>${charById(p.char).e} ${esc(p.name)}</span><span class="sp" style="flex:1"></span>${tierBtns(pid,b.ok[pid]||false).replace('<div class="row">','').replace(/<\/div>$/,'')}</div>`:'';}).join(''):'<small>Waiting for the first buzz…</small>'}</div>`;}
+    if(q&&q.type==='Z'&&live){const no=b.bzNo||{},cur=bzTurn(b);top+=`<h2>🔔 Buzzer</h2><div class="panel">${b.buzz.length?b.buzz.map((pid,i)=>{const p=P(pid);return p?`<div class="row${pid===cur?' bzcur':''}"><b>${i<3?['🥇','🥈','🥉'][i]:'#'+(i+1)}</b><span>${charById(p.char).e} ${esc(p.name)}${no[pid]?' <small style="color:var(--bad)">✗ not this time</small>':''}</span><span class="sp" style="flex:1"></span>${tierBtns(pid,b.ok[pid]||false).replace('<div class="row">','').replace(/<\/div>$/,'')}${!b.ok[pid]&&!no[pid]?`<button class="btn bad" data-act="bz-no" data-pid="${pid}" title="Wrong answer: the next team answers">✗ Not quite</button>`:''}</div>`:'';}).join(''):'<small>Waiting for the first buzz…</small>'}<small>Grade here or on the big screen. ✗ Not quite → the next team answers.</small></div>`;}
   }
   if(ph==='battle'&&q0&&(q0.type==='S'||q0.type==='P')&&['question','defense'].includes(b.step))top+=voxListHTML(pid=>tierBtns0(pid,b.ok[pid]||false),pid=>!!b.ok[pid]);
   if(ph==='gather'&&H.vox&&H.vox.key)top+=voxListHTML(pid=>`<button class="btn coin" data-act="coin" data-pid="${pid}">✓ +${CORRECT_COINS} 🪙</button><button class="btn star" data-act="great" data-pid="${pid}">⭐ Great job</button>`,pid=>!!(S.lt&&S.lt.prog[pid]&&S.lt.prog[pid].done[S.lt.i]));
@@ -2189,6 +2208,7 @@ function onHostClick(e){
     case 'spell-no':castSpell(pid,false);break;
     case 'model':H.showModel=!H.showModel;render();break;
     case 'resolve':resolveRound();break;
+    case 'bz-no':bzWrong(pid);break;
     case 'ok':markCorrect(pid,1);break;
     case 'no':markCorrect(pid,0);break;
     case 'approve-good':approveAllGood();break;
@@ -2532,6 +2552,8 @@ function sDock(s,me,c){
         break;
       case 'Z':ph=tag+qp;
         if(my.buzz<0)d=todo(BT,1)+`<button class="buzzbtn" data-sact="buzz">🔔<br>I KNOW!</button>`;
+        else if(my.bzNo)d=msg('❌ Not this time!','Listen to the next team.');
+        else if(my.bzTurn)d=msg(`🎤 Your turn!`,'Answer out loud now!');
         else if(my.buzz<3)d=msg(`${['🥇','🥈','🥉'][my.buzz]} You're #${my.buzz+1}!`,'Get ready to answer out loud!');
         else d=msg('😅 Too slow this time!','Listen to your classmates. Be faster next time!');
         break;

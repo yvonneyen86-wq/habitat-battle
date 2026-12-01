@@ -206,5 +206,28 @@ const useUnit=async(host,lv,n)=>{await host.click('[data-act="bank"]');await hos
     const sh=await host.evaluate(()=>{const c=[0,0,0];for(let p=1;p<=24;p++)for(let q=0;q<8;q++)c[seedShuffle([0,1,2],'p'+p+q).indexOf(0)]++;return c.join('/');});
     const parts=sh.split('/').map(Number);T('option shuffle is even across students',Math.min(...parts)>40,sh);
     await w.close();}
+  // ---------- buzzer question: judged on the big screen (2026-11-30: games looked frozen when nobody pressed ✓ in the small Buzzer panel) ----------
+  {const {w,host,studs}=await setup([['Amy'],['Ben'],['Dan']]);
+    await host.click('[data-act="start-battle"]');await sleep(300);
+    await host.evaluate(()=>{nextRound({type:'Z',text:'Name four times of the day.'});});await sleep(900);
+    T('buzzer: the big screen tells students to tap I KNOW',await host.evaluate(()=>/Tap 🔔 I KNOW/.test(document.querySelector('#qbar').textContent)));
+    const pidOf=async pg=>pg.evaluate(()=>ST.me);const p0=await pidOf(studs[0]),p1=await pidOf(studs[1]);
+    await studs[0].evaluate(()=>document.querySelector(`[data-sact="buzz"]`).click());await sleep(250);await studs[1].evaluate(()=>document.querySelector(`[data-sact="buzz"]`).click());await sleep(350);
+    T('buzzer: ✓ Correct / ✗ Not quite for the first team are on the big screen',await host.evaluate(p=>!!document.querySelector(`#qbar [data-act="tier"][data-t="1"][data-pid="${p}"]`)&&!!document.querySelector(`#qbar [data-act="bz-no"][data-pid="${p}"]`),p0));
+    T('buzzer: the first team tablet says it is their turn',await studs[0].evaluate(()=>/Your turn/.test(document.body.innerText)));
+    await host.click('#qbar [data-act="bz-no"]');await sleep(350);
+    T('buzzer: ✗ Not quite passes the turn to the second team',await host.evaluate(p=>!!document.querySelector(`#qbar [data-act="tier"][data-pid="${p}"]`)&&!!document.querySelector('.console .row.bzcur'),p1));
+    T('buzzer: tablets show "not this time" / "your turn"',await studs[0].evaluate(()=>/Not this time/.test(document.body.innerText))&&await studs[1].evaluate(()=>/Your turn/.test(document.body.innerText)));
+    await host.click('#qbar [data-act="tier"][data-t="1"]');await sleep(400);
+    T('buzzer: ✓ Correct on the big screen grades the team and shows Resolve',await host.evaluate(p=>S.battle.ok[p]===1&&!!document.querySelector('#qbar [data-act="resolve"]'),p1));
+    T('buzzer: the graded tablet goes on to choose an action',await studs[1].evaluate(()=>!/Your turn/.test(document.body.innerText)));
+    await host.evaluate(()=>{nextRound({type:'Z',text:'Name four times of the day.'});});await sleep(900);
+    T('buzzer: ✗ marks are cleared for the next question',await host.evaluate(()=>Object.keys(S.battle.bzNo||{}).length===0));
+    await studs[2].evaluate(()=>document.querySelector(`[data-sact="buzz"]`).click());await sleep(300);await host.click('#qbar [data-act="bz-no"]');await sleep(300);
+    T('buzzer: everyone wrong → ⏭ Next question on the big screen',await host.evaluate(()=>!!document.querySelector('#qbar [data-act="next-round"]')));
+    await host.click('#qbar [data-act="next-round"]');await sleep(900);
+    T('buzzer: ⏭ Next question moves on',await host.evaluate(()=>S.battle.round===3));
+    T('buzzer: no page errors',w.errors.length===0,w.errors.join(' | ').slice(0,300));
+    await w.close();}
   const bad=res.filter(r=>!r[1]);console.log(`\n${res.length-bad.length}/${res.length} passed`);process.exit(bad.length?1:0);
 })().catch(e=>{console.error('SCRIPT FAIL',e);process.exit(2);});
