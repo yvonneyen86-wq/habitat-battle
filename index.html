@@ -1339,7 +1339,9 @@ function rushReportHTML(rep,full){const uh=rep.units.map(u=>`<th title="${esc(u.
   const bars=rep.units.map(u=>`<div class="ub"><b>U${u.n}</b><span class="ut">${esc(u.title)}</span><i class="${rushPctCls(u.pct)}"><s style="width:${u.pct||0}%"></s></i><em>${u.pct==null?'–':u.pct+'%'}</em></div>`).join('');
   const missed=rep.missed.length?`<div class="rh">Most missed</div><ol class="mm">${rep.missed.map(m=>`<li><span class="k">U${m.u} · ${({F:'Fix it',B:'Build',V:'Blank',M:'Choice',K:'Cloze',R:'Reading'})[m.k]||m.k}</span> ${m.q?esc(m.q)+' → ':''}<b>${esc(m.a)}</b> <small>✗ ${m.wrong}</small></li>`).join('')}</ol>`:'';
   return `<div class="rush-rep"><div class="rh">By unit · class ${rep.pct}% · ${rep.answered} answers</div><div class="ubars">${bars}</div>${full?`<div class="rh">By student · Review = units under 70%</div><div class="rtab"><table><thead><tr><th>Name</th><th>All</th>${uh}<th>Review</th></tr></thead><tbody>${rows}</tbody></table></div>${missed}`:''}</div>`;}
-function rushReportText(rep){const d=new Date(rep.at);const L=[`Practice Rush report · ${rep.level} · ${d.toLocaleDateString()} ${d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})} · ${rep.min} min`,`Class: ${rep.pct}% (${rep.answered} answers)`,'By unit:'];
+function ymd(t){const d=new Date(t),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`;}
+function hm(t){const d=new Date(t),z=n=>String(n).padStart(2,'0');return `${z(d.getHours())}:${z(d.getMinutes())}`;}
+function rushReportText(rep){const L=[`Practice Rush report · ${rep.level} · ${ymd(rep.at)} ${hm(rep.at)} · ${rep.min} min`,`Class: ${rep.pct}% (${rep.answered} answers)`,'By unit:'];
   rep.units.forEach(u=>L.push(`  U${u.n} ${u.title}: ${u.pct==null?'-':u.pct+'%'} (${u.ok}/${u.a})`));L.push('By student:');
   rep.students.forEach(st=>L.push(`  ${st.name}: ${st.pct==null?'-':st.pct+'%'} (${st.ok}/${st.a})${st.weak.length?' · Review: '+st.weak.map(w=>`U${w.n} ${w.title} ${w.pct}%`).join('; '):''}`));
   if(rep.missed.length){L.push('Most missed:');rep.missed.forEach(m=>L.push(`  U${m.u} ${m.q?m.q+' -> ':''}${m.a} (x${m.wrong})`));}return L.join('\n');}
@@ -1351,7 +1353,7 @@ function rushPanel(){const R=S.rush,hist=S.rushHist||[];
   const last=hist[0];const can=!!S.bankSel;
   return `<h2>⚡ Practice Rush</h2><div class="panel"><small>${can?`Students practise ${esc(S.bankSel.level)} U${S.bankSel.units.join(', ')} on their own tablets: ${/^JH/.test(S.bankSel.level)?'multiple choice, cloze and reading test':'fix the mistake, build sentences, fill the blanks'}. Auto-graded; the report shows each student's weak units.`:'Pick units in 📚 Textbook first (choose several grammar units to review).'}</small>
     <div class="row">${[10,15,20].map(m=>`<button class="btn${m===15?' primary':''}" data-act="rush-start" data-min="${m}" ${can?'':'disabled'}>⚡ ${m} min</button>`).join('')}</div>
-    ${last?`<div class="row"><button class="btn" data-act="rush-report" data-i="0">📊 Last report (${last.pct}%)</button>${hist.length>1?`<select id="rush-hist">${hist.map((h,i)=>`<option value="${i}">${new Date(h.at).toLocaleDateString()} ${esc(h.level)} · ${h.pct}%</option>`).join('')}</select>`:''}<button class="btn" data-act="rush-copy" data-i="0">📋 Copy</button></div>`:''}</div>`;}
+    ${last?`<div class="row"><button class="btn" data-act="rush-report" data-i="0">📊 Last report (${last.pct}%)</button>${hist.length>1?`<select id="rush-hist">${hist.map((h,i)=>`<option value="${i}">${ymd(h.at)} ${esc(h.level)} · ${h.pct}%</option>`).join('')}</select>`:''}<button class="btn" data-act="rush-copy" data-i="0">📋 Copy</button></div>`:''}</div>`;}
 function typeModeRow(){const m=S.typeMode||'auto';return `<div class="row"><small title="Type-a-sentence, fix-the-mistake and word-bomb questions">Typing questions</small>${[['auto',`Auto${typeEasy()&&m==='auto'?' · easier':''}`],['type','⌨️ Type'],['easy','🧩 Tap & 🎤 Say']].map(([k,t])=>`<button class="btn${m===k?' primary':''}" data-act="type-mode" data-k="${k}">${t}</button>`).join('')}</div>`;}
 function battlePanel(){const n=battleQs().length;return `<h2>⚔️ Battle</h2><div class="panel"><div class="row"><small>Length</small>${[10,15,20,25,30].map(m=>`<button class="btn${S.battleMin===m?' primary':''}" data-act="battle-min" data-n="${m}">${m} min</button>`).join('')}</div>${/^JH/.test((S.bankSel&&S.bankSel.level)||'')?'':typeModeRow()}<small>${n?`${n} battle question${n===1?'':'s'} ready${/^JH/.test((S.bankSel&&S.bankSel.level)||'')?' (multiple choice + cloze; the reading test stays in Practice Rush)':''}. Press ⚔️ Start Battle at the top.`:'No battle questions yet: pick units in 📚 Textbook.'}</small></div>`;}
 function rushOverlay(o){if(S.phase!=='gather')return false;const R=S.rush;
@@ -1898,8 +1900,13 @@ function applyBank(replace){
   {const lts=us.map(u=>ltFromUnit(u,b.level));S.ltUnits=replace?lts:ltUnits().concat(lts);S.ltU=replace?0:Math.max(0,S.ltUnits.length-lts.length);S.lt=null;}
   log(`📚 ${b.level} Unit${picked.length>1?'s':''} ${picked.join(', ')} loaded: ${us.reduce((a,u)=>a+u.learn.length,0)} learning + ${lines(B).length} battle questions`);
   $('#modal-root').innerHTML='';changed();toast(`${b.level} U${picked.join(', ')} ready`);
+  if(H.bankFromSetup&&H.setupDraft){H.bankFromSetup=false;H.setupDraft.qText=S.qText;H.setupDraft.bText=S.bText;renderSetup();}
 }
-function openSetup(){H.setupDraft={scene:S.scene,teamCount:S.teamCount,teams:S.teams.map(t=>({...t})),qText:S.qText,bText:S.bText,battleMin:S.battleMin,tab3d:!!S.tab3d,vox:S.vox!==false};H.confirm=null;renderSetup();}
+function setupOpen(){return !!(H.setupDraft&&document.querySelector('#modal-root [aria-label="Game setup"]'));}
+/* Cancel in Choose units / End game opened from Setup: back to Setup with the draft */
+function backToSetup(){const m=document.querySelector('#modal-root .modal');if(!m||!H.setupDraft)return false;const lb=m.getAttribute('aria-label');
+  if((lb==='Textbook questions'&&H.bankFromSetup)||(lb==='End game'&&H.egFromSetup)){H.bankFromSetup=false;H.egFromSetup=false;H.ncDraft=null;H.confirm=null;renderSetup();applyScene(H.setupDraft.scene);return true;}return false;}
+function openSetup(){H.bankFromSetup=false;H.egFromSetup=false;H.setupDraft={scene:S.scene,teamCount:S.teamCount,teams:S.teams.map(t=>({...t})),qText:S.qText,bText:S.bText,battleMin:S.battleMin,tab3d:!!S.tab3d,vox:S.vox!==false};H.confirm=null;renderSetup();}
 function renderSetup(){
   const d=H.setupDraft;
   $('#modal-root').innerHTML=`<div class="modal-bg"><div class="modal" role="dialog" aria-label="Game setup">
@@ -1943,14 +1950,17 @@ function openNewClass(){if(CR.inRunner)return;H.ncDraft=null;if($('#qtext')&&H.s
   <ul style="margin:0;padding-left:1.2em;line-height:1.6">${ps.length?`<li>Removes <b>${ps.length}</b> player${ps.length>1?'s':''}: ${names}</li>`:'<li>No players in this class yet.</li>'}<li>New room code and QR code. The old tablets are disconnected.</li><li>Keeps the scene, team names, textbook units and questions.</li></ul>
   ${rep?`<p style="margin:0;color:var(--muted)">The Practice Rush report of this class will be cleared. <button class="btn" data-act="rush-copy" data-i="0">📋 Copy report</button></p>`:''}
   <div class="mrow"><button class="btn" data-act="m-close">Cancel</button><button class="btn primary" data-act="nc-go">🆕 Yes, new class</button></div></div></div>`;}
-function doNewClass(){if(CR.inRunner)return;const o=S,d=H.ncDraft||{scene:o.scene,teamCount:o.teamCount,teams:o.teams,qText:o.qText,bText:o.bText,battleMin:o.battleMin,tab3d:o.tab3d};H.ncDraft=null;
+function doNewClass(){if(CR.inRunner)return;const o=S,d=H.ncDraft||{scene:o.scene,teamCount:o.teamCount,teams:o.teams,qText:o.qText,bText:o.bText,battleMin:o.battleMin,tab3d:o.tab3d,vox:o.vox};H.ncDraft=null;
   if(H.bp&&H.bp.on){H.bp.on=false;clearTimeout(H.bpTimer);document.body.classList.remove('bp-on');}
   if(H.svConn||document.body.classList.contains('sv-on'))closeStudentView();
   H.conns.forEach((_,c)=>{try{c.close();}catch(e){}});H.conns.clear();
   S=newState({scene:d.scene,teamCount:d.teamCount,teams:d.teams,qText:d.qText,bText:d.bText,battleMin:d.battleMin});
-  Object.assign(S,{typeMode:o.typeMode||'auto',vox:o.vox!==false,tab3d:!!d.tab3d,ui3d:!!o.ui3d,bankSel:o.bankSel||null,ltUnits:o.ltUnits||[],ltU:o.ltU||0});
+  Object.assign(S,{typeMode:o.typeMode||'auto',vox:(d.vox!==undefined?d.vox:o.vox)!==false,tab3d:!!d.tab3d,ui3d:!!o.ui3d,bankSel:o.bankSel||null,ltUnits:o.ltUnits||[],ltU:o.ltU||0});
   Object.assign(H,{confirm:null,hideResults:false,rushView:null,voter:null,showAns:false,showModel:false,ltHideText:false});
   $('#modal-root').innerHTML='';makeQR($('#qr'),220);changed();startHost();toast('New class! Students scan the new QR code.');}
+/* fewer teams: the players of the removed teams go one by one to the smallest remaining team */
+function rebalanceTeams(){const ps=Object.values(S.players).sort((a,b)=>a.pid.localeCompare(b.pid,undefined,{numeric:true}));const n=Array(S.teamCount).fill(0);ps.forEach(p=>{if(p.team<S.teamCount)n[p.team]++;});
+  ps.forEach(p=>{if(p.team>=S.teamCount){let t=0;for(let i=1;i<S.teamCount;i++)if(n[i]<n[t])t=i;p.team=t;n[t]++;}});}
 function readSetupInputs(){const d=H.setupDraft;for(let i=0;i<d.teamCount;i++){const el=$('#tn'+i);if(el)d.teams[i].name=el.value.trim()||TEAM_DEFAULT[i].name;}const q=$('#qtext');if(q)d.qText=q.value;const b=$('#btext');if(b)d.bText=b.value;}
 function openBigQR(){$('#modal-root').innerHTML=`<div class="modal-bg" data-act="m-close"><div class="modal bigqr"><h2>Scan to join!</h2><div class="qr" id="bigqr"></div><div class="code">${esc(S.code)}</div><small style="color:var(--muted);word-break:break-all">${esc(joinURL())}</small><button class="btn primary" data-act="m-close">Close</button></div></div>`;makeQR($('#bigqr'),600);}
 function openAdd(){$('#modal-root').innerHTML=`<div class="modal-bg"><div class="modal" role="dialog" aria-label="Add a player"><h2>Add a player</h2><p style="margin:0;color:var(--muted)">For a student without a tablet. You can choose actions for them with the buttons in their row.</p>
@@ -2240,7 +2250,7 @@ function onHostClick(e){
     case 'sum-copy':copySummary(b.dataset.pid||'',b.dataset.zh==='1');break;
     case 'vox-play':voxPlay(pid);break;
     case 'd-vox':readSetupInputs();H.setupDraft.vox=b.dataset.v==='1';renderSetup();break;
-    case 'bank':openBank();break;
+    case 'bank':{const fromSetup=setupOpen();if(fromSetup)readSetupInputs();openBank();H.bankFromSetup=fromSetup;break;}
     case 'bk-level':H.bank.level=b.dataset.k;H.bank.units=new Set();renderBank();break;
     case 'bk-unit':{const n=+b.dataset.n;if(b.checked)H.bank.units.add(n);else H.bank.units.delete(n);renderBank();break;}
     case 'bk-all':H.bank.units=new Set(OD_BANK[H.bank.level].units.map(u=>u.n));renderBank();break;
@@ -2252,15 +2262,15 @@ function onHostClick(e){
     case 'roster':openRoster();break;
     case 'rs-save':{const t=$('#rs-names').value;if(addRoster(t))$('#modal-root').innerHTML='';else{H.rosterDraft=t;toast('Type at least one new name.');}break;}
     case 'remove':if(H.confirm==='rm-'+pid){const p=P(pid);if(p){log(`${p.name} left the game.`);delete S.players[pid];if(S.rec)delete S.rec[pid];for(const k in S.cidMap)if(S.cidMap[k]===pid)delete S.cidMap[k];for(const[,i]of H.conns)if(i.pid===pid)i.pid=null;if(S.battle){delete S.battle.ok[pid];delete S.battle.acts[pid];delete S.battle.subs[pid];delete S.battle.spells[pid];}}H.confirm=null;changed();}else{H.confirm='rm-'+pid;renderConsole();}break;
-    case 'm-close':if(e.target===b||b.tagName==='BUTTON'){$('#modal-root').innerHTML='';H.confirm=null;applyScene(S.scene);}break;
+    case 'm-close':if(e.target===b||b.tagName==='BUTTON'){if(backToSetup())break;$('#modal-root').innerHTML='';H.confirm=null;applyScene(S.scene);}break;
     case 'd-scene':readSetupInputs();H.setupDraft.scene=b.dataset.k;applyScene(b.dataset.k);renderSetup();break;
     case 'd-teams':readSetupInputs();H.setupDraft.teamCount=+b.dataset.n;renderSetup();break;
     case 'd-min':readSetupInputs();H.setupDraft.battleMin=+b.dataset.n;renderSetup();break;
     case 'd-tab3d':readSetupInputs();H.setupDraft.tab3d=b.dataset.v==='1';renderSetup();break;
-    case 'd-save':{readSetupInputs();const d=H.setupDraft;S.scene=d.scene;S.teamCount=d.teamCount;S.teams=d.teams;S.qText=d.qText;S.bText=d.bText;S.battleMin=d.battleMin;S.tab3d=!!d.tab3d;S.vox=d.vox!==false;S.qOrder=[];S.bOrder=[];
-      Object.values(S.players).forEach(p=>{if(p.team>=S.teamCount)p.team=0;});log(`Welcome to ${SCENES[S.scene].name}!`);$('#modal-root').innerHTML='';changed();break;}
-    case 'reset-game':case 'end-game':openEndGame();break;
-    case 'eg-go':doEndGame();break;
+    case 'd-save':{readSetupInputs();const d=H.setupDraft;if(d.qText!==S.qText)S.qOrder=[];if(d.bText!==S.bText)S.bOrder=[];S.scene=d.scene;S.teamCount=d.teamCount;S.teams=d.teams;S.qText=d.qText;S.bText=d.bText;S.battleMin=d.battleMin;S.tab3d=!!d.tab3d;S.vox=d.vox!==false;
+      rebalanceTeams();log(`Welcome to ${SCENES[S.scene].name}!`);$('#modal-root').innerHTML='';changed();break;}
+    case 'reset-game':case 'end-game':{const fromSetup=setupOpen();if(fromSetup)readSetupInputs();openEndGame();H.egFromSetup=fromSetup;if(fromSetup)H.ncDraft=H.setupDraft;break;}
+    case 'eg-go':{if(H.busy){doEndGame();break;}const back=H.egFromSetup;H.egFromSetup=false;doEndGame();if(back&&H.setupDraft)renderSetup();break;}
     case 'new-game':openNewClass();break;
     case 'nc-go':doNewClass();break;
   }
@@ -2322,7 +2332,7 @@ function crTabletAnswer(answer){const s=ST.s,b=s&&s.battle;if(!CR.inRunner||!CR.
 function sRecv(m){if(!m)return;if(m.t==='rush-items'){if(m.items){ST.rushItems=m.items;ST.rushVer=m.ver;ST.qKey='';sRender();return;}
   if(!ST.rushBuf||ST.rushBuf.ver!==m.ver||ST.rushBuf.of!==m.of)ST.rushBuf={ver:m.ver,of:m.of,parts:{}};ST.rushBuf.parts[m.part]=m.list||[];
   if(Object.keys(ST.rushBuf.parts).length===m.of){const all=[].concat(...Array.from({length:m.of},(_,i)=>ST.rushBuf.parts[i]));const pas={};all.forEach(x=>{if(x.p)pas[x.p]=x;});
-    ST.rushItems=all.filter(x=>!x.p).map(x=>x.grp&&pas[x.grp]?{...x,title:pas[x.grp].title,text:pas[x.grp].text}:x);ST.rushVer=m.ver;ST.rushBuf=null;ST.qKey='';sRender();}return;}if(m.t==='state'){ST.lastState=Date.now();ST.s=m.s;ST.me=m.me;ST.my=m.my;if(CR.inRunner&&CR.init.me&&!ST.me&&!ST.claimSent){ST.claimSent=true;sSend({t:'claim',crId:CR.init.me.id,av:ST.av});setTimeout(()=>{ST.claimSent=false;},4000);}if(m.s.battle)ST.deadline=Date.now()+m.s.battle.endsIn;sRender();}if(m.t==='toast')toast(m.msg);if(m.t==='fx'){if(m.k==='wrong'){toast('Not quite! Try again.');const l=$('#bline');if(l&&!RM){l.classList.remove('shake');void l.offsetWidth;l.classList.add('shake');}}if(m.k==='right')sBurst($('#s-dock'),['🧩','✨','⭐'],14);if(m.k==='cheer'&&ST.mini)ST.mini.react('happy',m.tier);}}
+    ST.rushItems=all.filter(x=>!x.p).map(x=>x.grp&&pas[x.grp]?{...x,title:pas[x.grp].title,text:pas[x.grp].text}:x);ST.rushVer=m.ver;ST.rushBuf=null;ST.qKey='';sRender();}return;}if(m.t==='state'){ST.lastState=Date.now();ST.s=m.s;ST.me=m.me;ST.my=m.my;if(CR.inRunner&&CR.init.me&&!ST.me&&!ST.claimSent){ST.claimSent=true;sSend({t:'claim',crId:CR.init.me.id,av:ST.av});setTimeout(()=>{ST.claimSent=false;},4000);}if(m.s.battle)ST.deadline=Date.now()+m.s.battle.endsIn;ST.rushEnd=m.s.rush?Date.now()+m.s.rush.endsIn:null;sRender();}if(m.t==='toast')toast(m.msg);if(m.t==='fx'){if(m.k==='wrong'){toast('Not quite! Try again.');const l=$('#bline');if(l&&!RM){l.classList.remove('shake');void l.offsetWidth;l.classList.add('shake');}}if(m.k==='right')sBurst($('#s-dock'),['🧩','✨','⭐'],14);if(m.k==='cheer'&&ST.mini)ST.mini.react('happy',m.tier);}}
 function sWake(){if(document.hidden||MODE!=='student'||ST.embedded||!JOIN||typeof Peer==='undefined')return;if(!ST.conn||!ST.conn.open){if(ST.peer)studentConnect();return;}const t0=ST.lastState||0;try{ST.conn.send({t:'hello',cid:cid()});}catch(e){studentConnect();return;}setTimeout(()=>{if((ST.lastState||0)===t0&&!document.hidden&&ST.conn&&ST.conn.open)studentConnect();},5000);}
 document.addEventListener('visibilitychange',sWake);
 /* ===== voice answers (tablet): record a spoken answer (max 20 s) and send it to the teacher in small base64 parts ===== */
@@ -2729,18 +2739,19 @@ function rushNorm(t){t=String(t||'').toLowerCase().replace(/[‘’ʼ]/g,"'").re
 function rushOkF(given,alts){const g=rushNorm(given),r=String(given||'').toLowerCase().replace(/[.,!?;:"]/g,' ').replace(/\s+/g,' ').trim();return alts.some(a=>rushNorm(a)===g||String(a).toLowerCase().replace(/[.,!?;:"]/g,' ').replace(/\s+/g,' ').trim()===r);}
 function sRushDock(s,me){const R=s.rush,my=(ST.my&&ST.my.rush)||{done:{},retry:{},a:0,ok:0,streak:0},pop=$('#s-pop'),dock=$('#s-dock');
   if(!ST.rushItems||ST.rushVer!==R.ver){if(ST.rushAsked!==R.ver){ST.rushAsked=R.ver;ST.rushAskedAt=Date.now();sSend({t:'rush-get'});}const k='load|'+R.ver;if(ST.qKey!==k){ST.qKey=k;pop.className='s-pop';pop.innerHTML='<div class="qp">⚡ Loading questions…</div><small class="hint">If nothing appears in a few seconds, reload this page.</small>';pop.hidden=false;dock.innerHTML='';}return;}
-  if(!ST.rush||ST.rush.ver!==R.ver)ST.rush={ver:R.ver,order:rushOrder(ST.rushItems,ST.me+'|'+R.ver),placed:[],fb:null,retried:{},draft:null};
+  if(!ST.rush||ST.rush.ver!==R.ver)ST.rush={ver:R.ver,order:rushOrder(ST.rushItems,ST.me+'|'+R.ver),placed:[],fb:null,retried:{},sent:{},draft:null};
   const L=ST.rush,items=ST.rushItems,byId=Object.fromEntries(items.map(x=>[x.id,x])),unitT=n=>{const u=(R.units||[]).find(x=>x.n===n);return u?('U'+u.n+' '+u.title):'U'+n;};
-  ST.rushEnd=Date.now()+R.endsIn;const head=`<div class="qtag k-RUSH">⚡ Practice Rush · <span id="rtm">${fmtTime(ST.rushEnd-Date.now())}</span></div>`;
+  if(!ST.rushEnd)ST.rushEnd=Date.now()+R.endsIn;const head=`<div class="qtag k-RUSH">⚡ Practice Rush · <span id="rtm">${fmtTime(ST.rushEnd-Date.now())}</span></div>`;
   if(!R.on){const key='end|'+R.ver+'|'+my.a+'|'+my.ok;if(ST.qKey===key)return;ST.qKey=key;const per={};Object.entries(my.done||{}).forEach(([id,v])=>{const it=byId[id];if(!it)return;const x=per[it.u]||(per[it.u]={a:0,ok:0});x.a++;if(v)x.ok++;});
     const rows=(R.units||[]).map(u=>{const x=per[u.n]||{a:0,ok:0};const pc=x.a?Math.round(x.ok/x.a*100):null;return {u,x,pc};});const weak=rows.filter(r=>r.x.a>=2&&r.pc<70).sort((a,b)=>a.pc-b.pc);
     pop.className='s-pop';pop.innerHTML=`<div class="qtag k-RUSH">⏱ Time's up!</div><div class="qp">✓ ${my.ok} of ${my.a} correct${my.a?` · ${Math.round(my.ok/my.a*100)}%`:''}</div><div class="rmine">${rows.map(r=>`<div class="${rushPctCls(r.pc)}"><b>U${r.u.n}</b><span>${esc(r.u.title)}</span><em>${r.pc==null?'–':r.pc+'%'}</em></div>`).join('')}</div>`;pop.hidden=false;
     dock.innerHTML=weak.length?`<div class="dock-msg"><b>📚 Review these:</b><span>${weak.map(r=>`U${r.u.n} ${esc(r.u.title)}`).join('<br>')}</span></div>`:`<div class="dock-msg"><b>💪 Great work!</b><span>${my.a?'All your units are strong.':'Ask your teacher to start the next rush.'}</span></div>`;return;}
   let cur=null,retry=false;
   if(L.fb)cur=byId[L.fb.id];
-  else{const nid=L.order.find(id=>my.done[id]==null);if(nid)cur=byId[nid];else{const rid=L.order.find(id=>my.done[id]===0&&(my.retry||{})[id]==null&&!L.retried[id]);if(rid){cur=byId[rid];retry=true;}}}
-  const key=['q',R.ver,cur&&cur.id,retry,!!L.fb,my.a,L.placed.join(','),L.pick||''].join('|');if(ST.qKey===key){const e=$('#rtm');if(e)e.textContent=fmtTime(ST.rushEnd-Date.now());return;}ST.qKey=key;
+  else{const sent=L.sent||{},dn=id=>my.done[id]!=null?my.done[id]:sent[id];const nid=L.order.find(id=>dn(id)==null);if(nid)cur=byId[nid];else{const rid=L.order.find(id=>dn(id)===0&&(my.retry||{})[id]==null&&!L.retried[id]);if(rid){cur=byId[rid];retry=true;}}}
   const prog=`<div class="rprog"><span>✓ ${my.ok}</span><span>${my.a} answered</span>${my.streak>=3?`<span>🔥 ${my.streak}</span>`:''}</div>`;
+  /* the score line updates in place: a late state must not redraw the question (a student may be typing) */
+  const key=['q',R.ver,cur&&cur.id,retry,!!L.fb,L.placed.join(','),L.pick||''].join('|');if(ST.qKey===key){const e=$('#rtm');if(e)e.textContent=fmtTime(ST.rushEnd-Date.now());const pe=pop.querySelector('.rprog');if(pe&&pe.outerHTML!==prog)pe.outerHTML=prog;return;}ST.qKey=key;
   pop.className='s-pop';pop.hidden=false;
   if(!cur){pop.innerHTML=head+prog+`<div class="qp">All ${items.length} done! 🎉</div>`;dock.innerHTML=`<div class="dock-msg"><b>Amazing!</b><span>You finished every question. Wait for the timer.</span></div>`;return;}
   L.cur=cur.id;L.retry=retry;const ut=`<small class="hint">${esc(unitT(cur.u))}${retry?' · 🔁 Try again':''}</small>`;
@@ -2767,8 +2778,8 @@ function sRushClick(a,b){const s=ST.s,L=ST.rush;if(!s||!s.rush||!L)return;const 
   if(a==='rush-pick'){given=b.dataset.w;ok=given===it.a;}
   else if(a==='rush-check'){if(it.k==='F'){const ta=$('#rans');given=ta?ta.value:'';if(!given.trim())return;ok=rushOkF(given,it.a);}else{given=L.placed.map(k=>L.tiles.find(t=>t.k===k).c).join(' ');ok=given===it.a;}}
   else return;
-  const msg={t:'rush',id:it.id,ok,given};if(L.retry){msg.retry=1;L.retried[it.id]=1;}
-  if(!sSend(msg))return;crTabletAnswer('rush:'+it.id+':'+(ok?'ok':'x'));
+  const msg={t:'rush',id:it.id,ok,given};if(L.retry)msg.retry=1;
+  if(!sSend(msg))return;if(L.retry)L.retried[it.id]=1;else{L.sent=L.sent||{};L.sent[it.id]=ok?1:0;}crTabletAnswer('rush:'+it.id+':'+(ok?'ok':'x'));
   if(ok){sBurst($('#s-dock'),['⭐','✨','🪙'],12);L.placed=[];L.draft=null;}else{L.fb={id:it.id,given:it.k==='V'?given:(it.k==='F'?given:given)};if(navigator.vibrate)try{navigator.vibrate(60);}catch(e){}}
   setTimeout(redraw,ok?250:0);}
 setInterval(()=>{const e=document.getElementById('rtm');if(e&&ST&&ST.rushEnd)e.textContent=fmtTime(ST.rushEnd-Date.now());const r=ST&&ST.s&&ST.s.rush;if(r&&r.on&&ST.rushVer!==r.ver&&ST.rushAskedAt&&Date.now()-ST.rushAskedAt>4000){ST.rushAskedAt=Date.now();ST.rushBuf=null;sSend({t:'rush-get'});}},1000);

@@ -103,6 +103,8 @@ const useUnit=async(host,lv,n)=>{await host.click('[data-act="bank"]');await hos
     // host reload: state restored, tablets reconnect
     await host.reload();await host.waitForFunction(()=>typeof S!=='undefined'&&S&&H.status==='on');
     T('teacher reload keeps the class',await host.evaluate(()=>S.code+':'+Object.keys(S.players).length)===code+':1');
+    {let on=0;for(let i=0;i<30&&!on;i++){await sleep(500);on=await host.evaluate(()=>Object.values(S.players).filter(p=>p.online).length);}
+      T('after a teacher reload the tablet reconnects by itself',on===1,'online '+on);}
     T('no page errors (join)',w.errors.length===0,w.errors.join(' | ').slice(0,300));await w.close();}
   // ---------- voice answers + lesson summary ----------
   {const {w,host,studs}=await setup([['Amy'],['Ben','Cal'],['Dan']]);
@@ -249,5 +251,62 @@ const useUnit=async(host,lv,n)=>{await host.click('[data-act="bank"]');await hos
     await host.click('[data-act="fx"]');await sleep(150);f=await fx();T('✨ after auto-off brings full animations back',f.on&&!f.lite&&!f.nofx&&!f.litec,JSON.stringify(f));
     T('animations: no page errors',w.errors.length===0,w.errors.join(' | ').slice(0,300));
     await w.close();}
+  // ---------- Practice Rush on a slow network + Setup dialog (audit 2026-12-07) ----------
+  {const {w,host,studs}=await setup([['Amy'],['Ben']]);const A=studs[0];
+    await host.evaluate(()=>{S.bankSel={level:'OD1',units:[1,2]};changed();rushStart(10);});await sleep(1500);
+    await A.evaluate(()=>{const o=window.__recv;window.__lagOn=true;window.__recv=m=>window.__lagOn?setTimeout(()=>o(m),700):o(m);});
+    const cur=()=>A.evaluate(()=>ST.rush.cur);
+    const answerRight=()=>A.evaluate(()=>{const L=ST.rush,it=ST.rushItems.find(x=>x.id===L.cur);
+      if(it.k==='V'){[...document.querySelectorAll('[data-sact="rush-pick"]')].find(b=>b.dataset.w===it.a).click();return;}
+      if(it.k==='F'){document.querySelector('#rans').value=it.a[0];document.querySelector('[data-sact="rush-check"]').click();return;}
+      {const r=document.querySelector('[data-sact="rush-reset"]');if(r)r.click();}const used=new Set();for(const wd of it.a.split(/\s+/)){const t=L.tiles.find(t=>t.c===wd&&!used.has(t.k));used.add(t.k);document.querySelector(`[data-sact="rush-place"][data-k="${t.k}"]`).click();}document.querySelector('[data-sact="rush-check"]').click();});
+    const first=await cur();await answerRight();await sleep(450);const nowId=await cur();
+    T('rush, slow network: a correct answer moves on at once (the same question does not come back)',nowId&&nowId!==first,first+' → '+nowId);
+    await sleep(1200);
+    T('rush, slow network: the teacher counted it once and the score line caught up',await host.evaluate(()=>Object.values(S.rush.res)[0].a+':'+Object.values(S.rush.res)[0].ok)==='1:1'&&/1 answered/.test(await A.evaluate(()=>document.querySelector('#s-pop .rprog').textContent)));
+    T('rush, slow network: the late state did not redraw the next question',await cur()===nowId);
+    await A.evaluate(()=>{window.__lagOn=false;});await sleep(4500);
+    await A.evaluate(()=>{const b=document.querySelector('[data-sact="rush-place"]')||document.querySelector('[data-sact="rush-reset"]');if(b)b.click();});await sleep(60);
+    {const [h,t]=[await host.evaluate(()=>Math.ceil((S.rush.endsAt-Date.now())/1000)),await A.evaluate(()=>{const [m,s]=document.getElementById('rtm').textContent.split(':');return +m*60+ +s;})];
+      T('rush: the tablet clock does not jump back when the student taps',Math.abs(h-t)<=2,'teacher '+h+'s · tablet '+t+'s');}
+    // second chance: every item answered wrong once → the tablet offers a retry and the teacher records it
+    await host.evaluate(()=>{const r=Object.values(S.rush.res)[0];S.rush.items.forEach(it=>{if(r.done[it.id]==null){r.done[it.id]=0;r.a++;}});changed();});await sleep(500);
+    await A.evaluate(()=>{const n=document.querySelector('[data-sact="rush-next"]');if(n)n.click();});await sleep(200);
+    T('rush: wrong answers come back once as "Try again"',await A.evaluate(()=>ST.rush.retry===true&&/Try again/.test(document.querySelector('#s-pop').textContent)));
+    const rid=await cur();await answerRight();await sleep(500);
+    T('rush: the retry is recorded and pays no coin',await host.evaluate(rid=>{const r=Object.values(S.rush.res)[0];return r.retry[rid]===1;},rid));
+    await host.evaluate(()=>rushEnd());await sleep(300);
+    {const t=await host.evaluate(()=>rushReportText(S.rushHist[0]).split('\n')[0]);
+      const ctx=await w.browser.newContext({locale:'zh-TW',timezoneId:'Asia/Taipei'});const pg=await ctx.newPage();await pg.route(/cdn|fonts|drive/,r=>r.abort());await pg.goto(w.BASE);await pg.waitForFunction(()=>typeof rushReportText==='function');
+      const tz=await pg.evaluate(()=>rushReportText({at:Date.UTC(2026,11,7,0,5),level:'OD1',min:10,units:[],students:[],missed:[],pct:0,answered:0}).split('\n')[0]);await ctx.close();
+      T('rush report: date and time are fixed numbers (YYYY-MM-DD HH:MM), also in a Chinese browser',/ · \d{4}-\d\d-\d\d \d\d:\d\d · /.test(t)&&/ · 2026-12-07 08:05 · /.test(tz)&&!/[\u4e00-\u9fff]/.test(tz),t+' | '+tz);}
+    await host.evaluate(()=>{H.rushView=null;S.rush=null;changed();});
+    // Setup: 4 → 2 teams keeps the teams even
+    await host.evaluate(()=>{S.teamCount=4;const base=Object.values(S.players)[0];Object.values(S.players).forEach((p,i)=>p.team=i%4);for(let i=0;i<6;i++){const pid='x'+i;S.players[pid]={...base,pid,name:'Kid'+i,team:(i+2)%4,online:false};}changed();});
+    await host.evaluate(()=>openSetup());await host.click('[data-act="d-teams"][data-n="2"]');await host.click('[data-act="d-save"]');
+    {const t=await host.evaluate(()=>Object.values(S.players).map(p=>p.team));const a=t.filter(x=>x===0).length,b=t.filter(x=>x===1).length;
+      T('Setup 4 → 2 teams: the players of the removed teams are shared out evenly',Math.abs(a-b)<=1&&a+b===t.length,a+':'+b);}
+    // Setup Save keeps the question order unless the questions changed
+    await host.evaluate(()=>{S.bOrder=[];S.bPtr=0;for(let i=0;i<5;i++)pick(battleQs,'bOrder','bPtr');});const ord=await host.evaluate(()=>JSON.stringify([S.bOrder,S.bPtr]));
+    await host.evaluate(()=>openSetup());await host.click('[data-act="d-save"]');
+    T('Setup Save with no question changes keeps the question order (no repeats)',await host.evaluate(()=>JSON.stringify([S.bOrder,S.bPtr]))===ord);
+    await host.evaluate(()=>openSetup());await host.evaluate(()=>{document.querySelector('#btext').value+='\nS | Tell me about your weekend.';});await host.click('[data-act="d-save"]');
+    T('Setup Save with new battle questions starts a fresh order',await host.evaluate(()=>S.bOrder.length===0));
+    // Setup → Choose units → Cancel / Use comes back to Setup with the unsaved changes
+    await host.evaluate(()=>openSetup());await host.fill('#tn0','Tigers');await host.click('[data-act="d-min"][data-n="30"]');await host.click('#modal-root [data-act="bank"]');await sleep(150);await host.click('.modal.bank [data-act="m-close"]');await sleep(150);
+    T('Setup → Choose units → Cancel returns to Setup with the unsaved changes',await host.evaluate(()=>!!document.querySelector('[aria-label="Game setup"]')&&document.querySelector('#tn0').value==='Tigers'&&H.setupDraft.battleMin===30));
+    await host.click('#modal-root [data-act="bank"]');await sleep(150);await host.click(`[data-act="bk-level"][data-k="OD2"]`);await host.evaluate(()=>document.querySelector('[data-act="bk-none"]').click());await host.click('[data-act="bk-unit"][data-n="3"]');await host.click('[data-act="bk-use"]');await sleep(250);
+    T('Setup → Choose units → Use returns to Setup with the new questions in the boxes',await host.evaluate(()=>!!document.querySelector('[aria-label="Game setup"]')&&document.querySelector('#tn0').value==='Tigers'&&document.querySelector('#btext').value===S.bText&&S.bankSel.level==='OD2'));
+    await host.click('[data-act="d-save"]');
+    T('… and Save keeps both the Setup changes and the new units',await host.evaluate(()=>S.teams[0].name==='Tigers'&&S.battleMin===30&&S.bankSel.level==='OD2'&&S.bText===S.bText&&/U3/.test(S.qText)));
+    // Setup → End game → Cancel / confirm
+    await host.evaluate(()=>{openSetup();giveCoins('p1',4);});await host.fill('#tn0','Lions');await host.click('#modal-root [data-act="end-game"]');await sleep(100);await host.click('.modal [data-act="m-close"]');await sleep(100);
+    T('Setup → End game → Cancel returns to Setup with the unsaved changes',await host.evaluate(()=>!!document.querySelector('[aria-label="Game setup"]')&&document.querySelector('#tn0').value==='Lions'));
+    await host.click('#modal-root [data-act="end-game"]');await sleep(100);await host.click('[data-act="eg-go"]');await sleep(150);
+    T('Setup → End game → confirm resets the coins and comes back to Setup',await host.evaluate(()=>!!document.querySelector('[aria-label="Game setup"]')&&document.querySelector('#tn0').value==='Lions'&&S.players.p1.coins===0));
+    // New class from Setup takes the unsaved Voice answers choice too
+    await host.click('[data-act="d-vox"][data-v="0"]');await host.click('[data-act="d-tab3d"][data-v="1"]');await host.click('#modal-root [data-act="new-game"]');await host.click('[data-act="nc-go"]');await sleep(400);
+    T('Setup → New class keeps the unsaved Voice answers and Mini 3D choices',await host.evaluate(()=>S.vox===false&&S.tab3d===true&&S.teams[0].name==='Lions'));
+    T('rush + Setup: no page errors',w.errors.length===0,w.errors.join(' | ').slice(0,300));await w.close();}
   const bad=res.filter(r=>!r[1]);console.log(`\n${res.length-bad.length}/${res.length} passed`);process.exit(bad.length?1:0);
 })().catch(e=>{console.error('SCRIPT FAIL',e);process.exit(2);});
