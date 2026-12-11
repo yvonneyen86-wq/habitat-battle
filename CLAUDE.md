@@ -118,4 +118,5 @@ GitHub Pages serves `main` at the root. No build step. `preview.html` is optiona
 ## 課堂導航
 - 開工前先用 WebFetch 讀最新規格:https://reading-cert.vercel.app/cr-kit/spec.md
 - 做完用試車場測到 8 項全綠:https://reading-cert.vercel.app/cr-kit/testbench.html
+- 同一堂課(同一個 `session.id`)的遊戲狀態會一直留著:`crMode()` 用 `S.ltCard` 記住「這個 Learning Time 是哪張卡開的」。換到另一張卡(或 `?mode=` 不一樣)就清掉舊的、開這張卡自己的活動;同一張卡重開(白板重新整理)才接著做。2026-12-11 修:Words 卡之後的 Reading 卡會停在 Words。
 - `node tools/e2e/runner.js` 會在本機自動跑試車場的第 2–8 項(第 1 項「單獨打開能玩」由 `tests.js` / `lesson.js` 涵蓋);上線後仍建議用真實網址再手動確認一次。

@@ -2015,7 +2015,10 @@ function crHostSetup(){const init=CR.init;const sess=init.session||{};
 /* runner: the unit the runner sent (## Un … with # words/# reading/# grammar/# speak-write) becomes the Learning Time unit */
 function crLoadUnit(init){try{const lines=S.crLines||[];if(!lines.some(l=>/^##\s/.test(l)))return;const us=parseBankText(lines.join('\n'));if(!us.length)return;const lv=init.questions&&init.questions.level?(init.questions.series||'OD')+init.questions.level:(S.bankSel&&S.bankSel.level)||'OD';S.ltUnits=us.map(u=>ltFromUnit(u,lv));S.ltU=0;}catch(e){}}
 /* runner: index.html?mode=words|reading|grammar|speak opens that Learning Time activity right away (battle / none = normal console) */
-function crMode(){const m=(new URLSearchParams(location.search).get('mode')||'').toLowerCase();const cat={words:'words',reading:'reading',grammar:'grammar',speak:'sw',sw:'sw','speak-write':'sw'}[m];if(!cat||S.lt)return;const u=ltUnit();if(!u||!ltHas(u,cat))return;try{ltStart(cat);}catch(e){}}
+function crMode(){const m=(new URLSearchParams(location.search).get('mode')||'').toLowerCase();const cat={words:'words',reading:'reading',grammar:'grammar',speak:'sw',sw:'sw','speak-write':'sw'}[m];
+  /* the game state is kept for the whole class session, so an activity left open by an earlier card must not take over this card (2026-12-11: a Reading card after a Words card stayed on Words); the same card reopened (board refresh) keeps its progress */
+  const cid=String((CR.init&&CR.init.card&&CR.init.card.id)||'');const same=(S.ltCard||'')===cid;S.ltCard=cid;if(S.lt&&(!same||(cat&&S.lt.cat!==cat)))S.lt=null;
+  if(!cat||S.lt)return;const u=ltUnit();if(!u||!ltHas(u,cat))return;try{ltStart(cat);}catch(e){}}
 /* runner groups: cr:init may carry groups (init.groups / init.teams = [{id,name,students:[ids]}]) or a group on each student (group / groupId / groupName / team / teamName); each group becomes one game team (max 4; more groups share teams) */
 function crGroups(init,studs){const key=v=>v==null||v===''?null:String(typeof v==='object'?(v.id??v.name??''):v);const of={},groups=[],idx={};
   const addG=(k,name)=>{if(idx[k]==null){idx[k]=groups.length;groups.push({key:k,name:name==null?k:String(name)});}return idx[k];};
