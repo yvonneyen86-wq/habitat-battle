@@ -283,3 +283,111 @@ RQ | What is Kevin's problem? | He can't sleep at night. | He drinks too much wa
 RQ | What might keep Kevin awake at night? | tea, cola and his phone screen | exercise during the day | going to bed at eleven | sleeping in class
 RQ | Which is advice from Dr. Wu? | Go to bed at the same time every night. | Play games on your phone before bed. | Drink cola after 3 p.m. | Sleep in class in the morning.
 RQ | What do we learn about Dr. Wu? | He had the same problem when he was young. | He can't sleep well now. | He is Kevin's father. | He never gets any exercise.
+
+## U9 | Grammar Review: The Five Families |
+# choice
+Q | When I got home, my sister ___ a bath. | was taking | takes | took | has taken
+Q | I have lived in Zhubei ___ 2020. | since | for | in | ago
+Q | This song sounds ___. | beautiful | beautifully | beauty | more beautifully
+Q | My dad gave up ___ last year. | smoking | smoke | to smoke | smoked
+Q | The cake ___ by my mom yesterday. | was made | made | is made | was making
+Q | Nobody likes rainy days, ___? | do they | don't they | does he | doesn't it
+Q | Mr. Lin ___ at this school for ten years. | has taught | taught | is teaching | teaches
+Q | Please remember ___ off the lights when you leave. | to turn | turning | turn | turned
+Q | The boy hurt ___ when he fell off the bike. | himself | him | his | he
+Q | My uncle bought me a bike. = My uncle bought a bike ___ me. | for | to | with | at
+Q | The box is so heavy that I can't carry it. = The box is too heavy for me ___. | to carry | to carry it | carrying | carry
+Q | People speak English in many countries. = English ___ in many countries. | is spoken | speaks | is speaking | was spoke
+Q | "Where is Ivy?" "She has ___ to Japan. She'll be back next week." | gone | been | go | going
+Q | You had better ___ home now. It's getting dark. | go | to go | going | went
+Q | I enjoy ___ in summer. | swimming | to swim | swim | swam
+# cloze
+T | A Letter from Zhubei
+> Dear Grandma, I [1] in Zhubei since 2020, and I love it here. Last week our class [2] to the science museum by Mr. Lin. The robots there looked [3]!
+> My friend Amy enjoys [4] about space, so she asked the guide many questions. Nobody wanted to leave at five o'clock, [5]? I hope you can visit us soon. Love, Kevin
+K | 1 | have lived | lived | am living | live
+K | 2 | was taken | took | is taken | has taken
+K | 3 | amazing | amazingly | amaze | more amazingly
+K | 4 | reading | to read | read | reads
+K | 5 | did they | didn't they | did we | do they
+# reading-test
+T | Grammar Doctor Day
+> Last Friday was Grammar Doctor Day in Ms. Lin's class. First, every student took a test with eighteen questions from five grammar families: tenses, verbs, pronouns, adjectives and adverbs, and connectors with helping verbs. After the test, the students checked their own answers with a red pen and counted the mistakes in each family.
+> Then the students worked in pairs. A student who got a question right became the "doctor" for a partner who got it wrong. Kevin's weakest family was verbs. He wrote "The soup smells well," but his doctor, Amy, explained that verbs like smell, taste and sound are followed by an adjective, so the sentence should be "The soup smells good."
+> At the end of the class, everyone wrote down their three weakest families and two example sentences for each one. Ms. Lin said, "A good doctor finds the problem first. Circle the clues, find the family, and then use the rule. Don't guess by feeling."
+RQ | What did the students do right after the test? | They checked their own answers and counted their mistakes. | They went home early. | They wrote a letter to Ms. Lin. | They took a second test.
+RQ | Why did Amy become Kevin's doctor? | She got the question right and he got it wrong. | She is older than Kevin. | She is the class leader. | Ms. Lin chose her by chance.
+RQ | What was wrong with Kevin's sentence "The soup smells well"? | Smell is followed by an adjective, so it should be "good." | Soup cannot smell. | He should use "smelled." | The sentence needs "very." 
+RQ | What does Ms. Lin want her students to do when they answer a grammar question? | Find the clues and the family, then use the rule. | Guess by feeling. | Ask a doctor every time. | Write three sentences first.
+
+## U10 | Phase 4 Mock Test: Passive, so/too/enough, as...as, Modals |
+# choice
+Q | The windows ___ every Friday. | are cleaned | clean | were cleaning | cleaned
+Q | The new library will ___ next year. | be built | build | built | be building
+Q | Our homework has ___ by Ms. Chen. | been checked | checked | be checked | checking
+Q | The water is too cold ___. | to swim in | to swim in it | that we swim | for swimming in it
+Q | The question was ___ easy that everyone could answer it. | so | too | enough | very
+Q | Is Tim old ___ to ride a scooter? | enough | so | too | as
+Q | My bag is not as ___ as yours. | heavy | heavier | heaviest | more heavy
+Q | ___ you exercise, the healthier you will be. | The more | More | Most | The most
+Q | It's raining. You ___ take an umbrella. | had better | had better to | would like | could not
+Q | "Would you like some juice?" "___" | Yes, please. | Yes, I would like. | Yes, I like. | No, I don't.
+Q | Phones should not ___ in class. | be used | use | used | be using
+Q | Lisa sings as ___ as her sister. | well | good | better | best
+Q | When I was only five, I ___ already swim across the pool. | could | can | might | had better
+Q | The letter was ___ by Amy. | written | wrote | write | writing
+Q | Jack is ___ than any other boy in his class. | taller | the tallest | tall | as tall
+# cloze
+T | The New Bridge
+> Last year a new bridge [1] over the river near our school. Before that, the old bridge was [2] narrow that two cars could not pass at the same time. Now the new one is wide [3] for buses and bikes.
+> My grandpa says the river is not as clean [4] it was fifty years ago, but it [5] get cleaner if people stop throwing trash into it. We had better start with our own school.
+K | 1 | was built | built | is building | has built
+K | 2 | so | too | enough | very
+K | 3 | enough | so | too | as
+K | 4 | as | than | so | like
+K | 5 | might | mights | had better | would like
+# reading-test
+T | Sports Day Notice
+> Dear students, our Sports Day will be held on Friday, January 8. The games will start at 8:30, so you had better arrive at school before 8:00. The playground was painted last week, and the new lines can be seen clearly now.
+> This year the relay race is open to everyone. You do not have to be as fast as a professional runner; you only have to be fast enough to finish your part. The tug-of-war rope was too short last year for two big teams to hold, so a longer rope has been bought.
+> Lunch will be given out at 12:00 in the gym. If it rains, the games might be moved to the following Friday. Please check the school website that morning. The more students join, the more fun we will have!
+RQ | What time should students arrive at school on Sports Day? | before 8:00 | at 8:30 | at 12:00 | on the following Friday
+RQ | Why has a longer rope been bought? | Last year's rope was too short for two big teams. | The old rope was painted. | The teams were too small. | The gym needed a new rope.
+RQ | Who can join the relay race? | everyone who is fast enough to finish their part | only professional runners | only the fastest students | only teachers
+RQ | What will happen if it rains on January 8? | The games might be moved to the following Friday. | The games will be held in the gym. | Sports Day will be canceled. | Lunch will be served earlier.
+
+## U11 | The Ten Traps: Semester Review |
+# choice
+Q | "Where's Dad?" "He has ___ to the supermarket. He'll be back soon." | gone | been | go | going
+Q | I ___ my homework two hours ago. | finished | have finished | finish | am finishing
+Q | ___ the phone rang, I was taking a shower. | When | While | Because | Although
+Q | The cookies taste ___. | sweet | sweetly | sweeter than | sweetness
+Q | Do you mind ___ the door? | opening | to open | open | opened
+Q | Thank you for ___ me. | helping | help | to help | helped
+Q | This house ___ in 1980. | was built | built | is built | has built
+Q | Let's go to the movies, ___? | shall we | don't we | do we | will we
+Q | The box is too heavy for me ___. | to carry | to carry it | carrying it | that I can't carry
+Q | You had better ___ late. | not be | not to be | don't be | not being
+Q | Ken ___ to Tainan last weekend. | went | has gone | goes | has been
+Q | Peter is afraid of ___ in front of people. | singing | to sing | sing | sang
+Q | Your brother can't swim, ___? | can he | can't he | does he | doesn't he
+Q | I ___ Lisa since we were kids. | have known | knew | know | am knowing
+Q | Nobody was late, ___? | were they | weren't they | was he | wasn't it
+# cloze
+T | Exams Are Over!
+> Dear diary, the exams are finally over! I [1] my last test two hours ago, and now I feel free. My brother has [2] to Taichung for a camp, so the house is quiet.
+> [3] I was cleaning my room this morning, Mom called me for lunch. The noodles tasted [4]. In the afternoon I'm going to practice [5] the guitar for the winter concert.
+K | 1 | finished | have finished | finish | was finishing
+K | 2 | gone | been | go | went
+K | 3 | While | When | Because | So
+K | 4 | great | greatly | well | more great
+K | 5 | playing | to play | play | played
+# reading-test
+T | A Note from Ms. Lin
+> Dear class, this is my last note before the winter vacation. We have studied together for a whole semester, and I have seen all of you grow. In September, many of you wrote "He has been to the store" when Dad was still at the store. Now you know the difference between been and gone.
+> Here are the three traps that most of you still fall into. First, "ago" and "yesterday" cannot be used with have or has. Second, verbs like taste, smell and sound are followed by adjectives, not adverbs. Third, after "had better" we use "not" and the base form, so "You had better not be late" is right.
+> During the vacation, please write five sentences every week with your weakest trap, and bring your school exam papers to our first class in February. The more you practice, the fewer traps will catch you. Have a wonderful vacation!
+RQ | What did many students get wrong in September? | the difference between been and gone | the spelling of "vacation" | the past tense of "write" | the date of the first class
+RQ | Which sentence follows Ms. Lin's second rule? | The soup tastes good. | The soup tastes well. | The soup is tasting good. | The soup tastes goodly.
+RQ | What does Ms. Lin ask the students to do during the vacation? | Write five sentences a week with their weakest trap. | Take a grammar test every day. | Read a note every week. | Visit her in February.
+RQ | What does "The more you practice, the fewer traps will catch you" mean? | Practicing more means making fewer mistakes. | Traps are hard to catch. | Students should practice less. | There are fewer traps now.
