@@ -1,6 +1,6 @@
 /* Regression tests for bugs fixed in the 2026-11 audit (battle, Learning Time, joining/connection, bank parser).
    usage: node tools/e2e/tests.js   → prints PASS/FAIL per check, exit code 1 on any failure */
-const {setup}=require('./join');const {sleep}=require('./lib');
+const {setup}=require('./join');const {sleep,world}=require('./lib');
 const res=[];const T=(name,ok,info='')=>{res.push([name,ok]);console.log((ok?'PASS ':'FAIL ')+name+(info?'  · '+info:''));};
 const send=(pg,m)=>pg.evaluate(m=>sSend(m),m);
 const useUnit=async(host,lv,n)=>{await host.click('[data-act="bank"]');await host.click(`[data-act="bk-level"][data-k="${lv}"]`);await host.evaluate(()=>document.querySelector('[data-act="bk-none"]').click());await host.click(`[data-act="bk-unit"][data-n="${n}"]`);await host.click('[data-act="bk-use"]');await sleep(250);};
@@ -308,5 +308,28 @@ const useUnit=async(host,lv,n)=>{await host.click('[data-act="bank"]');await hos
     await host.click('[data-act="d-vox"][data-v="0"]');await host.click('[data-act="d-tab3d"][data-v="1"]');await host.click('#modal-root [data-act="new-game"]');await host.click('[data-act="nc-go"]');await sleep(400);
     T('Setup → New class keeps the unsaved Voice answers and Mini 3D choices',await host.evaluate(()=>S.vox===false&&S.tab3d===true&&S.teams[0].name==='Lions'));
     T('rush + Setup: no page errors',w.errors.length===0,w.errors.join(' | ').slice(0,300));await w.close();}
+  // ---------- classroom runner: the same tablet changes student (2026-12-14: the reloaded tablet kept the first student and her coins) ----------
+  {const w=await world();const bank=require('fs').readFileSync(require('path').join(__dirname,'..','..','bank','OD1.txt'),'utf8');const u1=bank.slice(bank.indexOf('## U1'),bank.indexOf('## U2')).split('\n').filter(l=>l.trim()&&!l.startsWith('//'));
+    const origin=w.BASE.replace(/\/index\.html$/,'');const parent=await w.mk('runner',origin+'/__runner.html').catch(()=>null);
+    const kids=[{id:'k1',name:'Amy'},{id:'k2',name:'Ben'},{id:'k3',name:'Cal'}];
+    const boardInit={type:'cr:init',screen:'board',session:{id:'s1',className:'OD1A'},card:{id:'c1',title:'Words',minutes:10},teacher:{id:'t1',name:'T'},students:kids,questions:{level:1,series:'OD',lines:u1},points:{}};
+    const tabInit=me=>({type:'cr:init',screen:'tablet',session:{id:'s1'},card:{id:'c1'},me,students:[],questions:null,points:{}});
+    /* the parent page plays the classroom runner: answers cr:hello with the init stored for that iframe */
+    await parent.evaluate(()=>{document.body.innerHTML='';window.__inits={};window.__join=null;window.onmessage=e=>{const m=e.data||{};const f=[...document.querySelectorAll('iframe')].find(f=>f.contentWindow===e.source);if(!f)return;if(m.type==='cr:hello'){const init=window.__inits[f.id];if(init)e.source.postMessage(init,'*');}if(m.type==='cr:ready'&&m.join)window.__join=m.join;};});
+    const open=async(id,init,url)=>{await parent.evaluate(({id,init,url})=>{window.__inits[id]=init;let f=document.getElementById(id);if(f)f.remove();f=document.createElement('iframe');f.id=id;f.style.cssText='width:900px;height:700px';f.src=url;document.body.appendChild(f);},{id,init,url});let fr;for(let i=0;i<40&&!fr;i++){await sleep(250);fr=parent.frames().find(f=>f.url().startsWith(url));}return fr;};
+    const board=await open('b',boardInit,origin+'/index.html?screen=board&mode=words');await board.waitForFunction(()=>typeof S!=='undefined'&&CR.inRunner&&S.crSession,null,{timeout:10000});await sleep(500);
+    const tablet=async me=>{const init=tabInit(me);init.join=await parent.evaluate(()=>window.__join);const fr=await open('t',init,origin+'/index.html?screen=tablet');await fr.waitForFunction(()=>typeof ST!=='undefined'&&ST.s&&ST.me,null,{timeout:10000}).catch(()=>{});await sleep(800);return fr;};
+    const who=fr=>fr.evaluate(()=>ST.s&&ST.s.players[ST.me]&&ST.s.players[ST.me].name);
+    let tab=await tablet({id:'k1',name:'Amy'});T('runner: the tablet claims the student the runner gave it',await who(tab)==='Amy',String(await who(tab)));
+    await board.evaluate(()=>{const p=Object.values(S.players).find(p=>p.crId==='k1');giveCoins(p.pid,2);});
+    tab=await tablet({id:'k2',name:'Ben'});/* the runner reloads the same tablet for the next student */
+    T('runner: the same tablet reloaded for another student shows that student',await who(tab)==='Ben',String(await who(tab)));
+    T('runner: the new student does not inherit the coins',await tab.evaluate(()=>ST.s.players[ST.me].coins)===0);
+    await board.evaluate(()=>{S.lt=null;ltStart('words');});await sleep(800);
+    await tab.evaluate(()=>{const bs=[...document.querySelectorAll('[data-sact="lt-place"]')].sort((a,b)=>a.dataset.k-b.dataset.k);bs.forEach(x=>document.querySelector(`[data-sact="lt-place"][data-k="${x.dataset.k}"]`).click());const c=document.querySelector('[data-sact="lt-check"]');if(c)c.click();});await sleep(800);
+    const coins=await board.evaluate(()=>Object.values(S.players).map(p=>p.crId+':'+p.coins).sort().join(' '));
+    T('runner: the new student\'s answer is credited to the new student',coins==='k1:2 k2:1 k3:0',coins);
+    tab=await tablet({id:'k2',name:'Ben'});T('runner: a board refresh / the same student again keeps the player',await who(tab)==='Ben'&&await tab.evaluate(()=>ST.s.players[ST.me].coins)===1);
+    T('runner change-student: no page errors',w.errors.length===0,w.errors.join(' | ').slice(0,300));await w.close();}
   const bad=res.filter(r=>!r[1]);console.log(`\n${res.length-bad.length}/${res.length} passed`);process.exit(bad.length?1:0);
 })().catch(e=>{console.error('SCRIPT FAIL',e);process.exit(2);});
