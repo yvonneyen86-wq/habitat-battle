@@ -331,5 +331,21 @@ const useUnit=async(host,lv,n)=>{await host.click('[data-act="bank"]');await hos
     T('runner: the new student\'s answer is credited to the new student',coins==='k1:2 k2:1 k3:0',coins);
     tab=await tablet({id:'k2',name:'Ben'});T('runner: a board refresh / the same student again keeps the player',await who(tab)==='Ben'&&await tab.evaluate(()=>ST.s.players[ST.me].coins)===1);
     T('runner change-student: no page errors',w.errors.length===0,w.errors.join(' | ').slice(0,300));await w.close();}
+  // ---------- heartbeat: a data channel dies without a 'close' event (2026-12-15: the tablet froze until a reload; the teacher saw it online) ----------
+  {const {w,host,studs}=await setup([['Amy'],['Ben']]);const t0=Date.now();
+    const cnA=await studs[0].evaluate(()=>ST.conn.cn);
+    await studs[0].evaluate(cn=>{window.__cutCn={[cn]:true};},cnA);/* Amy: only her channel is dead */
+    await studs[1].evaluate(()=>{window.__cutAll=true;});/* Ben: the whole network is gone */
+    const okA=await studs[0].waitForFunction(cn=>ST.conn&&ST.conn.open&&ST.conn.cn!==cn&&ST.me==='p1'&&ST.s&&Date.now()-ST.lastState<5000,cnA,{timeout:45000}).then(()=>true).catch(()=>false);
+    T('heartbeat: a tablet whose channel died silently reconnects by itself',okA,Math.round((Date.now()-t0)/1000)+'s');
+    await host.evaluate(()=>giveCoins('p1',5));await sleep(200);await send(studs[0],{t:'buy',item:'atk'});await sleep(400);
+    T('heartbeat: the tablet works normally after the reconnect',await host.evaluate(()=>S.players.p1.inv.atk===1&&S.players.p1.online===true));
+    const offB=await host.waitForFunction(()=>S.players.p2.online===false,null,{timeout:60000}).then(()=>true).catch(()=>false);
+    T('heartbeat: the teacher sees a silent tablet as offline within a minute',offB,Math.round((Date.now()-t0)/1000)+'s');
+    T('heartbeat: the live tablet stays online',await host.evaluate(()=>S.players.p1.online===true&&hasTablet('p1')&&!hasTablet('p2')));
+    await studs[1].evaluate(()=>{window.__cutAll=false;});
+    const backB=await host.waitForFunction(()=>S.players.p2.online===true,null,{timeout:30000}).then(()=>true).catch(()=>false);
+    T('heartbeat: when the network returns the tablet comes back without a reload',backB&&await studs[1].evaluate(()=>ST.me==='p2'&&ST.s&&ST.view!=='join'&&ST.view!=='conn'));
+    T('heartbeat: no page errors',w.errors.length===0,w.errors.join(' | ').slice(0,300));await w.close();}
   const bad=res.filter(r=>!r[1]);console.log(`\n${res.length-bad.length}/${res.length} passed`);process.exit(bad.length?1:0);
 })().catch(e=>{console.error('SCRIPT FAIL',e);process.exit(2);});

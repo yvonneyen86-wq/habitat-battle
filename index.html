@@ -1224,8 +1224,16 @@ function myView(pid){const b=S.battle,lt=ltMy(pid),rush=rushMy(pid);if(!pid||!b)
   return{qid:b.qid,ok:b.ok[pid]||0,act:b.acts[pid]||null,sub:sb?{text:sb.text,ok:sb.ok}:null,choice:b.choice[pid]??-1,buzz:b.buzz.indexOf(pid),bzNo:!!(b.bzNo&&b.bzNo[pid]),bzTurn:bzTurn(b)===pid,
     defender:!!(b.def&&p&&b.def.teams.includes(p.team)),blocked:!!(b.def&&b.def.blocks[pid]),spell:!!b.spells[pid],voice:voxMine(pid),
     vote:v?{mine:v.items.findIndex(x=>x.pid===pid),voted:v.votes[pid]??-1}:null,lt,rush};}
-function broadcast(){const s=pub();for(const[conn,info]of H.conns){if(conn.open){const me=info.pid&&S.players[info.pid]?info.pid:null;try{conn.send({t:'state',s,me,my:myView(me)});}catch(e){}}}}
-function sendTo(pid,m){for(const[conn,info]of H.conns)if(info.pid===pid&&conn.open)try{conn.send(m);}catch(e){}}
+function broadcast(){const s=pub();for(const[conn,info]of H.conns){if(conn.open&&!info.stale){const me=info.pid&&S.players[info.pid]?info.pid:null;try{conn.send({t:'state',s,me,my:myView(me)});}catch(e){}}}}
+function sendTo(pid,m){for(const[conn,info]of H.conns)if(info.pid===pid&&conn.open&&!info.stale)try{conn.send(m);}catch(e){}}
+/* heartbeat (2026-12-15): a tablet pings when it has heard nothing for HB_IDLE ms and reconnects after HB_DEAD ms; the host marks a channel stale after HB_LOST ms of silence
+   (player shown offline, no more state messages into a dead channel) and closes it after HB_DROP ms. A stale channel that speaks again is live at once — a signalling blip never closes a working channel. */
+const HB_IDLE=10000,HB_DEAD=25000,HB_LOST=45000,HB_DROP=300000;
+function hbAlive(conn,info){info.last=Date.now();if(info.stale){info.stale=false;if(info.pid&&S.players[info.pid]&&!S.players[info.pid].online){S.players[info.pid].online=true;changed();}}}
+function hbSweep(){const now=Date.now();let dirty=false;for(const[c,i]of H.conns){if(c===H.svConn||!i.last)continue;const q=now-i.last;
+  if(q>HB_DROP){try{c.close();}catch(e){}H.conns.delete(c);if(i.pid&&S.players[i.pid]&&!S.players[i.pid].manual&&![...H.conns.values()].some(x=>x.pid===i.pid&&!x.stale)){S.players[i.pid].online=false;dirty=true;}continue;}
+  if(q>HB_LOST&&!i.stale){i.stale=true;if(i.pid&&S.players[i.pid]&&!S.players[i.pid].manual&&![...H.conns.values()].some(x=>x.pid===i.pid&&!x.stale)){S.players[i.pid].online=false;dirty=true;}}}
+  if(dirty)changed();}
 const sendErr=(pid,msg)=>sendTo(pid,{t:'toast',msg});
 /* ===== lesson record: what each student did this lesson (for the teacher's 📋 Summary; never sent to the tablets) ===== */
 const REC0={w:0,w1:0,g:0,g1:0,so:0,rc:0,rcN:0,wr:0,wrG:0,sp:0,vo:0,bOk:0,bGreat:0,bN:0};
@@ -1621,13 +1629,14 @@ function startHost(){
   H.status='wait';H.statusText='Connecting…';renderHeader();
   const peer=new Peer(peerIdFor(S.code),peerOpts());H.peer=peer;
   peer.on('open',()=>{clearTimeout(H.rt);H.status='on';H.statusText='Ready for players';H.retries=0;renderHeader();if(CR.inRunner&&!H.crReady){H.crReady=true;CR.ready(S.code);}});
-  peer.on('connection',conn=>{H.conns.set(conn,{pid:null,cid:null});conn.on('data',m=>{try{onStudent(conn,m);}catch(e){console.error(e);}});conn.on('close',()=>dropConn(conn));conn.on('error',()=>{if(!conn.open)dropConn(conn);});});
+  peer.on('connection',conn=>{H.conns.set(conn,{pid:null,cid:null,last:Date.now()});conn.on('data',m=>{try{onStudent(conn,m);}catch(e){console.error(e);}});conn.on('close',()=>dropConn(conn));conn.on('error',()=>{if(!conn.open)dropConn(conn);});});
   peer.on('disconnected',()=>{if(peer!==H.peer)return;if(!peer.destroyed){H.status='wait';H.statusText='Reconnecting…';renderHeader();setTimeout(()=>{try{peer.reconnect();}catch(e){}},1500);}});
-  peer.on('error',e=>{if(peer!==H.peer)return;if(['unavailable-id','network','server-error','socket-error','socket-closed'].includes(e.type)){H.status='wait';H.statusText=e.type==='unavailable-id'?'Re-opening the room…':'Network problem, retrying…';renderHeader();H.retries=(H.retries||0)+1;clearTimeout(H.rt);H.rt=setTimeout(()=>{if(H.peer!==peer)return;if(!peer.destroyed&&!peer.disconnected&&peer.open){H.status='on';H.statusText='Ready for players';renderHeader();return;}/* tablets that are still connected keep working without the signalling server: only rebuild the room when it is really gone or nobody is connected */if(peer.destroyed||![...H.conns.keys()].some(c=>c.open))startHost();},Math.min(10000,2000+H.retries*1000));}});
+  peer.on('error',e=>{if(peer!==H.peer)return;if(['unavailable-id','network','server-error','socket-error','socket-closed'].includes(e.type)){H.status='wait';H.statusText=e.type==='unavailable-id'?'Re-opening the room…':'Network problem, retrying…';renderHeader();H.retries=(H.retries||0)+1;clearTimeout(H.rt);H.rt=setTimeout(()=>{if(H.peer!==peer)return;if(!peer.destroyed&&!peer.disconnected&&peer.open){H.status='on';H.statusText='Ready for players';renderHeader();return;}/* tablets that are still connected keep working without the signalling server: only rebuild the room when it is really gone or nobody is connected */if(peer.destroyed||![...H.conns].some(([c,i])=>c.open&&!i.stale))startHost();},Math.min(10000,2000+H.retries*1000));}});
 }
 function dropConn(conn){const info=H.conns.get(conn);H.conns.delete(conn);if(info&&info.pid&&S.players[info.pid]){if(![...H.conns.values()].some(x=>x.pid===info.pid)&&!S.players[info.pid].manual){S.players[info.pid].online=false;changed();}}}
 function onStudent(conn,m){
-  const info=H.conns.get(conn);if(!info||!m||typeof m!=='object')return;
+  const info=H.conns.get(conn);if(!info||!m||typeof m!=='object')return;hbAlive(conn,info);
+  if(m.t==='ping'){try{conn.send({t:'pong'});}catch(e){}return;}
   if(m.t==='hello'){info.cid=String(m.cid||'').slice(0,40);let pid=S.cidMap[info.cid];const cr=m.crId==null?'':String(m.crId).slice(0,80);
     /* runner: the same tablet reloaded for another student (new `me`) sends the new crId; the old player must not come back on this device (2026-12-14) */
     if(cr&&pid&&S.players[pid]&&S.players[pid].crId!==cr){delete S.cidMap[info.cid];pid=null;}info.pid=pid&&S.players[pid]?pid:null;if(info.pid)S.players[info.pid].online=true;conn.send({t:'state',s:pub(),me:info.pid,my:myView(info.pid)});render();return;}
@@ -1695,7 +1704,7 @@ function hostShell(){
   makeQR($('#qr'),220);fxSetup();apply3d();setTimeout(warm3d,4000);
   setInterval(tick,1000);
 }
-function tick(){rushTick();{const e2=$('#rush-clock2');if(e2&&S.rush&&S.rush.on)e2.textContent=fmtTime(S.rush.endsAt-Date.now());}
+function tick(){rushTick();hbSweep();{const e2=$('#rush-clock2');if(e2&&S.rush&&S.rush.on)e2.textContent=fmtTime(S.rush.endsAt-Date.now());}
   const b=S&&S.battle;if(!b||S.phase!=='battle')return;
   const left=b.endsAt-Date.now();const el=$('#tm');if(el){el.textContent=fmtTime(left);el.classList.toggle('warn',left<120000);}
   if(left<=0&&!b.timeUpShown){b.timeUpShown=true;save();banner("TIME'S UP!",'Finish this round, then press End Battle','#f08c00');beep(440,.3);}
@@ -2293,7 +2302,7 @@ function openStudentView(pid){
   svOptions(pid);ST.conn.send({t:'hello',cid:cidv});
   requestAnimationFrame(fxResize);
 }
-function hasTablet(pid){for(const[c,i]of H.conns)if(c!==H.svConn&&i.pid===pid&&c.open)return true;return false;}
+function hasTablet(pid){for(const[c,i]of H.conns)if(c!==H.svConn&&i.pid===pid&&c.open&&!i.stale)return true;return false;}
   function bpOrder(){const ps=Object.values(S.players).filter(p=>!p.pre).sort((a,b)=>a.team-b.team||a.pid.localeCompare(b.pid,undefined,{numeric:true}));const free=ps.filter(p=>!hasTablet(p.pid));return free.length?free:ps;}
   function openBoardPlay(pid){H.bp={on:true,pid:null};document.body.classList.add('bp-on');const o=bpOrder();pid=pid||(o[0]&&o[0].pid)||'new';bpSwitch(pid);}
   function closeBoardPlay(){if(H.bp)H.bp.on=false;document.body.classList.remove('bp-on');closeStudentView();render();}
@@ -2329,19 +2338,24 @@ function studentConnect(){
   peer.on('open',()=>{if(ST.peer!==peer)return;
     const conn=peer.connect(peerIdFor(JOIN),{reliable:true,serialization:'json'});ST.conn=conn;
     const to=setTimeout(()=>{if(ST.conn===conn&&!conn.open){ST.status='Still trying to reach the teacher…';sRender();retrySoon();}},9000);
-    conn.on('open',()=>{clearTimeout(to);conn.send(helloMsg());});
+    conn.on('open',()=>{clearTimeout(to);ST.lastMsg=Date.now();conn.send(helloMsg());});
     conn.on('data',sRecv);
     conn.on('close',()=>{clearTimeout(to);if(ST.conn!==conn)return;ST.status='Connection lost. Reconnecting…';ST.s=null;ST.view='';sRender();retrySoon();});
   });
   peer.on('error',e=>{if(ST.peer!==peer||(ST.conn&&ST.conn.open))return;ST.status=e.type==='peer-unavailable'?`Game ${JOIN} is not open yet. Waiting for the teacher…`:'Connection problem. Retrying…';sRender();retrySoon();});
 }
 function crTabletAnswer(answer){const s=ST.s,b=s&&s.battle;if(!CR.inRunner||!CR.init.me)return;crEvent('answer',{student:CR.init.me.id,question:b&&b.q?b.q.ci:undefined,answer:String(answer).slice(0,300),correct:null,auto:false});}
-function sRecv(m){if(!m)return;if(m.t==='rush-items'){if(m.items){ST.rushItems=m.items;ST.rushVer=m.ver;ST.qKey='';sRender();return;}
+function sRecv(m){if(!m)return;ST.lastMsg=Date.now();if(m.t==='pong')return;if(m.t==='rush-items'){if(m.items){ST.rushItems=m.items;ST.rushVer=m.ver;ST.qKey='';sRender();return;}
   if(!ST.rushBuf||ST.rushBuf.ver!==m.ver||ST.rushBuf.of!==m.of)ST.rushBuf={ver:m.ver,of:m.of,parts:{}};ST.rushBuf.parts[m.part]=m.list||[];
   if(Object.keys(ST.rushBuf.parts).length===m.of){const all=[].concat(...Array.from({length:m.of},(_,i)=>ST.rushBuf.parts[i]));const pas={};all.forEach(x=>{if(x.p)pas[x.p]=x;});
     ST.rushItems=all.filter(x=>!x.p).map(x=>x.grp&&pas[x.grp]?{...x,title:pas[x.grp].title,text:pas[x.grp].text}:x);ST.rushVer=m.ver;ST.rushBuf=null;ST.qKey='';sRender();}return;}if(m.t==='state'){ST.lastState=Date.now();ST.s=m.s;ST.me=m.me;ST.my=m.my;if(CR.inRunner&&CR.init.me&&!ST.me&&!ST.claimSent){ST.claimSent=true;sSend({t:'claim',crId:CR.init.me.id,av:ST.av});setTimeout(()=>{ST.claimSent=false;},4000);}if(m.s.battle)ST.deadline=Date.now()+m.s.battle.endsIn;ST.rushEnd=m.s.rush?Date.now()+m.s.rush.endsIn:null;sRender();}if(m.t==='toast')toast(m.msg);if(m.t==='fx'){if(m.k==='wrong'){toast('Not quite! Try again.');const l=$('#bline');if(l&&!RM){l.classList.remove('shake');void l.offsetWidth;l.classList.add('shake');}}if(m.k==='right')sBurst($('#s-dock'),['🧩','✨','⭐'],14);if(m.k==='cheer'&&ST.mini)ST.mini.react('happy',m.tier);}}
 function sWake(){if(document.hidden||MODE!=='student'||ST.embedded||!JOIN||typeof Peer==='undefined')return;if(!ST.conn||!ST.conn.open){if(ST.peer)studentConnect();return;}const t0=ST.lastState||0;try{ST.conn.send(helloMsg());}catch(e){studentConnect();return;}setTimeout(()=>{if((ST.lastState||0)===t0&&!document.hidden&&ST.conn&&ST.conn.open)studentConnect();},5000);}
 document.addEventListener('visibilitychange',sWake);
+/* heartbeat: a data channel can die without a 'close' event (Wi-Fi drop, sleeping tablet); without it the tablet froze until a reload (2026-12-15) */
+function sBeat(){if(MODE!=='student'||ST.embedded||!JOIN||document.hidden||!ST.conn||!ST.conn.open)return;const now=Date.now(),idle=now-(ST.lastMsg||now);
+  if(idle>HB_DEAD){ST.status='Connection lost. Reconnecting…';ST.lastMsg=now;studentConnect();return;}
+  if(idle>HB_IDLE&&now-(ST.pingAt||0)>HB_IDLE){ST.pingAt=now;try{ST.conn.send({t:'ping'});}catch(e){studentConnect();}}}
+setInterval(sBeat,5000);/* MODE can become 'student' later (classroom-runner tablet), so the guard is inside sBeat */
 /* ===== voice answers (tablet): record a spoken answer (max 20 s) and send it to the teacher in small base64 parts ===== */
 const VOX={state:'idle',key:'',id:'',rec:null,stream:null,chunks:[],t0:0,tick:null,stopT:null,sendT:null,cancel:false};
 function voxCan(){return !!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);}
