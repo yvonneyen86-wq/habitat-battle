@@ -332,7 +332,10 @@ const useUnit=async(host,lv,n)=>{await host.click('[data-act="bank"]');await hos
     tab=await tablet({id:'k2',name:'Ben'});T('runner: a board refresh / the same student again keeps the player',await who(tab)==='Ben'&&await tab.evaluate(()=>ST.s.players[ST.me].coins)===1);
     T('runner change-student: no page errors',w.errors.length===0,w.errors.join(' | ').slice(0,300));await w.close();}
   // ---------- heartbeat: a data channel dies without a 'close' event (2026-12-15: the tablet froze until a reload; the teacher saw it online) ----------
-  {const {w,host,studs}=await setup([['Amy'],['Ben']]);const t0=Date.now();
+  {const {w,host,studs}=await setup([['Amy'],['Ben'],['Cal']]);const t0=Date.now();
+    /* Cal only watches: he never sends anything while the teacher's screen keeps changing (state every 3 s) — he must never be shown offline (GM review 2026-12-15) */
+    const cnC=await studs[2].evaluate(()=>ST.conn.cn);
+    await host.evaluate(()=>{window.__rec=[];setInterval(()=>changed(),3000);setInterval(()=>__rec.push(S.players.p3.online===true&&hasTablet('p3')),1000);});
     const cnA=await studs[0].evaluate(()=>ST.conn.cn);
     await studs[0].evaluate(cn=>{window.__cutCn={[cn]:true};},cnA);/* Amy: only her channel is dead */
     await studs[1].evaluate(()=>{window.__cutAll=true;});/* Ben: the whole network is gone */
@@ -346,6 +349,10 @@ const useUnit=async(host,lv,n)=>{await host.click('[data-act="bank"]');await hos
     await studs[1].evaluate(()=>{window.__cutAll=false;});
     const backB=await host.waitForFunction(()=>S.players.p2.online===true,null,{timeout:30000}).then(()=>true).catch(()=>false);
     T('heartbeat: when the network returns the tablet comes back without a reload',backB&&await studs[1].evaluate(()=>ST.me==='p2'&&ST.s&&ST.view!=='join'&&ST.view!=='conn'));
+    while(Date.now()-t0<72000)await sleep(500);
+    const rec=await host.evaluate(()=>__rec);
+    T('heartbeat: a quiet tablet that only receives state is never shown offline (70 s)',rec.length>=60&&rec.every(Boolean),rec.filter(x=>!x).length+' offline samples of '+rec.length);
+    T('heartbeat: the quiet tablet did not reconnect',await studs[2].evaluate(cn=>ST.conn&&ST.conn.open&&ST.conn.cn===cn&&ST.status!=='Connection lost. Reconnecting…',cnC));
     T('heartbeat: no page errors',w.errors.length===0,w.errors.join(' | ').slice(0,300));await w.close();}
   const bad=res.filter(r=>!r[1]);console.log(`\n${res.length-bad.length}/${res.length} passed`);process.exit(bad.length?1:0);
 })().catch(e=>{console.error('SCRIPT FAIL',e);process.exit(2);});

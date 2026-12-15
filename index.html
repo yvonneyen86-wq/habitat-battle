@@ -2330,7 +2330,7 @@ const ST={s:null,me:null,my:null,view:'',team:null,char:null,name:'',av:store('h
 /* inside the classroom runner the hello carries the runner's student id, so the host can tell that this tablet now belongs to someone else */
 function helloMsg(){const m={t:'hello',cid:cid()};if(CR.inRunner&&CR.init&&CR.init.me&&CR.init.me.id!=null)m.crId=String(CR.init.me.id);return m;}
 function cid(){let c=store('habitat-cid-'+JOIN);if(!c){c=Math.random().toString(36).slice(2)+Date.now().toString(36);store('habitat-cid-'+JOIN,c);}return c;}
-function sSend(m){if(ST.conn&&ST.conn.open){try{ST.conn.send(m);return true;}catch(e){}}toast('Not connected. Trying again…');return false;}
+function sSend(m){if(ST.conn&&ST.conn.open){try{ST.conn.send(m);ST.lastSent=Date.now();return true;}catch(e){}}toast('Not connected. Trying again…');return false;}
 function studentConnect(){
   if(typeof Peer==='undefined'){ST.status='No internet connection. Check the Wi-Fi and reload.';sRender();return;}
   clearTimeout(ST.retry);const old=ST.peer;ST.peer=ST.conn=null;try{old&&old.destroy();}catch(e){}
@@ -2338,7 +2338,7 @@ function studentConnect(){
   peer.on('open',()=>{if(ST.peer!==peer)return;
     const conn=peer.connect(peerIdFor(JOIN),{reliable:true,serialization:'json'});ST.conn=conn;
     const to=setTimeout(()=>{if(ST.conn===conn&&!conn.open){ST.status='Still trying to reach the teacher…';sRender();retrySoon();}},9000);
-    conn.on('open',()=>{clearTimeout(to);ST.lastMsg=Date.now();conn.send(helloMsg());});
+    conn.on('open',()=>{clearTimeout(to);ST.lastMsg=ST.lastSent=Date.now();conn.send(helloMsg());});
     conn.on('data',sRecv);
     conn.on('close',()=>{clearTimeout(to);if(ST.conn!==conn)return;ST.status='Connection lost. Reconnecting…';ST.s=null;ST.view='';sRender();retrySoon();});
   });
@@ -2349,12 +2349,14 @@ function sRecv(m){if(!m)return;ST.lastMsg=Date.now();if(m.t==='pong')return;if(m
   if(!ST.rushBuf||ST.rushBuf.ver!==m.ver||ST.rushBuf.of!==m.of)ST.rushBuf={ver:m.ver,of:m.of,parts:{}};ST.rushBuf.parts[m.part]=m.list||[];
   if(Object.keys(ST.rushBuf.parts).length===m.of){const all=[].concat(...Array.from({length:m.of},(_,i)=>ST.rushBuf.parts[i]));const pas={};all.forEach(x=>{if(x.p)pas[x.p]=x;});
     ST.rushItems=all.filter(x=>!x.p).map(x=>x.grp&&pas[x.grp]?{...x,title:pas[x.grp].title,text:pas[x.grp].text}:x);ST.rushVer=m.ver;ST.rushBuf=null;ST.qKey='';sRender();}return;}if(m.t==='state'){ST.lastState=Date.now();ST.s=m.s;ST.me=m.me;ST.my=m.my;if(CR.inRunner&&CR.init.me&&!ST.me&&!ST.claimSent){ST.claimSent=true;sSend({t:'claim',crId:CR.init.me.id,av:ST.av});setTimeout(()=>{ST.claimSent=false;},4000);}if(m.s.battle)ST.deadline=Date.now()+m.s.battle.endsIn;ST.rushEnd=m.s.rush?Date.now()+m.s.rush.endsIn:null;sRender();}if(m.t==='toast')toast(m.msg);if(m.t==='fx'){if(m.k==='wrong'){toast('Not quite! Try again.');const l=$('#bline');if(l&&!RM){l.classList.remove('shake');void l.offsetWidth;l.classList.add('shake');}}if(m.k==='right')sBurst($('#s-dock'),['🧩','✨','⭐'],14);if(m.k==='cheer'&&ST.mini)ST.mini.react('happy',m.tier);}}
-function sWake(){if(document.hidden||MODE!=='student'||ST.embedded||!JOIN||typeof Peer==='undefined')return;if(!ST.conn||!ST.conn.open){if(ST.peer)studentConnect();return;}const t0=ST.lastState||0;try{ST.conn.send(helloMsg());}catch(e){studentConnect();return;}setTimeout(()=>{if((ST.lastState||0)===t0&&!document.hidden&&ST.conn&&ST.conn.open)studentConnect();},5000);}
+function sWake(){if(document.hidden||MODE!=='student'||ST.embedded||!JOIN||typeof Peer==='undefined')return;if(!ST.conn||!ST.conn.open){if(ST.peer)studentConnect();return;}const t0=ST.lastState||0;try{ST.conn.send(helloMsg());ST.lastSent=ST.wakeAt=Date.now();}catch(e){studentConnect();return;}setTimeout(()=>{if((ST.lastState||0)===t0&&!document.hidden&&ST.conn&&ST.conn.open)studentConnect();},5000);}
 document.addEventListener('visibilitychange',sWake);
 /* heartbeat: a data channel can die without a 'close' event (Wi-Fi drop, sleeping tablet); without it the tablet froze until a reload (2026-12-15) */
 function sBeat(){if(MODE!=='student'||ST.embedded||!JOIN||document.hidden||!ST.conn||!ST.conn.open)return;const now=Date.now(),idle=now-(ST.lastMsg||now);
-  if(idle>HB_DEAD){ST.status='Connection lost. Reconnecting…';ST.lastMsg=now;studentConnect();return;}
-  if(idle>HB_IDLE&&now-(ST.pingAt||0)>HB_IDLE){ST.pingAt=now;try{ST.conn.send({t:'ping'});}catch(e){studentConnect();}}}
+  /* reconnect when nothing has been HEARD for HB_DEAD ms (sWake's own 5 s hello check runs first after a wake-up, so no double reconnect) */
+  if(idle>HB_DEAD&&now-(ST.wakeAt||0)>6000){ST.status='Connection lost. Reconnecting…';ST.lastMsg=now;studentConnect();return;}
+  /* ping when nothing has been SENT for HB_IDLE ms — a quiet student who only watches still receives state all the time, and the host must hear from the tablet to keep it live */
+  if(now-(ST.lastSent||0)>HB_IDLE){try{ST.conn.send({t:'ping'});ST.lastSent=now;}catch(e){studentConnect();}}}
 setInterval(sBeat,5000);/* MODE can become 'student' later (classroom-runner tablet), so the guard is inside sBeat */
 /* ===== voice answers (tablet): record a spoken answer (max 20 s) and send it to the teacher in small base64 parts ===== */
 const VOX={state:'idle',key:'',id:'',rec:null,stream:null,chunks:[],t0:0,tick:null,stopT:null,sendT:null,cancel:false};
