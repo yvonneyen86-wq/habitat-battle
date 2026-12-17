@@ -331,6 +331,21 @@ const useUnit=async(host,lv,n)=>{await host.click('[data-act="bank"]');await hos
     T('runner: the new student\'s answer is credited to the new student',coins==='k1:2 k2:1 k3:0',coins);
     tab=await tablet({id:'k2',name:'Ben'});T('runner: a board refresh / the same student again keeps the player',await who(tab)==='Ben'&&await tab.evaluate(()=>ST.s.players[ST.me].coins)===1);
     T('runner change-student: no page errors',w.errors.length===0,w.errors.join(' | ').slice(0,300));await w.close();}
+  // ---------- Sentence Builder: a second correct word order is right (2026-12-16 class, OD4 U5: one team was stuck for 10 minutes) ----------
+  {const {w,host,studs}=await setup([['Amy'],['Ben']]);
+    const fs=require('fs'),path=require('path');const bank=new Set();for(const l of ['OD1','OD2','OD3','OD4','OD5'])fs.readFileSync(path.join(__dirname,'..','..','bank',l+'.txt'),'utf8').split(/\r?\n/).forEach(x=>{const p=x.split('|').map(y=>y.trim());if((p[0]==='G'||p[0]==='B')&&p[1])bank.add(p[1]);});
+    const alts=await host.evaluate(()=>ALT_ORDERS);const key=t=>t.split(/\s+/).sort().join(' ');
+    const bad=Object.entries(alts).flatMap(([k,a])=>[...(bank.has(k)?[]:['not in the bank: '+k]),...a.filter(x=>key(x)!==key(k)||x===k)]);
+    T('word orders: every other order uses the same tiles as a bank sentence',Object.keys(alts).length>0&&!bad.length,bad.join(' | ').slice(0,200));
+    await useUnit(host,'OD4',5);await host.evaluate(()=>{S.lt=null;ltStart('grammar');});await sleep(300);
+    const MAIN='My parents are having dinner at a French restaurant tomorrow.';const at=await host.evaluate(m=>ltUnit().grammar.indexOf(m),MAIN);
+    const build=async(s,text)=>{await s.evaluate(async({text,at})=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));ST.lt.i=at;ST.lt.placed=[];ST.qKey='';sRender();await sl(60);
+        for(const c of text.split(' ')){const b=[...document.querySelectorAll('[data-sact="lt-place"]')].find(x=>x.textContent===c);b.click();await sl(20);}document.querySelector('[data-sact="lt-check"]').click();},{text,at});await sleep(300);};
+    const done=i=>host.evaluate(({i,at})=>{const pr=ltProg(Object.keys(S.players)[i]);return pr.done[at]||0;},{i,at});
+    await build(studs[0],'My parents are having a French dinner at restaurant tomorrow.');T('word orders: a wrong order is still wrong',await done(0)===0);
+    await build(studs[0],'My French parents are having dinner at a restaurant tomorrow.');T('word orders: "My French parents … a restaurant" is right',await done(0)>0);
+    await build(studs[1],MAIN);T('word orders: the sentence in the bank is still right',await done(1)===2,String(await done(1)));
+    T('word orders: no page errors',w.errors.length===0,w.errors.join(' | ').slice(0,300));await w.close();}
   // ---------- winter camp levels (2026-12-17: bank/MOONB.txt beginner, MOONA.txt advanced; one unit = one camp day, only Question Cards + battle) ----------
   {const {w,host,studs}=await setup([['Amy'],['Ben']]);
     await host.waitForFunction(()=>OD_BANK.MOONB&&OD_BANK.MOONA,null,{timeout:10000}).catch(()=>{});
