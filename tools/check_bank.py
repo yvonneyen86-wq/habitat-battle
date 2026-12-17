@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate bank/OD*.txt: unit headers, type codes, required fields, no Chinese. Usage: python3 tools/check_bank.py"""
+"""Validate bank/OD*.txt, OPW*.txt, JH*.txt and MOON*.txt (winter camp): unit headers, type codes, required fields, no Chinese. Usage: python3 tools/check_bank.py"""
 import re, glob, os, sys
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SECTIONS = {'# learn': 'L', '# battle': 'B', '# words': 'W', '# reading': 'R', '# grammar': 'G', '# speak-write': 'S',
@@ -42,10 +42,11 @@ def check_exam(f):
         if kT != 1 or nums != list(range(1, len(kK) + 1)) or [int(x) for x in kK] != nums or len(kK) < 3: bad(f'{f}: {head}: cloze needs one T, blanks [1].. in order matching K lines (blanks {nums}, K {kK})')
         if rT != 1 or not rTxt or rQ < 3: bad(f'{f}: {head}: reading-test needs one T, a passage and at least 3 RQ')
     print(os.path.basename(f), n, 'units (exam template)')
-for f in sorted(glob.glob(os.path.join(root, 'bank', 'OD*.txt')) + glob.glob(os.path.join(root, 'bank', 'OPW*.txt')) + glob.glob(os.path.join(root, 'bank', 'JH*.txt'))):
+for f in sorted(glob.glob(os.path.join(root, 'bank', 'OD*.txt')) + glob.glob(os.path.join(root, 'bank', 'OPW*.txt')) + glob.glob(os.path.join(root, 'bank', 'JH*.txt')) + glob.glob(os.path.join(root, 'bank', 'MOON*.txt'))):
     if os.path.basename(f).startswith('JH'):
         check_exam(f); continue
     phon = os.path.basename(f).startswith('OPW')
+    camp = os.path.basename(f).startswith('MOON')
     s = open(f, encoding='utf-8').read(); cur = None; mode = None; units = 0; rq = None; lt = 0; sq = None; buckets = None
     def close_unit():
         if rq is not None and rq and len(rq) != 8: bad(f'{f}: {cur} reading has {len(rq)} questions (want 8: RC x3, RT x3, RS x2)')
@@ -57,12 +58,23 @@ for f in sorted(glob.glob(os.path.join(root, 'bank', 'OD*.txt')) + glob.glob(os.
         if l.startswith('## '): close_unit(); cur = l; mode = None; units += 1; rq = None; sq = None; buckets = None; continue
         if l in SECTIONS:
             mode = SECTIONS[l]
+            if camp and mode not in ('L', 'B'): bad(f'{f}:{i}: winter camp units have only # learn and # battle')
             if mode == 'R': rq = []; lt += 1
             if mode == 'ST': sq = {'P': 0, 'RC': 0}; lt += 1
             if mode == 'SR': buckets = set()
             continue
         if not l or l.startswith('===') or l.startswith('//'): continue
         n = l.count('|'); t = l.split('|')[0].strip()
+        if mode == 'L' and camp:
+            p = [x.strip() for x in l.split('|')]
+            if t not in ('C', 'G', 'V'): bad(f'{f}:{i}: camp Question Cards are C | question | answer, G | question | model | cue · cue, V | sentence with ___ | word'); continue
+            if len(p) < 3 or not p[1] or not p[2]: bad(f'{f}:{i}: {t} needs a question and an answer'); continue
+            if t == 'V' and '___' not in p[1]: bad(f'{f}:{i}: V needs ___ for the blank')
+            if t == 'G':
+                cues = [c.strip() for c in (p[3] if len(p) > 3 else '').split('·') if c.strip()]
+                if not 2 <= len(cues) <= 4: bad(f'{f}:{i}: G needs 2-4 cue words after the model (cue · cue)')
+                for c in cues:
+                    if c.lower() not in p[2].lower(): bad(f'{f}:{i}: cue "{c}" is not in the model sentence')
         if mode == 'B':
             if t not in ('S', 'T', 'B', 'F', 'W', 'P', 'PT', 'C', 'Z', 'M'): bad(f'{f}:{i}: unknown type "{t}"')
             if t == 'M' and n < 3: bad(f'{f}:{i}: M needs question | correct | wrong (| wrong | wrong)')

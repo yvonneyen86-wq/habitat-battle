@@ -1,0 +1,25 @@
+=== MOONB ===
+// Winter camp 2027 · Little Astronaut Academy (beginner). One unit = one camp day: U1 Jan 21 · U2 Jan 22 · U3 Jan 25 · U4 Jan 26 · U5 Jan 27 · U6 Jan 28 · U7 Feb 1 · U8 Feb 2.
+// Only # learn (C/G/V Question Cards) and # battle. Content comes from the day's lesson plan (Module 2) and worksheet Part A.
+## U3 | Launch Day | Jan 25
+# learn
+G | What are you wearing, Astronaut? | I'm wearing a helmet. | I'm wearing · a helmet
+G | What are you wearing, Astronaut? 🧤 | I'm wearing gloves. | I'm wearing · gloves
+G | What are you wearing, Astronaut? 🥾 | I'm wearing boots. | I'm wearing · boots
+G | What are you wearing, Astronaut? 👩‍🚀 | I'm wearing a spacesuit. | I'm wearing · a spacesuit
+V | I'm wearing a ___. | helmet
+V | I'm wearing ___. 🧤 | gloves
+V | I'm wearing ___. 🥾 | boots
+V | I'm wearing a ___. 👩‍🚀 | spacesuit
+C | Pilot, count down from three! | Three, two, one, blast off!
+C | Pilot, count down from five! | Five, four, three, two, one, blast off!
+
+# battle
+B | I'm wearing a helmet.
+B | Three, two, one, blast off!
+B | I'm wearing gloves.
+B | I'm wearing boots.
+B | I'm wearing a spacesuit.
+P | 👩‍🚀🧤🥾 | What is the astronaut wearing?
+Z | Count down from ten! | Ten, nine, eight, seven, six, five, four, three, two, one, blast off!
+Z | Count down from five! | Five, four, three, two, one, blast off!

@@ -331,6 +331,28 @@ const useUnit=async(host,lv,n)=>{await host.click('[data-act="bank"]');await hos
     T('runner: the new student\'s answer is credited to the new student',coins==='k1:2 k2:1 k3:0',coins);
     tab=await tablet({id:'k2',name:'Ben'});T('runner: a board refresh / the same student again keeps the player',await who(tab)==='Ben'&&await tab.evaluate(()=>ST.s.players[ST.me].coins)===1);
     T('runner change-student: no page errors',w.errors.length===0,w.errors.join(' | ').slice(0,300));await w.close();}
+  // ---------- winter camp levels (2026-12-17: bank/MOONB.txt beginner, MOONA.txt advanced; one unit = one camp day, only Question Cards + battle) ----------
+  {const {w,host,studs}=await setup([['Amy'],['Ben']]);
+    await host.waitForFunction(()=>OD_BANK.MOONB&&OD_BANK.MOONA,null,{timeout:10000}).catch(()=>{});
+    await host.click('[data-act="bank"]');await sleep(150);
+    const row=await host.evaluate(()=>{const r=[...document.querySelectorAll('.lvrow')].find(x=>/Winter Camp/.test(x.textContent));return r?[...r.querySelectorAll('[data-act="bk-level"]')].map(b=>b.dataset.k+'='+b.textContent.trim()).join(' '):'';});
+    T('camp: the 📚 picker has a Winter Camp row with Moon B and Moon A',row==='MOONB=Moon B MOONA=Moon A',row);
+    await host.click('[data-act="m-close"]');await sleep(100);
+    await useUnit(host,'MOONB',3);
+    const b=await host.evaluate(()=>({hdr:document.querySelector('[data-act="bank"]').textContent.trim(),lt:document.querySelectorAll('[data-act="lt-cat"]').length,ltH:[...document.querySelectorAll('h2')].some(h=>/Learning Time activities/.test(h.textContent)),
+      q:gatherQs().length,cue:gatherQs().filter(x=>x.kind==='G'&&x.hint).length,bt:battleQs().length,easy:typeEasy(),rush:rushItemsFor('MOONB',[3]).items.length,rushBtn:!!document.querySelector('[data-act="rush-start"]'),card:!!document.querySelector('[data-act="card"]')}));
+    T('camp: Moon B U3 loads its Question Cards and battle lines',b.q===10&&b.cue===4&&b.bt===8,JSON.stringify(b));
+    T('camp: the header names the level "Moon B"',b.hdr==='📚 Moon B U3',b.hdr);
+    T('camp: no empty Learning Time buttons (panel hidden, Question Card and Practice Rush stay)',b.lt===0&&!b.ltH&&b.card&&b.rushBtn&&b.rush>0,JSON.stringify(b));
+    T('camp: Auto typing is easy for Moon B',b.easy===true);
+    await host.click('[data-act="rush-start"]');await sleep(1200);
+    const tab=await studs[0].evaluate(()=>document.body.innerText.includes('Practice Rush'));
+    T('camp: Practice Rush reaches the tablets',tab);
+    await host.evaluate(()=>rushEnd());await sleep(300);await host.evaluate(()=>{H.rushView=null;$('#modal-root').innerHTML='';changed();});
+    await useUnit(host,'MOONA',3);
+    const a=await host.evaluate(()=>({q:gatherQs().length,bt:battleQs().length,easy:typeEasy(),t:easeQ({type:'T',text:'Which flew farther?',model:'Artemis II flew farther than Apollo 13.'}).type,hdr:document.querySelector('[data-act="bank"]').textContent.trim()}));
+    T('camp: Moon A U3 loads, students type (no easy mode)',a.q===11&&a.bt===7&&a.easy===false&&a.t==='T'&&a.hdr==='📚 Moon A U3',JSON.stringify(a));
+    T('camp: no page errors',w.errors.length===0,w.errors.join(' | ').slice(0,300));await w.close();}
   // ---------- heartbeat: a data channel dies without a 'close' event (2026-12-15: the tablet froze until a reload; the teacher saw it online) ----------
   {const {w,host,studs}=await setup([['Amy'],['Ben'],['Cal']]);const t0=Date.now();
     /* Cal only watches: he never sends anything while the teacher's screen keeps changing (state every 3 s) — he must never be shown offline (GM review 2026-12-15) */

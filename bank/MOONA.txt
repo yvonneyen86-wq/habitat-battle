@@ -1,0 +1,25 @@
+=== MOONA ===
+// Winter camp 2027 · Mission Control (advanced). One unit = one camp day: U1 Jan 21 · U2 Jan 22 · U3 Jan 25 · U4 Jan 26 · U5 Jan 27 · U6 Jan 28 · U7 Feb 1 · U8 Feb 2.
+// Only # learn (C/G/V Question Cards) and # battle. Grammar: simple past, comparatives, will, should, must, because, First/Also/So.
+## U3 | Apollo vs Artemis | Jan 25
+# learn
+C | Pilot, read this number like a reporter: 1969 | nineteen sixty-nine
+C | Pilot, read this number like a reporter: 2026 | twenty twenty-six
+C | Pilot, read this number like a reporter: 400,171 | four hundred thousand, one hundred and seventy-one
+V | The past tense of fly is ___. | flew
+V | The past tense of go is ___. | went
+V | The past tense of see is ___. | saw
+V | The past tense of land is ___. | landed
+G | What did Apollo 11 do in 1969? | In 1969, Apollo 11 landed on the Moon. | In 1969 · landed
+G | Which flew farther, Artemis II or Apollo 13? | Artemis II flew farther than Apollo 13. | flew · farther than
+C | Scientist, fact or fake? "In 1969, Apollo 11 landed on the Moon." | Fact! In 1969, Apollo 11 landed on the Moon.
+C | Scientist, fact or fake? "In 2026, Artemis II landed on the Moon." | Fake! In 2026, Artemis II flew around the Moon.
+
+# battle
+T | Which flew farther, Artemis II or Apollo 13? | Artemis II flew farther than Apollo 13.
+F | Artemis II flyed farther than Apollo 13. | Artemis II flew farther than Apollo 13.
+F | Artemis II flew more far than Apollo 13. | Artemis II flew farther than Apollo 13.
+W | farther | Make a sentence with "farther" about Artemis II and Apollo 13.
+T | What did Apollo 11 do in 1969? | In 1969, Apollo 11 landed on the Moon.
+F | In 1969, Apollo 11 lands on the Moon. | In 1969, Apollo 11 landed on the Moon.
+F | In 2026, Artemis II landed on the Moon. | In 2026, Artemis II flew around the Moon.
