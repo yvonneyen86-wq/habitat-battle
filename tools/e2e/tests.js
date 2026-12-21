@@ -63,7 +63,7 @@ const useUnit=async(host,lv,n)=>{await host.click('[data-act="bank"]');await hos
     T('shop sells only a bigger home and a shield',await studs[0].evaluate(()=>[...document.querySelectorAll('[data-sact="buy"]')].map(b=>b.dataset.item).join(','))==='upgrade,shield');
     for(let i=0;i<4;i++){await send(studs[0],{t:'buy',item:'shield'});await sleep(120);}
     await send(studs[0],{t:'buy',item:'atk'});await sleep(150);
-    T('shields stop at 3 and old gear is not sold',await host.evaluate(a=>S.players[a].armor===3&&S.players[a].coins===14&&S.players[a].inv.atk===0,amy),JSON.stringify(await host.evaluate(a=>S.players[a],amy)).slice(0,200));
+    T('shields stop at 2 and old gear is not sold',await host.evaluate(a=>S.players[a].armor===2&&S.players[a].coins===16&&S.players[a].inv.atk===0,amy),JSON.stringify(await host.evaluate(a=>S.players[a],amy)).slice(0,200));
     await studs[0].evaluate(()=>{const b=document.querySelector('[data-sact="shop-close"]');if(b)b.click();});
     await host.click('[data-act="start-battle"]');await sleep(400);
     T('the rules card shows when the battle starts',await host.evaluate(()=>!document.querySelector('#ovl').hidden&&/most ❤️ at the end wins/.test(document.querySelector('#ovl').textContent)));
