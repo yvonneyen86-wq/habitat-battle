@@ -846,7 +846,9 @@ const ALT_ORDERS={
   "Planet SinRota now has wheels because of Zoog.":["Planet SinRota has wheels now because of Zoog."],
   "The dolphin dived and splashed in the water.":["The dolphin splashed and dived in the water."],
   "Sir Edmund Hillary and Tenzing Norgay climbed Mount Everest.":["Tenzing Norgay and Sir Edmund Hillary climbed Mount Everest."],
-  "Erman turned to the man bravely and spoke.":["Erman bravely turned to the man and spoke.", "Erman turned bravely to the man and spoke."]
+  "Erman turned to the man bravely and spoke.":["Erman bravely turned to the man and spoke.", "Erman turned bravely to the man and spoke."],
+  "My rover can pick up rocks. Go forward. Stop!":["Go forward. Stop! My rover can pick up rocks."],
+  "It needs water, sun, soil and air.":["It needs sun, water, soil and air."]
 };
 const orderOk=(given,model,same)=>[model,...(Object.prototype.hasOwnProperty.call(ALT_ORDERS,model)?ALT_ORDERS[model]:[])].some(s=>same?same(s)===same(given):s===given);
 const escRe=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');

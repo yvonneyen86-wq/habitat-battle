@@ -333,7 +333,7 @@ const useUnit=async(host,lv,n)=>{await host.click('[data-act="bank"]');await hos
     T('runner change-student: no page errors',w.errors.length===0,w.errors.join(' | ').slice(0,300));await w.close();}
   // ---------- Sentence Builder: a second correct word order is right (2026-12-16 class, OD4 U5: one team was stuck for 10 minutes) ----------
   {const {w,host,studs}=await setup([['Amy'],['Ben']]);
-    const fs=require('fs'),path=require('path');const bank=new Set();for(const l of ['OD1','OD2','OD3','OD4','OD5'])fs.readFileSync(path.join(__dirname,'..','..','bank',l+'.txt'),'utf8').split(/\r?\n/).forEach(x=>{const p=x.split('|').map(y=>y.trim());if((p[0]==='G'||p[0]==='B')&&p[1])bank.add(p[1]);});
+    const fs=require('fs'),path=require('path');const bank=new Set();for(const l of ['OD1','OD2','OD3','OD4','OD5','MOONB','MOONA'])fs.readFileSync(path.join(__dirname,'..','..','bank',l+'.txt'),'utf8').split(/\r?\n/).forEach(x=>{const p=x.split('|').map(y=>y.trim());if((p[0]==='G'||p[0]==='B')&&p[1])bank.add(p[1]);});
     const alts=await host.evaluate(()=>ALT_ORDERS);const key=t=>t.split(/\s+/).sort().join(' ');
     const bad=Object.entries(alts).flatMap(([k,a])=>[...(bank.has(k)?[]:['not in the bank: '+k]),...a.filter(x=>key(x)!==key(k)||x===k)]);
     T('word orders: every other order uses the same tiles as a bank sentence',Object.keys(alts).length>0&&!bad.length,bad.join(' | ').slice(0,200));
@@ -352,6 +352,10 @@ const useUnit=async(host,lv,n)=>{await host.click('[data-act="bank"]');await hos
     const KEPT=[["If ice gets warm, it melts.","If it gets warm, ice melts."],["I'm going to buy a new pair of shoes.","I'm going to buy a pair of new shoes."],["Walk down this street and through the park.","Walk down the street and through this park."],["I don't like getting my hands dirty.","I don't like my hands getting dirty."]];
     const notOk=await host.evaluate(K=>K.filter(([k,a])=>!orderOk(a,k)),KEPT);
     T('word orders: the 4 orders the teacher kept on 2026-12-21 are right',!notOk.length,notOk.map(x=>x[1]).join(' | '));
+    const camp=await host.evaluate(()=>{const k1='My rover can pick up rocks. Go forward. Stop!',k2='It needs water, sun, soil and air.';
+      return {ok:[orderOk('Go forward. Stop! My rover can pick up rocks.',k1),orderOk('It needs sun, water, soil and air.',k2)],
+        bad:[orderOk('Stop! Go forward. My rover can pick up rocks.',k1),orderOk('My rover can pick up rocks. Stop! Go forward.',k1),orderOk('It needs water, soil sun, and air.',k2),orderOk('It needs soil and air. water, sun,',k2)]};});
+    T('word orders: Moon B 2/1 and 2/2 accept the second order, other orders stay wrong',camp.ok.every(Boolean)&&!camp.bad.some(Boolean),JSON.stringify(camp));
     await useUnit(host,'OD3',13);await host.evaluate(()=>{S.lt=null;ltStart('grammar');});await sleep(300);
     {const H2='Harry likes the seesaw and Jay does, too.';const at2=await host.evaluate(m=>ltUnit().grammar.indexOf(m),H2);
       await studs[0].evaluate(async({text,at})=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));ST.lt.i=at;ST.lt.placed=[];ST.qKey='';sRender();await sl(60);
