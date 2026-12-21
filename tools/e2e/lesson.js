@@ -44,7 +44,6 @@ const hc=async(host,sel)=>host.evaluate(sel=>{const b=[...document.querySelector
     // teacher grades
     if(Math.random()<.5)await hc(host,'[data-act="approve-good"]');
     for(let g=0;g<5;g++){await hc(host,'[data-act="tier"]');if(Math.random()<.2)await hc(host,'[data-act="no"]');}
-    await hc(host,'[data-act="spell-ok"]');if(Math.random()<.3)await hc(host,'[data-act="spell-no"]');
     await sleep(80);await ck(`r${r}-graded`);
     await allBot(20);await ck(`r${r}-acted`);
     if(r%4===2){await hc(host,'[data-act="boss"]');await sleep(900);await ck(`r${r}-boss`);}
