@@ -365,7 +365,7 @@ const useUnit=async(host,lv,n)=>{await host.click('[data-act="bank"]');await hos
     await useUnit(host,'MOONB',3);
     const b=await host.evaluate(()=>({hdr:document.querySelector('[data-act="bank"]').textContent.trim(),lt:document.querySelectorAll('[data-act="lt-cat"]').length,ltH:[...document.querySelectorAll('h2')].some(h=>/Learning Time activities/.test(h.textContent)),
       q:gatherQs().length,cue:gatherQs().filter(x=>x.kind==='G'&&x.hint).length,bt:battleQs().length,easy:typeEasy(),rush:rushItemsFor('MOONB',[3]).items.length,rushBtn:!!document.querySelector('[data-act="rush-start"]'),card:!!document.querySelector('[data-act="card"]')}));
-    T('camp: Moon B U3 loads its Question Cards and battle lines',b.q===10&&b.cue===4&&b.bt===8,JSON.stringify(b));
+    T('camp: Moon B U3 loads its Question Cards and battle lines',b.q===12&&b.cue===4&&b.bt===8,JSON.stringify(b));
     T('camp: the header names the level "Moon B"',b.hdr==='📚 Moon B U3',b.hdr);
     T('camp: no empty Learning Time buttons (panel hidden, Question Card and Practice Rush stay)',b.lt===0&&!b.ltH&&b.card&&b.rushBtn&&b.rush>0,JSON.stringify(b));
     T('camp: Auto typing is easy for Moon B',b.easy===true);
@@ -375,7 +375,7 @@ const useUnit=async(host,lv,n)=>{await host.click('[data-act="bank"]');await hos
     await host.evaluate(()=>rushEnd());await sleep(300);await host.evaluate(()=>{H.rushView=null;$('#modal-root').innerHTML='';changed();});
     await useUnit(host,'MOONA',3);
     const a=await host.evaluate(()=>({q:gatherQs().length,bt:battleQs().length,easy:typeEasy(),t:easeQ({type:'T',text:'Which flew farther?',model:'Artemis II flew farther than Apollo 13.'}).type,hdr:document.querySelector('[data-act="bank"]').textContent.trim()}));
-    T('camp: Moon A U3 loads, students type (no easy mode)',a.q===11&&a.bt===7&&a.easy===false&&a.t==='T'&&a.hdr==='📚 Moon A U3',JSON.stringify(a));
+    T('camp: Moon A U3 loads, students type (no easy mode)',a.q===13&&a.bt===7&&a.easy===false&&a.t==='T'&&a.hdr==='📚 Moon A U3',JSON.stringify(a));
     T('camp: no page errors',w.errors.length===0,w.errors.join(' | ').slice(0,300));await w.close();}
   // ---------- heartbeat: a data channel dies without a 'close' event (2026-12-15: the tablet froze until a reload; the teacher saw it online) ----------
   {const {w,host,studs}=await setup([['Amy'],['Ben'],['Cal']]);const t0=Date.now();

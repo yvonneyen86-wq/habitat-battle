@@ -1,6 +1,53 @@
 === MOONB ===
 // Winter camp 2027 · Little Astronaut Academy (beginner). One unit = one camp day: U1 Jan 21 · U2 Jan 22 · U3 Jan 25 · U4 Jan 26 · U5 Jan 27 · U6 Jan 28 · U7 Feb 1 · U8 Feb 2.
 // Only # learn (C/G/V Question Cards) and # battle. Content comes from the day's lesson plan (Module 2) and worksheet Part A.
+## U1 | Solar System Family | Jan 21
+# learn
+G | What color is Mars? | Mars is red. | Mars is · red
+G | What color is the Moon? 🌕 | The Moon is gray. | The Moon is · gray
+G | Is the Sun hot or cold? ☀️ | The Sun is hot. | The Sun is · hot
+G | Is Saturn hot or cold? 🪐 | Saturn is cold. | Saturn is · cold
+G | Is Jupiter big or small? | Jupiter is big. | Jupiter is · big
+G | Is Mars big or small? | Mars is small. | Mars is · small
+V | This is the ___. ☀️ | Sun
+V | This is ___. 🌍 | Earth
+V | This is the ___. 🌕 | Moon
+V | This is ___. 🪐 | Saturn
+C | Look at your planet mobile. Tell me about Jupiter! | This is Jupiter. It's big.
+
+# battle
+B | This is Mars.
+B | The Sun is hot.
+B | Mars is red.
+B | Saturn is cold.
+B | Jupiter is big.
+P | ☀️🪐 | Tell me about the Sun and Saturn.
+Z | Name three things in space! | Sun, Earth, Moon (any three: Sun, Earth, Moon, Mars, Jupiter, Saturn)
+Z | Name two big things in space! | Sun, Jupiter (any two: Sun, Jupiter, Saturn)
+
+## U2 | Fitness and Space Food | Jan 22
+# learn
+G | Astronaut, do it and say it! Can you jump? | I can jump! | I can · jump
+G | Astronaut, do it and say it! Can you balance? | I can balance! | I can · balance
+G | Astronaut, do it and say it! Can you crawl? | I can crawl! | I can · crawl
+G | Astronaut, do it and say it! Can you run? | I can run! | I can · run
+G | Astronaut, what space food do you like? | I like crackers. | I like · crackers
+G | Astronaut, what space food don't you like? | I don't like raisins. | I don't like · raisins
+V | I can ___! 🏃 | run
+V | I can ___! 🕳️ | crawl
+V | I like ___. 🍎 | apples
+V | I like ___. 🍪 | cookies
+
+# battle
+B | I can jump.
+B | I like crackers.
+B | I can balance.
+B | I can crawl.
+B | I like cookies.
+S | Show an action and say it!
+C | Apples or cookies? Which space food do you like? | Apples | Cookies
+P | 🍎🍌🍪 | What space food do you like? What don't you like?
+
 ## U3 | Launch Day | Jan 25
 # learn
 G | What are you wearing, Astronaut? | I'm wearing a helmet. | I'm wearing · a helmet
@@ -13,6 +60,8 @@ V | I'm wearing ___. 🥾 | boots
 V | I'm wearing a ___. 👩‍🚀 | spacesuit
 C | Pilot, count down from three! | Three, two, one, blast off!
 C | Pilot, count down from five! | Five, four, three, two, one, blast off!
+C | Scientist, Moon 1 is one meter away. How far is Moon 3? | Moon 3 is three meters away.
+C | Scientist, your rocket flew two meters. Which Moon did your rocket reach? | Moon 2! My rocket reached Moon 2.
 
 # battle
 B | I'm wearing a helmet.
@@ -23,3 +72,124 @@ B | I'm wearing a spacesuit.
 P | 👩‍🚀🧤🥾 | What is the astronaut wearing?
 Z | Count down from ten! | Ten, nine, eight, seven, six, five, four, three, two, one, blast off!
 Z | Count down from five! | Five, four, three, two, one, blast off!
+
+## U4 | Life in Space | Jan 26
+# learn
+G | Astronaut, can you float in space? 🧑‍🚀 | In space, I can float. | In space · I can float
+G | Astronaut, can you walk in space? 🚶 | In space, I can't walk. | In space · I can't walk
+G | Astronaut, can you sleep in space? 😴 | In space, I can sleep. | In space · I can sleep
+G | Astronaut, can you eat in space? 🍽️ | In space, I can eat. | In space · I can eat
+G | Is the Moon round or square? 🌕 | The Moon is round. | The Moon is · round
+G | Is the Moon gray or green? 🌕 | The Moon is gray. | The Moon is · gray
+G | Is the Moon big or small? 🌕 | The Moon is big. | The Moon is · big
+V | In space, I can ___. 🧑‍🚀 | float
+V | In space, I can't ___. 🚶 | walk
+V | A crater is a big ___. 🌕 | hole
+C | Fun fact! What broke on Artemis II? 🚽 | The space toilet broke!
+
+# battle
+B | In space, I can float.
+B | The Moon is big and round.
+B | In space, I can't walk.
+B | In space, I can sleep.
+B | The Moon is gray.
+S | Show how you float and say it!
+C | Do you want to sleep in space or on Earth? Pick one and tell me because... | In space | On Earth
+Z | What is a crater? | A crater is a big hole.
+
+## U5 | Docking Mission | Jan 27
+# learn
+G | Which way, Mission Control? ⬅️ | Go left. | Go · left
+G | Which way, Mission Control? ➡️ | Go right. | Go · right
+G | Which way, Mission Control? ⬆️ | Go forward. | Go · forward
+G | Which way, Mission Control? ⬇️ | Go back. | Go · back
+V | Go ___. ⬅️ | left
+V | Go ___. ➡️ | right
+V | Go ___. ⬆️ | forward
+V | Go ___. ⬇️ | back
+V | ___, please. 🐢 | Slowly
+V | Docking ___! 🛰️ | complete
+C | Astronaut, when you hear "Stop!", you...? ✋ | Stop!
+C | Commander, say the passport line! | Go left. Go forward. Stop! Docking complete!
+
+# battle
+B | Go forward slowly.
+B | Go right slowly.
+B | Go back slowly.
+B | Go left. Go forward. Stop! Docking complete!
+P | ⬅️⬆️✋ | Read the arrows. Say the commands!
+P | ➡️⬇️🐢 | Read the arrows. Say the commands!
+S | Mission Control, move me with English!
+Z | ✋ What do you say? | Stop!
+
+## U6 | Moon Base | Jan 28
+# learn
+G | What does the Moon base need? 🚪 | We need a door. | We need · a door
+G | What does the Moon base need? 🪟 | We need a window. | We need · a window
+G | What does the Moon base need? 🚙 | We need a rover. | We need · a rover
+G | What does the Moon base need? 🛏️ | We need a bed. | We need · a bed
+G | Astronaut, what can you do? | I can float. | I can · float
+G | Astronaut, what can you do? 🏃 | I can run. | I can · run
+G | Astronaut, why do you want to go to the Moon? | I want to go to the Moon because it's fun. | to the Moon · because
+V | I am an ___. 👩‍🚀 | astronaut
+V | I want to go to the ___ because I like space. 🌕 | Moon
+C | Engineer, your base needs three things. What are they? | Our base needs a door, a window and a rover.
+C | Engineer, ask the Supply Station for a window! 🪟 | We need a window, please.
+C | Commander, say your four sentences! | My name is (your name). I am an astronaut. I can float. I want to go to the Moon because it's fun.
+
+# battle
+B | I am an astronaut.
+B | I can float.
+B | I can jump.
+B | I want to go to the Moon because it's fun.
+B | I want to go to the Moon because I like space.
+B | We need a door.
+P | 🚪🪟🚙 | What does the Moon base need?
+S | Introduce yourself in four sentences!
+
+## U7 | Mars Rover | Feb 1
+# learn
+G | What can your rover do? ⛏️ | My rover can dig. | My rover can · dig
+G | What can your rover do? 🪨 | My rover can pick up rocks. | My rover can · pick up rocks
+G | What can your rover do? ➡️ | My rover can move. | My rover can · move
+G | What can your rover do? 📷 | My rover can take a photo. | My rover can · take a photo
+V | My rover can ___. ⛏️ | dig
+V | My rover can ___ rocks. 🪨 | pick up
+V | My rover can ___. ↪️ | turn
+V | My rover can take a ___. 📷 | photo
+C | Pilot, steer the rover to the rock. Give the commands! 🪨 | Go forward. Turn left. Pick up the rock!
+C | Engineer, what does your box rover have? | My rover has wheels, an antenna and a camera.
+C | Commander, say the passport line! | My rover can pick up rocks. Go forward. Stop!
+
+# battle
+B | My rover can pick up rocks.
+B | My rover can dig.
+B | My rover can take a photo.
+B | My rover can pick up rocks. Go forward. Stop!
+P | 🔴☁️🚙 | Dust storm on Mars! What do you say?
+P | 🚙⛏️🪨 | What can the rover do?
+S | Give the rover three commands!
+Z | ☁️ Dust storm! What do you say? | Get down!
+
+## U8 | Mars Garden | Feb 2
+# learn
+G | What does a plant need? 💧 | It needs water. | It needs · water
+G | What does a plant need? ☀️ | It needs sun. | It needs · sun
+G | What does a plant need? 🪴 | It needs soil. | It needs · soil
+G | What does a plant need? 💨 | It needs air. | It needs · air
+V | It needs ___. 💧 | water
+V | My plant ___ water and sun. ☀️ | needs
+V | I plant a ___ in the soil. 🌱 | seed
+V | My plant is small. It will ___! 🌱 | grow
+C | Scientist, how many beans did you plant? | I planted three beans.
+C | Scientist, when do mung beans sprout? | Mung beans sprout in 3 to 5 days.
+C | Commander, say the passport line! | My plant needs water and sun. It will grow!
+
+# battle
+B | It needs water and sun.
+B | It needs water, sun, soil and air.
+B | It needs soil and air.
+B | My plant needs water and sun.
+B | It will grow!
+P | 💧☀️🪴💨 | What does a plant need?
+Z | 🍬 Does a plant need candy? | No! It needs water, sun, soil and air.

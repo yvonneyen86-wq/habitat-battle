@@ -1,6 +1,55 @@
 === MOONA ===
 // Winter camp 2027 · Mission Control (advanced). One unit = one camp day: U1 Jan 21 · U2 Jan 22 · U3 Jan 25 · U4 Jan 26 · U5 Jan 27 · U6 Jan 28 · U7 Feb 1 · U8 Feb 2.
 // Only # learn (C/G/V Question Cards) and # battle. Grammar: simple past, comparatives, will, should, must, because, First/Also/So.
+## U1 | Astronaut Selection | Jan 21
+# learn
+G | Must or mustn't? wear a helmet | Astronauts must wear a helmet. | Astronauts · wear a helmet
+G | Must or mustn't? open the door in space | Astronauts mustn't open the door in space. | Astronauts · open the door in space
+G | Must or mustn't? be healthy | Astronauts must be healthy. | Astronauts · be healthy
+G | Must or mustn't? panic | Astronauts mustn't panic. | Astronauts · panic
+G | Must or mustn't? exercise every day | Astronauts must exercise every day. | Astronauts · exercise every day
+G | Must or mustn't? run in the ship | Astronauts mustn't run in the ship. | Astronauts · run in the ship
+V | Fix it! Astronauts must ___ a helmet. | wear
+V | Matches don't work on the Moon because there is no ___. | air
+V | A compass doesn't work on the Moon because there is no ___. | magnet
+C | Why are matches useless on the Moon? | Matches are useless on the Moon because there is no air.
+C | Why is a compass useless on the Moon? | A compass is useless on the Moon because there is no magnet.
+G | Why must we take oxygen to the Moon? | We must take oxygen because there is no air. | must take · because
+
+# battle
+T | Type a space rule with "must". | Astronauts must wear a helmet.
+T | Type a space rule with "mustn't". | Astronauts mustn't open the door in space.
+F | Astronauts must to wear a helmet. | Astronauts must wear a helmet.
+F | Astronauts must to exercise every day. | Astronauts must exercise every day.
+F | Astronauts mustn't to panic. | Astronauts mustn't panic.
+F | Astronauts must open the door in space. | Astronauts mustn't open the door in space.
+C | Water or oxygen? Say: I choose ___ because ___. | Water | Oxygen
+
+## U2 | Problems in Space | Jan 22
+# learn
+C | What broke on Artemis II? | The space toilet broke on Artemis II.
+G | The problem is crumbs float. What should we do? | We shouldn't eat bread. | shouldn't · eat bread
+G | Engineer, the space toilet broke. What should we do? | We should fix it with a new part. | should · a new part
+G | Astronauts can't sleep. What should astronauts do? | They should sleep in a bag on the wall. | should · in a bag on the wall
+G | Muscles get weak. What should astronauts do? | They should exercise every day. | should · exercise every day
+G | Should or shouldn't? drink from an open cup in space | You shouldn't drink from an open cup in space. | You · drink from an open cup
+G | Should or shouldn't? use a straw | You should use a straw. | You · use a straw
+G | Should or shouldn't? tie your sleeping bag to the wall | You should tie your sleeping bag to the wall. | You · tie your sleeping bag
+V | The problem is crumbs ___. | float
+V | Fix it! We should ___ a straw. | use
+G | Scientist, why does a sleeping bag on the wall help? | It helps because it keeps you on the wall. | It helps because · on the wall
+G | Scientist, why does exercise help weak muscles? | It helps because it makes your legs strong. | It helps because · strong
+
+# battle
+T | Type the problem and the advice: crumbs float. | The problem is crumbs float. We shouldn't eat bread.
+T | Type the problem and the advice: the space toilet broke. | The problem is the space toilet broke. We should fix it with a new part.
+T | Type the problem and the advice: muscles get weak. | The problem is muscles get weak. Astronauts should exercise every day.
+F | We should to use a straw. | We should use a straw.
+F | We shouldn't to eat bread. | We shouldn't eat bread.
+F | Astronauts should to exercise every day. | Astronauts should exercise every day.
+F | You should drink from an open cup in space. | You shouldn't drink from an open cup in space.
+S | Say one should or shouldn't sentence about life in space.
+
 ## U3 | Apollo vs Artemis | Jan 25
 # learn
 C | Pilot, read this number like a reporter: 1969 | nineteen sixty-nine
@@ -14,6 +63,8 @@ G | What did Apollo 11 do in 1969? | In 1969, Apollo 11 landed on the Moon. | In
 G | Which flew farther, Artemis II or Apollo 13? | Artemis II flew farther than Apollo 13. | flew · farther than
 C | Scientist, fact or fake? "In 1969, Apollo 11 landed on the Moon." | Fact! In 1969, Apollo 11 landed on the Moon.
 C | Scientist, fact or fake? "In 2026, Artemis II landed on the Moon." | Fake! In 2026, Artemis II flew around the Moon.
+C | Engineer, what do we need for the balloon rocket? | We need a balloon, a straw, tape and fishing line.
+G | Engineer, Team A's rocket took 3 seconds. Team B's rocket took 5 seconds. Which rocket was faster? | Team A's rocket was faster than Team B's. | was faster than · Team B's
 
 # battle
 T | Which flew farther, Artemis II or Apollo 13? | Artemis II flew farther than Apollo 13.
@@ -23,3 +74,124 @@ W | farther | Make a sentence with "farther" about Artemis II and Apollo 13.
 T | What did Apollo 11 do in 1969? | In 1969, Apollo 11 landed on the Moon.
 F | In 1969, Apollo 11 lands on the Moon. | In 1969, Apollo 11 landed on the Moon.
 F | In 2026, Artemis II landed on the Moon. | In 2026, Artemis II flew around the Moon.
+
+## U4 | Around the Moon | Jan 26
+# learn
+V | The past tense of lose is ___. | lost
+V | The past tense of take is ___. | took
+V | The past tense of drop is ___. | dropped
+G | Mission log: what did we do yesterday? (launch from Earth) | Yesterday we launched from Earth. | Yesterday · launched
+G | Mission log: what did we do today? (pass the Moon) | Today we passed the Moon. | Today · passed
+G | Mission log: what did we take? (photos of Earth) | We took photos of Earth! | took · photos of Earth
+G | Mission log: what did we lose for 40 minutes? (contact) | We lost contact for 40 minutes. | lost · 40 minutes
+C | Base verb or past tense? "saw" Tell me why. | Past tense! See is the base verb, and saw is the past tense.
+C | Engineer, do we drop the ball or throw the ball? | We drop the ball. We never throw it.
+G | Pilot, write the log: what did we do with the ball? (100 cm) | We dropped the ball from 100 cm. | dropped · from 100 cm
+C | Scientist, does a higher drop make a bigger crater? | Yes! A higher drop makes a bigger crater.
+C | Commander, report the cause and the effect. | The cause is a higher drop. The effect is a bigger crater.
+
+# battle
+T | Write the mission log: what did we do yesterday? | Yesterday we launched.
+T | Write the mission log: what did we do today? | Today we passed the Moon.
+F | We seed the Moon. | We saw the Moon.
+F | Yesterday we pass. | Yesterday we passed.
+F | We taked photos of Earth! | We took photos of Earth!
+F | We losed contact for 40 minutes. | We lost contact for 40 minutes.
+S | Ask a partner: "Did you see the Moon last night?" Answer: "Yes, I did." or "No, I didn't."
+
+## U5 | Docking Test | Jan 27
+# learn
+C | Mission Control, is "Go there." a clear command? | No! "Go there." is not clear. Move forward three steps.
+C | Mission Control, which command is clear: "Turn left." or "Turn."? | "Turn left." is clear.
+C | Mission Control, which command is clear: "Move a bit." or "Move back one step."? | "Move back one step." is clear.
+V | "I understand." On the radio, we say ___. | copy that
+V | "I finished talking." On the radio, we say ___. | over
+V | "Please repeat." On the radio, we say ___. | say again
+V | Turn right ninety ___, over. | degrees
+G | Mission Control, the lander is three steps in front of the astronaut. Give a radio command! | Move forward three steps, over. | Move forward · three steps · over
+G | Recorder, Mission Control said "left", not "right". Why did it go wrong? | It went wrong because we said left, not right. | It went wrong because · we said left
+G | Recorder, what will your team do next time? | Next time, we will speak slowly. | Next time · we will · speak slowly
+C | Mission Control, in a blackout, can you talk? | No! In a blackout, Mission Control can't talk.
+C | Will Artemis III land on the Moon? | No! Artemis III will not land on the Moon. It will test docking in Earth orbit.
+
+# battle
+T | Make this command precise: "Go there." | Move forward three steps.
+T | Make this command precise: "Move a bit." | Move back one step.
+T | We were too fast. Why did it go wrong? | It went wrong because we were too fast.
+B | Move forward three steps, over.
+B | It went wrong because we hit a meteor.
+F | It went wrong because we was too fast. | It went wrong because we were too fast.
+W | over | Give the astronaut a precise command and end it with "over".
+
+## U6 | Moon Base Live | Jan 28
+# learn
+G | If we build at the South Pole, what will we have? | If we build at the South Pole, we will have ice. | If we build · we will have · ice
+G | If we build at the Equator, what will we have? | If we build at the Equator, we will have a lot of sunlight, but we won't have water. | we will have · sunlight · won't have
+G | If we build inside a crater, what will the crater walls do? | If we build inside a crater, the walls will protect us. | If we build · will protect
+C | What is bad about the South Pole? | At the South Pole, it is very dark.
+C | What is bad about the Equator? | At the Equator, there is no water.
+C | What is bad about a crater? | Inside a crater, there is less sunlight, and it is very cold.
+V | At the Equator, there is a lot of ___. | sunlight
+V | The crater walls ___ the base. | protect
+G | Engineer, where do you want to build your base? Why? | We want to build our base at the South Pole because there is ice. | want to build · because
+C | Commander, you are the anchor. Say the opening line! | This is (your name), live from Mission Control.
+C | Pilot, you are the reporter. Say your line! | Three days ago, we launched. Two days ago, we passed the Moon. Yesterday we docked!
+C | Scientist, you are the astronaut. Say your line! | Our base has a dome, solar panels and an ice machine. Next stop: the Moon in 2028!
+
+# battle
+T | Where do you want to build your base? Why? | We want to build at the South Pole because there is ice.
+T | If we build at the Equator, what will we have? | If we build at the Equator, we will have a lot of sunlight.
+F | If we build at the South Pole, we will having ice. | If we build at the South Pole, we will have ice.
+F | We don't want to build at the South Pole because is dark. | We don't want to build at the South Pole because it is dark.
+B | If we build inside a crater, the walls will protect us.
+B | Next stop: the Moon in 2028!
+C | Where should we build our base? | at the South Pole | at the Equator
+W | because | Where do you want to build your base? Make a sentence with "because".
+
+## U7 | Mars Landing | Feb 1
+# learn
+V | The -er word for big is ___. | bigger
+V | The -er word for heavy is ___. | heavier
+V | The -er word for fast is ___. | faster
+V | The -er word for slow is ___. | slower
+G | If the parachute is bigger, how will the capsule fall? | If the parachute is bigger, the capsule will fall more slowly. | If the parachute is bigger · will fall · more slowly
+G | If the capsule is heavier, how will the capsule fall? | If the capsule is heavier, it will fall faster. | If the capsule is heavier · will fall · faster
+G | If the parachute is smaller, how will the capsule fall? | If the parachute is smaller, the capsule will fall faster. | smaller · will fall · faster
+C | Commander, if the parachute is small, what will happen? | If the parachute is small, the capsule will fall fast.
+C | Commander, if the capsule falls fast, what will happen? | If the capsule falls fast, it will break.
+C | Commander, if the capsule lands softly, what will happen? | If it lands softly, the astronauts will be safe.
+C | Scientist, which parachute will fall more slowly, the 20 cm one or the 40 cm one? | The 40 cm parachute will fall more slowly because it is bigger.
+C | Scientist, what must be the same for both parachutes? | The cup, the washers and the height must be the same.
+
+# battle
+T | Make a prediction: if the parachute is bigger, what will happen? | If the parachute is bigger, the capsule will fall more slowly.
+F | If the parachute will be bigger, the capsule will fall more slowly. | If the parachute is bigger, the capsule will fall more slowly.
+F | If the parachute is bigger, the capsule will fall more slow. | If the parachute is bigger, the capsule will fall more slowly.
+C | What should we change first? | the parachute size | the capsule weight
+T | Make a prediction: if the capsule is heavier, what will happen? | If the capsule is heavier, it will fall faster.
+B | A bigger parachute falls more slowly.
+W | heavier | Make a prediction with "heavier" about the capsule.
+
+## U8 | Mars Colony Debate | Feb 2
+# learn
+G | Team YES, should people live on Mars? Why? | I think people should live on Mars because it has water ice. | I think · should · because
+G | Team NO, should people live on Mars? Why not? | I think people shouldn't live on Mars because we can't breathe the air. | I think · shouldn't · because
+C | Do you agree? "Mars is too cold." | I agree because it is very cold.
+C | Do you agree? "Mars is a good home for people." | I don't agree because it is far from Earth.
+V | Fix it! "I am agree." → I ___. | agree
+V | Fix it! "because is cold" → because ___ cold. | it is
+V | Be polite! "I see your ___, but it is very cold." | point
+G | Debater, give your first reason for Mars. | First, Mars has water ice. | First · water ice
+G | Debater, give your second reason for Mars. | Also, we can learn new things. | Also · learn new things
+G | Debater, Team NO says "Mars is too cold." Answer politely! | I see your point, but Mars has water ice. | I see your point, but · water ice
+G | Debater, say your last words. | So, people should live on Mars! | So · should
+C | Anchor, sum up the debate! | Team YES thinks people should live on Mars. Team NO thinks people shouldn't live on Mars. The winner is Team YES!
+
+# battle
+T | Should people live on Mars? Why? | I think people should live on Mars because it has water ice.
+T | Should people live on Mars? Why not? | I think people shouldn't live on Mars because it is very cold.
+F | I am agree because it is very cold. | I agree because it is very cold.
+F | People shouldn't live on Mars because is cold. | People shouldn't live on Mars because it is cold.
+B | I see your point, but it is too dangerous.
+B | So, people shouldn't live on Mars!
+C | Should people live on Mars? | Yes, they should. | No, they shouldn't.
