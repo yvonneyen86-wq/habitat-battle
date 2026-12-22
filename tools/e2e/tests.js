@@ -11,7 +11,7 @@ const useUnit=async(host,lv,n)=>{await host.click('[data-act="bank"]');await hos
     await host.click('[data-act="next-round"]');await sleep(1300);
     T('next question: buttons come back without a student message',await host.evaluate(()=>!document.querySelector('[data-act="resolve"]').disabled&&!document.querySelector('[data-act="next-round"]').disabled));
     // own question survives a re-render
-    await host.fill('#cq','What do birds have');await send(studs[0],{t:'buy',item:'atk'});await sleep(200);
+    await host.fill('#cq','What do birds have');await send(studs[0],{t:'buy',item:'shield'});await sleep(200);
     T('own question text survives a tablet message',await host.evaluate(()=>document.querySelector('#cq').value)==='What do birds have');
     // everyone correct → all attack; end battle while resolving
     await host.evaluate(()=>{Object.keys(S.players).forEach(pid=>markCorrect(pid,1));});
@@ -24,7 +24,7 @@ const useUnit=async(host,lv,n)=>{await host.click('[data-act="bank"]');await hos
     T('round resolved, damage applied in battle',await host.evaluate(()=>S.phase==='battle'&&S.battle.step==='done'&&Object.values(S.players).some(p=>p.hp<10)));
     await host.click('[data-act="next-round"]');await sleep(900);
     await host.evaluate(()=>{Object.keys(S.players).forEach(pid=>markCorrect(pid,1));});
-    for(const s of studs)await send(s,{t:'act',kind:'build'});await sleep(150);
+    for(const s of studs)await send(s,{t:'act',kind:'shield'});await sleep(150);
     await host.click('[data-act="resolve"]');await sleep(500);
     await host.evaluate(()=>{const pid=Object.keys(S.players)[3];delete S.players[pid];changed();});
     const freed=await host.waitForFunction(()=>!H.busy&&S.battle.step==='done',null,{timeout:15000}).then(()=>true).catch(()=>false);
@@ -35,11 +35,11 @@ const useUnit=async(host,lv,n)=>{await host.click('[data-act="bank"]');await hos
     T('tablet does not offer an empty team as a target',await studs[0].evaluate(()=>![...document.querySelectorAll('[data-sact="act"][data-k="attack"]')].some(b=>b.dataset.t==='2')&&document.querySelectorAll('[data-sact="act"][data-k="attack"]').length===1));
     await send(studs[0],{t:'act',kind:'attack',target:2});await sleep(150);
     T('host refuses an attack on an empty team',await host.evaluate(()=>!S.battle.acts[Object.keys(S.players)[0]]));
-    // gear kept when the boss is already dead
-    await host.evaluate(()=>{S.teamCount=2;summonBoss();S.battle.boss.hp=1;Object.values(S.players).forEach(p=>{p.inv.atk=2;});changed();});
+    // attacks after the boss falls do nothing
+    await host.evaluate(()=>{S.teamCount=2;summonBoss();S.battle.boss.hp=1;changed();});
     for(const s of studs.slice(0,3))await send(s,{t:'act',kind:'attack',target:'boss'});await sleep(150);
     await host.click('[data-act="resolve"]');await host.waitForFunction(()=>!H.busy,null,{timeout:30000});
-    T('only the attack that lands spends gear',await host.evaluate(()=>Object.values(S.players).reduce((a,p)=>a+p.inv.atk,0))===5,'atk gear left '+await host.evaluate(()=>Object.values(S.players).map(p=>p.inv.atk).join(',')));
+    T('only one attack lands on a boss with 1 ❤️',await host.evaluate(()=>S.battle.boss.defeated&&Object.values(S.battle.res).filter(r=>r.k==='boss').length===1),JSON.stringify(await host.evaluate(()=>S.battle.res)));
     // approved pool + vote
     await host.evaluate(()=>{nextRound({type:'T',text:'Write a sentence.',model:''});});await sleep(900);
     await send(studs[0],{t:'answer',text:'I like cats because they are soft.'});await send(studs[1],{t:'answer',text:'Dogs can run fast and they are fun.'});await sleep(200);
@@ -52,6 +52,59 @@ const useUnit=async(host,lv,n)=>{await host.click('[data-act="bank"]');await hos
     await host.evaluate(()=>{const p=Object.values(S.players)[0];p.coins=10;p.hp=2;p.lv=1;changed();});await send(studs[0],{t:'buy',item:'upgrade'});await sleep(200);
     T('upgrade in battle adds 5 hearts, not a full heal',await host.evaluate(()=>Object.values(S.players)[0].hp)===7);
     T('no page errors (battle)',w.errors.length===0,w.errors.join(' | ').slice(0,300));await w.close();}
+  // ---------- battle rules (2026-12-21): one score = team ❤️ %, Attack / Shield / Repair ----------
+  {const {w,host,studs}=await setup([['Amy'],['Ben'],['Dan'],['Eve']]);
+    const ids=await host.evaluate(()=>Object.fromEntries(Object.values(S.players).map(p=>[p.name,p.pid])));const {Amy:amy,Ben:ben,Dan:dan}=ids;
+    const done=()=>host.waitForFunction(()=>!H.busy&&S.battle&&S.battle.step==='done',null,{timeout:30000});
+    const c0=await host.evaluate(a=>S.players[a].coins,amy);await host.click(`[data-act="great"][data-pid="${amy}"]`);await sleep(150);
+    T('⭐ Great job gives +3 coins',await host.evaluate(a=>S.players[a].coins,amy)===c0+3);
+    await host.evaluate(()=>{Object.values(S.players).forEach(p=>p.coins=20);changed();});await sleep(250);
+    await studs[0].click('[data-sact="shop"]');await sleep(250);
+    T('shop sells only a bigger home and a shield',await studs[0].evaluate(()=>[...document.querySelectorAll('[data-sact="buy"]')].map(b=>b.dataset.item).join(','))==='upgrade,shield');
+    for(let i=0;i<4;i++){await send(studs[0],{t:'buy',item:'shield'});await sleep(120);}
+    await send(studs[0],{t:'buy',item:'atk'});await sleep(150);
+    T('shields stop at 2 and old gear is not sold',await host.evaluate(a=>S.players[a].armor===2&&S.players[a].coins===16&&S.players[a].inv.atk===0,amy),JSON.stringify(await host.evaluate(a=>S.players[a],amy)).slice(0,200));
+    await studs[0].evaluate(()=>{const b=document.querySelector('[data-sact="shop-close"]');if(b)b.click();});
+    await host.click('[data-act="start-battle"]');await sleep(400);
+    T('the rules card shows when the battle starts',await host.evaluate(()=>!document.querySelector('#ovl').hidden&&/most ❤️ at the end wins/.test(document.querySelector('#ovl').textContent)));
+    await host.click('[data-act="next-round"]');await sleep(1300);
+    T('First Question closes the rules card',await host.evaluate(()=>!H.rules&&(document.querySelector('#ovl').hidden||!/How to win/i.test(document.querySelector('#ovl').textContent))));
+    await host.click('[data-act="rules"]');await sleep(150);
+    const reopened=await host.evaluate(()=>!document.querySelector('#ovl').hidden&&/How to win/i.test(document.querySelector('#ovl').textContent));
+    await host.click('[data-act="rules-close"]');await sleep(150);
+    T('📜 Rules shows the card again and it closes',reopened&&await host.evaluate(()=>!H.rules&&document.querySelector('#ovl').hidden));
+    await host.evaluate(a=>{markCorrect(a,2);markCorrect(a,3);},dan);const st1=await host.evaluate(a=>S.players[a].pts,dan);await host.evaluate(a=>markCorrect(a,0),dan);
+    T('answer stars follow the grade (⭐ 2 → 🌟 3 → undo 0)',st1===3&&await host.evaluate(a=>S.players[a].pts,dan)===0);
+    // one shield blocks one whole attack; damage = attack level × grade
+    await host.evaluate(({Amy,Ben,Dan,Eve})=>{const Q=S.players;Q[Amy].armor=1;Q[Dan].armor=0;Q[Ben].lv=2;Q[Ben].hp=15;markCorrect(Ben,2);markCorrect(Eve,1);changed();},ids);await sleep(250);
+    T('the tablet shows the damage on the Attack button',await studs[1].evaluate(()=>/−6 ❤️/.test((document.querySelector('[data-sact="act"][data-k="attack"]')||{}).textContent||'')));
+    await send(studs[1],{t:'act',kind:'attack',target:0});await send(studs[3],{t:'act',kind:'attack',target:0});await sleep(200);
+    await host.click('[data-act="resolve"]');await done();await sleep(200);
+    const r1=await host.evaluate(({Ben,Eve})=>({b:S.battle.res[Ben],e:S.battle.res[Eve]}),ids);
+    const hit=[r1.b,r1.e].find(x=>x&&x.k==='hit'),blk=[r1.b,r1.e].filter(x=>x&&x.k==='blocked');
+    const lost=await host.evaluate(({Amy,Dan})=>20-S.players[Amy].hp-S.players[Dan].hp,ids);
+    T('one shield blocks one whole attack, the other attack hits',blk.length===1&&!!hit&&await host.evaluate(a=>S.players[a].armor,amy)===0,JSON.stringify(r1));
+    T('damage = attack level × grade (Ben lv2 ⭐ = 6, Eve lv1 ✓ = 2)',!!hit&&(hit===r1.b?hit.n===6:hit.n===2)&&lost===hit.n,`hit ${JSON.stringify(hit)} lost ${lost}`);
+    T("the attacker's tablet says what happened",await studs[r1.b&&r1.b.k==='hit'?1:3].evaluate(()=>/You hit/.test(document.querySelector('#s-dock').textContent))&&await studs[r1.b&&r1.b.k==='hit'?3:1].evaluate(()=>/blocked your attack/.test(document.querySelector('#s-dock').textContent)));
+    T('the big screen shows the team ❤️ % and no 🏆',await host.evaluate(()=>/❤️ \d+%/.test(document.querySelector('#terr-0 .terr-h').textContent)&&!/🏆/.test(document.querySelector('#terrs').textContent)));
+    // a home at 0 ❤️ sleeps until its owner repairs it
+    await host.click('[data-act="next-round"]');await sleep(1300);
+    await host.evaluate(({Amy,Dan,Ben})=>{const Q=S.players;Q[Amy].hp=1;Q[Dan].hp=1;Q[Amy].armor=0;Q[Dan].armor=0;markCorrect(Ben,1);changed();},ids);await sleep(150);
+    await send(studs[1],{t:'act',kind:'attack',target:0});await sleep(150);
+    await host.click('[data-act="resolve"]');await done();
+    const sleeper=await host.evaluate(({Amy,Dan})=>[Amy,Dan].find(x=>S.players[x].down)||null,ids);
+    await host.click('[data-act="next-round"]');await sleep(1300);
+    T('a KO home stays asleep at the next question',!!sleeper&&await host.evaluate(x=>S.players[x].down&&S.players[x].hp===0,sleeper));
+    const si=sleeper===amy?0:2;await host.evaluate(x=>markCorrect(x,1),sleeper);await sleep(250);
+    T('a sleeping home can only Wake up (no Shield)',await studs[si].evaluate(()=>document.querySelector('[data-sact="act"][data-k="shield"]').disabled&&/Wake up/.test(document.querySelector('[data-sact="act"][data-k="repair"]').textContent)));
+    await send(studs[si],{t:'act',kind:'repair'});await sleep(150);
+    await host.click('[data-act="resolve"]');await done();
+    T('Repair wakes the home up with +3 ❤️',await host.evaluate(x=>!S.players[x].down&&S.players[x].hp===3,sleeper));
+    // the team with the most ❤️ wins, not the most answer stars
+    await host.evaluate(({Amy,Ben,Dan,Eve})=>{const Q=S.players;Q[Amy].hp=10;Q[Dan].hp=10;Q[Ben].hp=1;Q[Eve].hp=1;Q[Ben].pts=30;Q[Eve].pts=30;changed();},ids);
+    await host.evaluate(()=>endBattle());await sleep(300);
+    T('the team with the most ❤️ wins; the top answerer is the MVP',await host.evaluate(()=>S.results.teams[0].name===S.teams[0].name&&S.results.mvp.pts===30&&/wins with ❤️ 100% left/.test(document.querySelector('#ovl').textContent)),await host.evaluate(()=>JSON.stringify(S.results.teams)));
+    T('no page errors (battle rules)',w.errors.length===0,w.errors.join(' | ').slice(0,300));await w.close();}
   // ---------- learning time ----------
   {const {w,host,studs}=await setup([['Amy'],['Ben','Cal'],['Dan']]);
     await useUnit(host,'OPW1',8);await host.click('[data-act="lt-cat"][data-k="words"]');await sleep(300);
@@ -394,8 +447,8 @@ const useUnit=async(host,lv,n)=>{await host.click('[data-act="bank"]');await hos
     await studs[1].evaluate(()=>{window.__cutAll=true;});/* Ben: the whole network is gone */
     const okA=await studs[0].waitForFunction(cn=>ST.conn&&ST.conn.open&&ST.conn.cn!==cn&&ST.me==='p1'&&ST.s&&Date.now()-ST.lastState<5000,cnA,{timeout:45000}).then(()=>true).catch(()=>false);
     T('heartbeat: a tablet whose channel died silently reconnects by itself',okA,Math.round((Date.now()-t0)/1000)+'s');
-    await host.evaluate(()=>giveCoins('p1',5));await sleep(200);await send(studs[0],{t:'buy',item:'atk'});await sleep(400);
-    T('heartbeat: the tablet works normally after the reconnect',await host.evaluate(()=>S.players.p1.inv.atk===1&&S.players.p1.online===true));
+    await host.evaluate(()=>giveCoins('p1',5));await sleep(200);await send(studs[0],{t:'buy',item:'shield'});await sleep(400);
+    T('heartbeat: the tablet works normally after the reconnect',await host.evaluate(()=>S.players.p1.armor===1&&S.players.p1.online===true));
     const offB=await host.waitForFunction(()=>S.players.p2.online===false,null,{timeout:60000}).then(()=>true).catch(()=>false);
     T('heartbeat: the teacher sees a silent tablet as offline within a minute',offB,Math.round((Date.now()-t0)/1000)+'s');
     T('heartbeat: the live tablet stays online',await host.evaluate(()=>S.players.p1.online===true&&hasTablet('p1')&&!hasTablet('p2')));
