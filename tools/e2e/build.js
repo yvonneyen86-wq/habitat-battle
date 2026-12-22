@@ -48,8 +48,9 @@ async function rules(){/* ---------- shop, goal, Build / Give, Team Bonus ------
   T('crew on the big screen: the characters the students chose, one per student',await host.evaluate(()=>houseList().every(t=>{const ps=Object.values(S.players).filter(p=>p.team===t.id);return t.crew.length===ps.length&&t.crew.every(c=>S.players[c.id].char===c.char);})));
   await host.evaluate(()=>{S.tabView='row';changed();});T('tablet: the other layout shows a building for every team',await until(studs[2],()=>document.querySelectorAll('#h-town.row canvas').length===2));await host.evaluate(()=>{S.tabView='own';changed();});
   T('no Team Bonus when a teammate was not right',await host.evaluate(()=>S.battle.bonus.length)===0);
+  T('big screen: name chips instead of small homes, a progress bar with marks for every team',await host.evaluate(()=>{const c=[...document.querySelectorAll('#terrs .hab')];return c.length===Object.keys(S.players).length&&c.every(e=>e.classList.contains('chip')&&!e.querySelector('.he'))&&[...document.querySelectorAll('#terrs .terr-h .bar.marks')].filter(e=>e.offsetHeight>0).length===S.teamCount;}));
   T('homes grow with the base (7/12 → level 2 for the whole team only)',await host.evaluate(()=>S.players.p1.lv===2&&S.players.p3.lv===2&&S.players.p2.lv===1));
-  T('big screen: 🧱 score and crown, no ❤️',await host.evaluate(()=>{const t=document.querySelector('#terrs').textContent;return /👑 🧱 7\/12/.test(t)&&!/❤️/.test(t);}));
+  T("big screen: 🧱 score and crown, no ❤️",await host.evaluate(()=>{const t=document.querySelector("#terrs").textContent;return /🧱 7\/12/.test(t)&&document.querySelectorAll(".base .crown").length===1&&!!document.querySelector("#base-0 .crown")&&!/❤️/.test(t);}));
   await ask(host,MQ);await host.evaluate(()=>['p1','p2','p3','p4'].forEach(p=>markCorrect(p,1)));await sleep(150);
   for(const s of studs)await send(s,{t:'act',kind:'build'});await sleep(150);await resolve(host);
   b=await base(host);T('Team Bonus: everyone right → +2 for each such team',b[0].n===7+2+2&&b[1].n===0+2+2,JSON.stringify(b));

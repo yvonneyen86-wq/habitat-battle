@@ -4,8 +4,8 @@
    A model is a list of parts in building order; a part is a list of simple pieces (boxes, lathed shapes, flat cut-outs).
    One block of the game = the next pieces. Two painters use the same models:
    BUILD3D(canvas) = Three.js r128, one WebGL layer for all teams; BUILD2D(ctx,w,h,{…}) = a small z-buffer painter without WebGL (old boards, no internet). */
-const BUILDS={jungle:{one:'treehouse',all:'treehouses',big:'TREEHOUSE',ty:4.1,d:1.2,yaw:.5,f:[1.2,.95,1.2]},space:{one:'space shuttle',all:'space shuttles',big:'SPACE SHUTTLE',ty:4.05,d:1.2,yaw:.42,f:[1.17,.92,1.17]},
-  dino:{one:'dino habitat',all:'dino habitats',big:'DINO HABITAT',ty:2.2,d:.98,yaw:.4,f:[1,1.08,1]},town:{one:'skyscraper',all:'skyscrapers',big:'SKYSCRAPER',ty:4.15,d:1.22,yaw:.6,f:[1.26,.86,1.26]}};
+const BUILDS={jungle:{one:'treehouse',all:'treehouses',big:'TREEHOUSE',ty:3.6,d:1.2,yaw:.5,f:[1.2,.95,1.2]},space:{one:'space shuttle',all:'space shuttles',big:'SPACE SHUTTLE',ty:3.6,d:1.2,yaw:.42,f:[1.17,.92,1.17]},
+  dino:{one:'dino habitat',all:'dino habitats',big:'DINO HABITAT',ty:2,d:.98,yaw:.4,f:[1,1.08,1]},town:{one:'skyscraper',all:'skyscrapers',big:'SKYSCRAPER',ty:3.65,d:1.22,yaw:.6,f:[1.26,.86,1.26]}};
 const BUILD_GROUND={jungle:[0x93cf7b,0xc9a071],space:[0xd3cbe6,0x9a92b8],dino:[0xa9d183,0xcba873],town:[0x9ed58c,0xc9a981]};
 const BUILD_MODEL=(()=>{
   const hx=c=>typeof c==='string'?parseInt(c.slice(1),16):c;
@@ -148,7 +148,7 @@ function posed(g,q,pv,k){const n=g.pos.length,pos=new Float32Array(n),nor=new Fl
 function crewBlock(color){return BUILD_MODEL.block(color);}
 /* ---------- the painter without WebGL: z-buffer triangles, drawn only when something changes ---------- */
 function BUILD2D(ctx,w,h,o){const m=BUILD_MODEL(o.scene,o.color),B=BUILDS[m.scene],G=BUILD_GROUND[m.scene],f=Math.max(0,Math.min(1,o.p||0)),cnt=buildCounts(m,f);
-  const SS=w*h>9e4?1.5:2,W=Math.max(2,Math.round(w*SS)),H=Math.max(2,Math.round(h*SS)),a=B.yaw,fit=Math.max(1,1.27/(w/h))*B.d,d=20.5*fit,solo=o.solo,E=solo?[1.75,2.35,7.9]:[Math.sin(a)*d*.9,d*.44+1.6,Math.cos(a)*d*.9],T=solo?[0,1.6,0]:[0,B.ty,0];
+  const SS=w*h>9e4?1.5:2,W=Math.max(2,Math.round(w*SS)),H=Math.max(2,Math.round(h*SS)),a=B.yaw,fit=Math.max(1.13,1.27/(w/h))*B.d,d=20.5*fit,solo=o.solo,E=solo?[1.75,2.35,7.9]:[Math.sin(a)*d*.9,d*.44+1.6,Math.cos(a)*d*.9],T=solo?[0,1.6,0]:[0,B.ty,0];
   const nrm=v=>{const l=Math.hypot(...v);return v.map(q=>q/l);},crs=(p,q)=>[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]],Z=nrm([T[0]-E[0],T[1]-E[1],T[2]-E[2]]),X=nrm(crs(Z,[0,1,0])),Y=crs(X,Z),fl=H/2/Math.tan(13*Math.PI/180)*(o.zoom||1);
   const pr=(x,y,z)=>{x-=E[0];y-=E[1];z-=E[2];const q=x*Z[0]+y*Z[1]+z*Z[2];return[W/2+fl*(x*X[0]+y*X[1]+z*X[2])/q,H/2-fl*(x*Y[0]+y*Y[1]+z*Y[2])/q,1/q];};
   /* screen place and light of every corner, once per part */
@@ -224,7 +224,7 @@ function BUILD3D(canvas){
       if(h.pop>0){h.pop=Math.max(0,h.pop-dt*2.4);const s=Math.sin(h.pop*Math.PI*2.5)*h.pop*.05;h.g.scale.set(1+s,1-s,1+s);h.dirty=true;}else h.g.scale.set(1,1,1);
       if(h.flag.visible){const P=h.cloth.geometry.attributes.position;for(let i=0;i<P.count;i++){const X=P.getX(i);P.setZ(i,Math.sin(X*3-T*5)*.12*X);}P.needsUpdate=true;h.puff.forEach(m=>{const k=still?m.userData.o:(T*.22+m.userData.o)%1,a=m.userData.o*6.28;m.position.set(h.mo.puff[0]+Math.cos(a)*(.5+k*2.6),h.mo.puff[1]+k*.5,h.mo.puff[2]*.3+Math.sin(a)*(.5+k*2.4));m.scale.setScalar(.6+k*1.3);m.material.opacity=(1-k)*.8;});}
       men(h,dt,T);
-      const a=h.B.yaw+(still?0:Math.sin(T*.35+t.id*1.3)*.4);cam.aspect=vw/vh;const d=20.5*Math.max(1,1.27/cam.aspect)*h.B.d;cam.position.set(Math.sin(a)*d*.9,d*.44+1.6,Math.cos(a)*d*.9);cam.lookAt(0,h.B.ty,0);cam.updateProjectionMatrix();
+      const a=h.B.yaw+(still?0:Math.sin(T*.35+t.id*1.3)*.4);cam.aspect=vw/vh;const d=20.5*Math.max(1.13,1.27/cam.aspect)*h.B.d;cam.position.set(Math.sin(a)*d*.9,d*.44+1.6,Math.cos(a)*d*.9);cam.lookAt(0,h.B.ty,0);cam.updateProjectionMatrix();
       ren.setViewport(x,H-y-vh,vw,vh);ren.setScissor(x,H-y-vh,vw,vh);if(h.dirty){ren.shadowMap.needsUpdate=true;h.dirty=false;}ren.render(h.sc,cam);});}
   return{sync,frame,act,crew:id=>teams[id]?teams[id].men.map(m=>({id:m.id,act:m.act,st:m.st,x:m.g.position.x})):[],busy:()=>Object.values(teams).some(h=>h.fly.length||h.pop>0||h.next!=null||h.men.some(m=>m.act)),setStill(v){still=v;},resize(){const p=canvas.parentElement;ren.setPixelRatio(Math.min(1.5,window.devicePixelRatio||1));ren.setSize(p.clientWidth,p.clientHeight,false);},
     count:id=>teams[id]?teams[id].cnt.reduce((a,b)=>a+b,0):-1,dispose(){Object.values(teams).forEach(free);[MAT,G1,G2].forEach(m=>m.dispose());ren.dispose();}};

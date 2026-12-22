@@ -178,13 +178,15 @@ h1,h2,h3{font-family:var(--display);margin:0;line-height:1.05;text-wrap:balance}
 .overlay .mission{font-family:var(--display);font-size:7cqmin;line-height:1;color:#2f9e44}
 .mvp.help{background:#d3f9d8}
 /* Build Battle: one house per team; #houses is the WebGL layer that draws all of them into the .plot boxes */
+.bar.marks{position:relative}.bar.marks::before,.bar.marks::after{content:'';position:absolute;top:0;bottom:0;width:.35cqmin;background:#fff;left:33.3%;z-index:1}.bar.marks::after{left:66.6%}
+.hab.chip{width:auto;max-width:100%;display:flex;align-items:center;gap:.5cqmin;padding:.3cqmin 1cqmin .3cqmin .5cqmin;background:var(--tc);border-radius:99px;box-shadow:0 .25cqmin 0 rgba(0,0,0,.15)}.hab.chip::before,.hab.chip::after{display:none}.hab.chip .av,.hab.chip .st{position:static;font-size:2.1cqmin;line-height:1.2;filter:none;animation:none;color:#fff}.hab.chip .hn{font-size:1.9cqmin!important;margin:0;padding:0!important;background:none;box-shadow:none;border-radius:0}
 .bar i.brick{background:linear-gradient(180deg,#ffa94d,#e8590c)}
 .terr-grid.build.street{align-content:stretch;grid-auto-rows:minmax(0,1fr);padding-bottom:0}.terr-grid.street~.foot{margin-bottom:0}
 .bwrap{display:flex;gap:1cqmin;align-items:stretch;min-height:0;flex:1}
 .bwrap .habs{flex:1;min-width:0;align-content:flex-end;justify-content:center}
 .base{flex:0 0 65%;position:relative;min-width:0;min-height:0}
 .base .plot{position:absolute;inset:0}.base .plot canvas{width:100%;height:100%;display:block}.stage.h3d .base .plot canvas{visibility:hidden}
-.terr-grid.cols .bwrap{flex-direction:column}.terr-grid.cols .terr-h .bar{display:none}.terr-grid.cols .terr-h .tn{flex:1;font-size:2.6cqmin}.terr-grid.cols .terr-h{gap:.6cqmin;padding-left:1.2cqmin;padding-right:1.2cqmin}.terr-grid.cols .terr-h .pts{font-size:2.7cqmin}.terr-grid.street .hab .hn{font-size:max(1.7cqmin,calc(var(--hw,12cqmin)*.12));padding:0 .6cqmin}.terr-grid.cols .habs{gap:.6cqmin}.terr-grid.cols .base{flex:1 1 0}.terr-grid.cols .bwrap .habs{flex:0 0 auto}
+.terr-grid.street .bwrap{flex-direction:column}.terr-grid.cols .terr-h .bar{order:3;flex:1 0 100%;height:1.5cqmin}.terr-grid.cols .terr-h .tn{flex:1;font-size:2.7cqmin}.terr-grid.cols .terr-h{flex-wrap:wrap;gap:.6cqmin;padding-left:1.2cqmin;padding-right:1.2cqmin}.terr-grid.cols .terr-h .pts{font-size:3.1cqmin}.terr-grid.street .hab .hn{font-size:max(1.7cqmin,calc(var(--hw,12cqmin)*.12));padding:0 .6cqmin}.terr-grid.cols .habs{gap:.6cqmin}.terr-grid.street .base{flex:1 1 0}.terr-grid.street .bwrap .habs{flex:0 0 auto}.base .crown{position:absolute;top:.4cqmin;left:0;z-index:3;font-family:var(--emoji);font-size:6cqmin;line-height:1;filter:drop-shadow(0 .4cqmin .3cqmin rgba(0,0,0,.2))}
 .stage>#houses{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}.stage>#houses[hidden]{display:none}
 .base .bhelp{position:absolute;top:0;right:0;z-index:3;font-family:var(--display);font-size:2.4cqmin;background:#fff;border-radius:99px;padding:.2cqmin 1.2cqmin;box-shadow:0 .3cqmin 0 rgba(0,0,0,.12)}
 .qbar .talkbar{font-family:var(--display);font-size:3.4cqmin;background:#fff3bf;border-radius:1.4cqmin;padding:.6cqmin 2cqmin;justify-self:start}.qbar .talkbar b{color:#d9480f;font-variant-numeric:tabular-nums}
@@ -1511,7 +1513,7 @@ function syncBases(){const b=S.battle;if(!b||b.mode!=='build'||S.phase!=='battle
     if(!x.done){x.goal=ps.length*b.per;x.n=Math.min(x.n,x.goal);
       if(x.goal&&x.n>=x.goal){x.done=1+b.base.filter(y=>y&&y.done).length;log(`🎉 ${teamName(ti)} finished the ${bw()}!`);banner(`${bw("big")} DONE!`,x.done===1?`${teamName(ti)} finished first!`:`${teamName(ti)} finished the ${bw()}!`,teamColor(ti));fanfare();setTimeout(()=>confetti(basePt(ti),[teamColor(ti),'#ffd43b','#fff'],50,{speed:45}),200);}}
     const lv=basePct(x)>=2/3?3:basePct(x)>=1/3?2:1;
-    if(lv>x.lv){x.lv=lv;log(`${teamName(ti)}: all homes grew! 🏠`);chime();setTimeout(()=>baseTeam(ti).forEach(p=>{popHab(p.pid);burst(p.pid,['✨','🔨'],6,{ring:true,g:0,speed:14,drag:.95});}),80);}
+    if(lv>x.lv){x.lv=lv;log(`${teamName(ti)}: ${lv===2?'one third':'two thirds'} done! 🔨`);chime();setTimeout(()=>baseTeam(ti).forEach(p=>{popHab(p.pid);burst(p.pid,['✨','🔨'],6,{ring:true,g:0,speed:14,drag:.95});}),80);}
     Object.values(S.players).filter(p=>p.team===ti).forEach(p=>{p.lv=x.lv;p.hp=maxHp(p);p.down=false;});
     if(ps.length){live++;if(!x.done)open++;}}
   if(live&&!open&&!b.mission){b.mission=1;missionEnd();}}
@@ -1969,9 +1971,10 @@ function renderStage(){
   terr.innerHTML=ts.map(t=>{const bt=bm&&ph!=='gather'&&t.goal!==undefined;
     const ps=Object.values(S.players).filter(p=>p.team===t.ti);const n=ps.length;
     const hw=(S.teamCount<=2?(n<=4?17:n<=8?13:10):(n<=3?14:n<=6?11:8.5))*(bt?(S.teamCount<=2?.62:S.teamCount===3?.72:n<=3?.7:.58):1);
-    return `<div class="terr${defT.includes(t.ti)?' defend':''}" style="--tc:${t.color}" id="terr-${t.ti}"><div class="terr-h"><span class="tn">${esc(t.name)}</span>${bm&&!bt?'<span class="sp" style="flex:1"></span>':`<div class="bar"><i class="${bt?'brick':t.pct<.35?'low':''}" style="width:${Math.round(t.pct*100)}%"></i></div>`}${bt?`<span class="pts">${t.ti===lead?'👑 ':''}🧱 ${t.n}/${t.goal}</span>`:bm?`<span class="hpt">🧱 ${t.blk}</span><span class="hpt">🪙 ${t.coins}</span>`:ph!=='gather'?`<span class="pts">${t.ti===lead?'👑 ':''}❤️ ${Math.round(t.pct*100)}%</span>`:`<span class="hpt">❤️ ${t.hp}/${t.max}</span><span class="hpt">🪙 ${t.coins}</span>`}</div>
-    ${bt?`<div class="bwrap">${baseHTML(t)}`:''}<div class="habs" style="--hw:${hw}cqmin">${n?ps.map((p,k)=>{const h=habOf(p),ch=charById(p.char),pct=p.down?0:p.hp/maxHp(p);
+    return `<div class="terr${defT.includes(t.ti)?' defend':''}" style="--tc:${t.color}" id="terr-${t.ti}"><div class="terr-h"><span class="tn">${esc(t.name)}</span>${bm&&!bt?'<span class="sp" style="flex:1"></span>':`<div class="bar${bt?' marks':''}"><i class="${bt?'brick':t.pct<.35?'low':''}" style="width:${Math.round(t.pct*100)}%"></i></div>`}${bt?`<span class="pts">🧱 ${t.n}/${t.goal}</span>`:bm?`<span class="hpt">🧱 ${t.blk}</span><span class="hpt">🪙 ${t.coins}</span>`:ph!=='gather'?`<span class="pts">${t.ti===lead?'👑 ':''}❤️ ${Math.round(t.pct*100)}%</span>`:`<span class="hpt">❤️ ${t.hp}/${t.max}</span><span class="hpt">🪙 ${t.coins}</span>`}</div>
+    ${bt?`<div class="bwrap">${baseHTML(t,t.ti===lead)}`:''}<div class="habs" style="--hw:${hw}cqmin">${n?ps.map((p,k)=>{const h=habOf(p),ch=charById(p.char),pct=p.down?0:p.hp/maxHp(p);
       const tr=okIds[p.pid]||0;const st=readyIds[p.pid]?'⚡':tr===3?'🌟':tr===2?'⭐':tr?'✓':(live&&b.subs[p.pid]&&b.subs[p.pid].ok==null?'📝':'');const blk=b&&b.step==='defense'&&b.def&&b.def.blocks[p.pid];
+      if(bt)return `<div class="hab chip${readyIds[p.pid]?' ready':''}" id="hab-${p.pid}" title="${esc(p.name)}"><span class="av">${ch.e}</span><span class="hn">${esc(p.name)}</span>${st?`<span class="st">${st}</span>`:''}</div>`;/* Build Battle: only who is in the team and how far they are */
       return `<div class="hab${p.down?' down':''}${readyIds[p.pid]?' ready':''}" id="hab-${p.pid}" title="${esc(p.name)}" style="--d:${((k*.53)%2.2).toFixed(2)}s"><span class="flag"></span>${p.lv>=3?'<span class="spark">✨</span>':''}<span class="av">${ch.e}</span>${p.armor&&!bm?`<span class="ar">${'🛡️'.repeat(Math.min(SHIELD_MAX,p.armor))}</span>`:''}<span class="he">${h[1]}</span>${p.armor&&!p.down&&!bm?`<span class="wall" style="--r:${wallRows(p.armor)}"></span>`:''}${p.down?'<span class="zz">💤</span>':''}${blk?'<span class="blk">🛡️</span>':''}<span class="lvl">${'★'.repeat(p.lv)}${'☆'.repeat(3-p.lv)}</span><span class="hn">${esc(p.name)}</span>${bm?'':`<div class="bar"><i class="${pct<.35?'low':''}" style="width:${Math.round(pct*100)}%"></i></div>`}${st?`<span class="st">${st}</span>`:''}</div>`;}).join(''):'<div class="empty-t">Waiting for players…</div>'}</div>${bt?'</div>':''}</div>`;
   }).join('');
   // footer
@@ -1981,7 +1984,7 @@ function renderStage(){
   else foot.hidden=true;
 }
 /* one team's house: .plot is the place on the screen; the 2D drawing sits in it until (or unless) the WebGL layer #houses is running */
-function baseHTML(t){return `<div class="base${t.done?' done':''}" id="base-${t.ti}"><div class="plot" id="plot-${t.ti}"></div>${t.help?`<div class="bhelp">🤝 ${t.help}</div>`:''}</div>`;}
+function baseHTML(t,top){return `<div class="base${t.done?' done':''}" id="base-${t.ti}"><div class="plot" id="plot-${t.ti}"></div>${top?'<div class="crown">👑</div>':''}${t.help?`<div class="bhelp">🤝 ${t.help}</div>`:''}</div>`;}
 /* the name of what this scene builds: treehouse, space shuttle, dino habitat, skyscraper */
 function bw(k){const sc=(typeof S!=='undefined'&&S&&S.scene)||(ST&&ST.s&&ST.s.scene);return (BUILDS[sc]||BUILDS.jungle)[k||'one'];}
 /*HOUSES-BEGIN*/
@@ -1991,8 +1994,8 @@ function bw(k){const sc=(typeof S!=='undefined'&&S&&S.scene)||(ST&&ST.s&&ST.s.sc
    A model is a list of parts in building order; a part is a list of simple pieces (boxes, lathed shapes, flat cut-outs).
    One block of the game = the next pieces. Two painters use the same models:
    BUILD3D(canvas) = Three.js r128, one WebGL layer for all teams; BUILD2D(ctx,w,h,{…}) = a small z-buffer painter without WebGL (old boards, no internet). */
-const BUILDS={jungle:{one:'treehouse',all:'treehouses',big:'TREEHOUSE',ty:4.1,d:1.2,yaw:.5,f:[1.2,.95,1.2]},space:{one:'space shuttle',all:'space shuttles',big:'SPACE SHUTTLE',ty:4.05,d:1.2,yaw:.42,f:[1.17,.92,1.17]},
-  dino:{one:'dino habitat',all:'dino habitats',big:'DINO HABITAT',ty:2.2,d:.98,yaw:.4,f:[1,1.08,1]},town:{one:'skyscraper',all:'skyscrapers',big:'SKYSCRAPER',ty:4.15,d:1.22,yaw:.6,f:[1.26,.86,1.26]}};
+const BUILDS={jungle:{one:'treehouse',all:'treehouses',big:'TREEHOUSE',ty:3.6,d:1.2,yaw:.5,f:[1.2,.95,1.2]},space:{one:'space shuttle',all:'space shuttles',big:'SPACE SHUTTLE',ty:3.6,d:1.2,yaw:.42,f:[1.17,.92,1.17]},
+  dino:{one:'dino habitat',all:'dino habitats',big:'DINO HABITAT',ty:2,d:.98,yaw:.4,f:[1,1.08,1]},town:{one:'skyscraper',all:'skyscrapers',big:'SKYSCRAPER',ty:3.65,d:1.22,yaw:.6,f:[1.26,.86,1.26]}};
 const BUILD_GROUND={jungle:[0x93cf7b,0xc9a071],space:[0xd3cbe6,0x9a92b8],dino:[0xa9d183,0xcba873],town:[0x9ed58c,0xc9a981]};
 const BUILD_MODEL=(()=>{
   const hx=c=>typeof c==='string'?parseInt(c.slice(1),16):c;
@@ -2135,7 +2138,7 @@ function posed(g,q,pv,k){const n=g.pos.length,pos=new Float32Array(n),nor=new Fl
 function crewBlock(color){return BUILD_MODEL.block(color);}
 /* ---------- the painter without WebGL: z-buffer triangles, drawn only when something changes ---------- */
 function BUILD2D(ctx,w,h,o){const m=BUILD_MODEL(o.scene,o.color),B=BUILDS[m.scene],G=BUILD_GROUND[m.scene],f=Math.max(0,Math.min(1,o.p||0)),cnt=buildCounts(m,f);
-  const SS=w*h>9e4?1.5:2,W=Math.max(2,Math.round(w*SS)),H=Math.max(2,Math.round(h*SS)),a=B.yaw,fit=Math.max(1,1.27/(w/h))*B.d,d=20.5*fit,solo=o.solo,E=solo?[1.75,2.35,7.9]:[Math.sin(a)*d*.9,d*.44+1.6,Math.cos(a)*d*.9],T=solo?[0,1.6,0]:[0,B.ty,0];
+  const SS=w*h>9e4?1.5:2,W=Math.max(2,Math.round(w*SS)),H=Math.max(2,Math.round(h*SS)),a=B.yaw,fit=Math.max(1.13,1.27/(w/h))*B.d,d=20.5*fit,solo=o.solo,E=solo?[1.75,2.35,7.9]:[Math.sin(a)*d*.9,d*.44+1.6,Math.cos(a)*d*.9],T=solo?[0,1.6,0]:[0,B.ty,0];
   const nrm=v=>{const l=Math.hypot(...v);return v.map(q=>q/l);},crs=(p,q)=>[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]],Z=nrm([T[0]-E[0],T[1]-E[1],T[2]-E[2]]),X=nrm(crs(Z,[0,1,0])),Y=crs(X,Z),fl=H/2/Math.tan(13*Math.PI/180)*(o.zoom||1);
   const pr=(x,y,z)=>{x-=E[0];y-=E[1];z-=E[2];const q=x*Z[0]+y*Z[1]+z*Z[2];return[W/2+fl*(x*X[0]+y*X[1]+z*X[2])/q,H/2-fl*(x*Y[0]+y*Y[1]+z*Y[2])/q,1/q];};
   /* screen place and light of every corner, once per part */
@@ -2211,7 +2214,7 @@ function BUILD3D(canvas){
       if(h.pop>0){h.pop=Math.max(0,h.pop-dt*2.4);const s=Math.sin(h.pop*Math.PI*2.5)*h.pop*.05;h.g.scale.set(1+s,1-s,1+s);h.dirty=true;}else h.g.scale.set(1,1,1);
       if(h.flag.visible){const P=h.cloth.geometry.attributes.position;for(let i=0;i<P.count;i++){const X=P.getX(i);P.setZ(i,Math.sin(X*3-T*5)*.12*X);}P.needsUpdate=true;h.puff.forEach(m=>{const k=still?m.userData.o:(T*.22+m.userData.o)%1,a=m.userData.o*6.28;m.position.set(h.mo.puff[0]+Math.cos(a)*(.5+k*2.6),h.mo.puff[1]+k*.5,h.mo.puff[2]*.3+Math.sin(a)*(.5+k*2.4));m.scale.setScalar(.6+k*1.3);m.material.opacity=(1-k)*.8;});}
       men(h,dt,T);
-      const a=h.B.yaw+(still?0:Math.sin(T*.35+t.id*1.3)*.4);cam.aspect=vw/vh;const d=20.5*Math.max(1,1.27/cam.aspect)*h.B.d;cam.position.set(Math.sin(a)*d*.9,d*.44+1.6,Math.cos(a)*d*.9);cam.lookAt(0,h.B.ty,0);cam.updateProjectionMatrix();
+      const a=h.B.yaw+(still?0:Math.sin(T*.35+t.id*1.3)*.4);cam.aspect=vw/vh;const d=20.5*Math.max(1.13,1.27/cam.aspect)*h.B.d;cam.position.set(Math.sin(a)*d*.9,d*.44+1.6,Math.cos(a)*d*.9);cam.lookAt(0,h.B.ty,0);cam.updateProjectionMatrix();
       ren.setViewport(x,H-y-vh,vw,vh);ren.setScissor(x,H-y-vh,vw,vh);if(h.dirty){ren.shadowMap.needsUpdate=true;h.dirty=false;}ren.render(h.sc,cam);});}
   return{sync,frame,act,crew:id=>teams[id]?teams[id].men.map(m=>({id:m.id,act:m.act,st:m.st,x:m.g.position.x})):[],busy:()=>Object.values(teams).some(h=>h.fly.length||h.pop>0||h.next!=null||h.men.some(m=>m.act)),setStill(v){still=v;},resize(){const p=canvas.parentElement;ren.setPixelRatio(Math.min(1.5,window.devicePixelRatio||1));ren.setSize(p.clientWidth,p.clientHeight,false);},
     count:id=>teams[id]?teams[id].cnt.reduce((a,b)=>a+b,0):-1,dispose(){Object.values(teams).forEach(free);[MAT,G1,G2].forEach(m=>m.dispose());ren.dispose();}};
@@ -2311,7 +2314,7 @@ function renderConsole(){
     const btns=ph==='battle'?`${ui3d()?`<button class="btn mic" data-act="spot" data-pid="${p.pid}" title="Spotlight on the 3D stage">🎤</button>`:''}${[1,2,3].map(t=>`<button class="btn tier t${t}${isOk===t?' on':''}" data-act="tier" data-t="${t}" data-pid="${p.pid}" ${live?'':'disabled'} title="${['','Good','Great: ×2','Amazing: ×3'][t]}">${['','✓','⭐','🌟'][t]}</button>`).join('')}${isOk?`<button class="btn" data-act="no" data-pid="${p.pid}" title="Undo">↺</button>`:''}${canBlk?`<button class="btn blk${b.def.blocks[p.pid]?' on':''}" data-act="block" data-pid="${p.pid}" title="Answered the defense question: +1 shield">🛡️ +1</button>`:''}<button class="btn star" data-act="great" data-pid="${p.pid}" title="+${GREAT_COINS} 🪙">🎁</button>`
       :`${ui3d()?`<button class="btn mic" data-act="spot" data-pid="${p.pid}" title="Spotlight on the 3D stage">🎤</button>`:''}<button class="btn coin" data-act="coin" data-pid="${p.pid}">✓ +${CORRECT_COINS} 🪙</button><button class="btn star" data-act="great" data-pid="${p.pid}">⭐ Great job</button><button class="btn" data-act="coin-minus" data-pid="${p.pid}">−🪙</button>`;
     return `<div class="prow${p.online?'':' off'}" id="row-${p.pid}" style="--tc:${teamColor(p.team)}"><span class="av">${avImg(p.av,p.name,44)}<i>${ch.e}</i></span>
-    <div class="nm"><span>${esc(p.name)}</span><small>${h[1]} ${esc(h[0])}${p.pair?` · 🎤 ${esc(pairWho(p))}`:''}${p.pre?' · ⏳ waiting for tablet':p.online?'':' · offline'}</small>${stt}</div>
+    <div class="nm"><span>${esc(p.name)}</span><small>${bm?esc(ch.n||ch.name):`${h[1]} ${esc(h[0])}`}${p.pair?` · 🎤 ${esc(pairWho(p))}`:''}${p.pre?' · ⏳ waiting for tablet':p.online?'':' · offline'}</small>${stt}</div>
     <div class="stats"><span>🪙 <b>${p.coins}</b></span>${bm?`<span title="Blocks bought">🧱 <b>${p.blk||0}/${BLOCK_MAX}</b></span>${ph!=='gather'?`<span title="Helper stars">🤝 <b>${p.help||0}</b></span>`:''}`:`<span>${p.down?'💤':'❤️'} <b>${p.down?0:p.hp}/${maxHp(p)}</b></span><span>🛡️ <b>${p.armor||0}</b></span>`}${ph!=='gather'?`<span>⭐ <b>${p.pts||0}</b></span>`:''}</div>
     <div class="acts">${btns}<button class="btn x" data-act="remove" data-pid="${p.pid}">${H.confirm==='rm-'+p.pid?'Remove?':'✕'}</button></div></div>`;}).join('')
     :`<div class="empty">No players yet. Students scan the QR code, type their name, pick a team and a character.<br><br>Code: <b>${esc(S.code)}</b></div>`;
@@ -2969,7 +2972,7 @@ function sWorker(s,me,t,row){const box=$('#h-town .tw.mine .tw-p');if(!box)retur
   if(my&&ST.workK!==wk){e.classList.remove('work');void e.offsetWidth;e.classList.add('work');clearTimeout(ST.workT);ST.workT=setTimeout(()=>e.classList.remove('work'),3200);}ST.workK=wk;
   e.classList.toggle('party',!!t.done);}
 function sTownPaint(){const T=ST.town;if(!T)return;document.querySelectorAll('#h-town .tw').forEach(d=>{const t=T.ts[+d.dataset.ti],pl=d.querySelector('.tw-p');if(!pl||!t)return;const w=pl.clientWidth,h=pl.clientHeight,pk=[t.n,t.goal,t.color,T.scene,w,h,...t.crew.map(c=>c.char+c.name)].join();if(!w||!h||pl.dataset.k===pk)return;pl.dataset.k=pk;
-    const q=Math.min(1.5,window.devicePixelRatio||1),c=pl.querySelector('canvas.bld')||pl.insertBefore(Object.assign(document.createElement('canvas'),{className:'bld'}),pl.firstChild);c.width=w*q;c.height=h*q;const x=c.getContext('2d');x.scale(q,q);BUILD2D(x,w,h,{p:t.goal?t.n/t.goal:0,color:t.color,scene:T.scene,crew:t.crew,zoom:.88});});}
+    const q=Math.min(1.5,window.devicePixelRatio||1),c=pl.querySelector('canvas.bld')||pl.insertBefore(Object.assign(document.createElement('canvas'),{className:'bld'}),pl.firstChild);c.width=w*q;c.height=h*q;const x=c.getContext('2d');x.scale(q,q);BUILD2D(x,w,h,{p:t.goal?t.n/t.goal:0,color:t.color,scene:T.scene,crew:t.crew,zoom:.98});});}
 /* what happened to my team this round, with names; stays until the next question */
 function sNews(s,me){const b=s.battle,nm=pid=>esc(s.players[pid]?s.players[pid].name:'A friend'),tn=i=>esc(s.teams[i]?s.teams[i].name:'');
   const L=(b.ev||[]).map(([pid,t,n])=>{const from=pid&&s.players[pid]?s.players[pid].team:-1;if(!pid||pid===me.pid)return '';

@@ -192,8 +192,8 @@ const sees=(pg,f)=>pg.waitForFunction(f,null,{timeout:5000}).then(()=>true).catc
     T('battle speak question: recording listed with grade buttons',await host.evaluate(()=>!!document.querySelector('[data-act="vox-play"][data-pid="p3"]')&&!!document.querySelector('.subs [data-act="tier"][data-pid="p3"]')));
     await host.evaluate(()=>document.querySelector('.subs [data-act="tier"][data-t="2"][data-pid="p3"]').click());await sleep(200);
     await host.evaluate(()=>{markCorrect('p3',0);markCorrect('p3',2);});
-    await host.evaluate(()=>{S.vox=false;changed();});await sleep(200);
-    T('voice answers can be switched off',await studs[0].evaluate(()=>!document.querySelector('[data-sact="vox-rec"]')));
+    await host.evaluate(()=>{S.vox=false;changed();});
+    T('voice answers can be switched off',await sees(studs[0],()=>!document.querySelector('[data-sact="vox-rec"]')));
     await host.click('[data-act="resolve"]');await host.waitForFunction(()=>!H.busy,null,{timeout:20000});await host.click('[data-act="end-battle"]');await sleep(200);
     T('End Battle asks for confirmation first',await host.evaluate(()=>S.phase==='battle'&&!!document.querySelector('.modal [data-act="eb-go"]')));
     await host.click('.modal [data-act="m-close"]');await sleep(100);T('Keep playing closes the dialog and the battle goes on',await host.evaluate(()=>S.phase==='battle'&&!document.querySelector('.modal')));
@@ -274,7 +274,7 @@ const sees=(pg,f)=>pg.waitForFunction(f,null,{timeout:5000}).then(()=>true).catc
     const pidOf=async pg=>pg.evaluate(()=>ST.me);const p0=await pidOf(studs[0]),p1=await pidOf(studs[1]);
     await studs[0].evaluate(()=>document.querySelector(`[data-sact="buzz"]`).click());await sleep(250);await studs[1].evaluate(()=>document.querySelector(`[data-sact="buzz"]`).click());await sleep(350);
     T('buzzer: ✓ Correct / ✗ Not quite for the first team are on the big screen',await host.evaluate(p=>!!document.querySelector(`#qbar [data-act="tier"][data-t="1"][data-pid="${p}"]`)&&!!document.querySelector(`#qbar [data-act="bz-no"][data-pid="${p}"]`),p0));
-    T('buzzer: the first team tablet says it is their turn',await studs[0].evaluate(()=>/Your turn/.test(document.body.innerText)));
+    T('buzzer: the first team tablet says it is their turn',await sees(studs[0],()=>/Your turn/.test(document.body.innerText)));
     await host.click('#qbar [data-act="bz-no"]');await sleep(350);
     T('buzzer: ✗ Not quite passes the turn to the second team',await host.evaluate(p=>!!document.querySelector(`#qbar [data-act="tier"][data-pid="${p}"]`)&&!!document.querySelector('.console .row.bzcur'),p1));
     T('buzzer: tablets show "not this time" / "your turn"',await studs[0].evaluate(()=>/Not this time/.test(document.body.innerText))&&await studs[1].evaluate(()=>/Your turn/.test(document.body.innerText)));
