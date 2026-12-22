@@ -107,7 +107,7 @@ function buildCounts(m,f){let k=f*m.tot+1e-6;return m.parts.map(p=>{const s=Math
 /* ---------- the painter without WebGL: z-buffer triangles, drawn only when something changes ---------- */
 function BUILD2D(ctx,w,h,o){const m=BUILD_MODEL(o.scene,o.color),B=BUILDS[m.scene],G=BUILD_GROUND[m.scene],f=Math.max(0,Math.min(1,o.p||0)),cnt=buildCounts(m,f);
   const SS=w*h>9e4?1.5:2,W=Math.max(2,Math.round(w*SS)),H=Math.max(2,Math.round(h*SS)),a=B.yaw,fit=Math.max(1,1.27/(w/h))*B.d,d=20.5*fit,E=[Math.sin(a)*d*.9,d*.44+1.6,Math.cos(a)*d*.9],T=[0,B.ty,0];
-  const nrm=v=>{const l=Math.hypot(...v);return v.map(q=>q/l);},crs=(p,q)=>[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]],Z=nrm([T[0]-E[0],T[1]-E[1],T[2]-E[2]]),X=nrm(crs(Z,[0,1,0])),Y=crs(X,Z),fl=H/2/Math.tan(13*Math.PI/180);
+  const nrm=v=>{const l=Math.hypot(...v);return v.map(q=>q/l);},crs=(p,q)=>[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]],Z=nrm([T[0]-E[0],T[1]-E[1],T[2]-E[2]]),X=nrm(crs(Z,[0,1,0])),Y=crs(X,Z),fl=H/2/Math.tan(13*Math.PI/180)*(o.zoom||1);
   const pr=(x,y,z)=>{x-=E[0];y-=E[1];z-=E[2];const q=x*Z[0]+y*Z[1]+z*Z[2];return[W/2+fl*(x*X[0]+y*X[1]+z*X[2])/q,H/2-fl*(x*Y[0]+y*Y[1]+z*Y[2])/q,1/q];};
   /* screen place and light of every corner, once per part */
   const L=nrm([-5,11,9]),prep=g=>{const n=g.pos.length/3,o=new Float32Array(n*4),p=g.pos,q=g.nor;for(let i=0;i<n;i++){const j=i*3,x=p[j]-E[0],y=p[j+1]-E[1],z=p[j+2]-E[2],t=x*Z[0]+y*Z[1]+z*Z[2];o[i*4]=W/2+fl*(x*X[0]+y*X[1]+z*X[2])/t;o[i*4+1]=H/2-fl*(x*Y[0]+y*Y[1]+z*Y[2])/t;o[i*4+2]=1/t;o[i*4+3]=.74+.08*q[j+1]+.3*Math.max(0,q[j]*L[0]+q[j+1]*L[1]+q[j+2]*L[2]);}return o;};
