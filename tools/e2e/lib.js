@@ -10,8 +10,10 @@ async function world(opts={}){
   const srv=process.env.BASE?null:await serve();const BASE=process.env.BASE||`http://127.0.0.1:${srv.address().port}/index.html`;
   const browser=await chromium.launch({args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']});/* fake microphone for the voice-answer tests */const reg=new Map();const links=[];const errors=[];const all=[];
   async function mk(name,url,vp){
-    const ctx=await browser.newContext({viewport:vp||{width:1366,height:768},deviceScaleFactor:1,permissions:['microphone','clipboard-read','clipboard-write']});
+    const ctx=await browser.newContext({viewport:vp||{width:1366,height:768},deviceScaleFactor:+process.env.DSF||1,permissions:['microphone','clipboard-read','clipboard-write']});
     await ctx.route(/cdn\.jsdelivr|cdnjs\.cloudflare|fonts\.g|drive\.google|googleusercontent/,r=>r.abort());
+    /* THREE_JS=/path/three.min.js (r128): run with the real 3D houses instead of the 2D ones */
+    if(process.env.THREE_JS)await ctx.route(/cdnjs\.cloudflare.*three/,r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync(process.env.THREE_JS,'utf8')}));
     /* routed by frame, so a board and tablets that are iframes of one page (classroom-runner checks) work like separate pages */
     await ctx.exposeBinding('__net',async({frame},m)=>{
       if(m.k==='reg'){reg.set(m.id,frame);return;}

@@ -1,11 +1,11 @@
 /* A whole lesson played by bots: Learning Time (4 activities) → Question Card → coins/shop → Practice Rush → Battle → End game.
-   usage: node tools/e2e/lesson.js [LEVEL=OD1] [UNITS=1] [pRight=.75] [ROUNDS=14]   (SHOTS=dir saves screenshots)
+   usage: node tools/e2e/lesson.js [LEVEL=OD1] [UNITS=1] [pRight=.75] [ROUNDS=14]   (SHOTS=dir saves screenshots; BATTLE=fight plays the Classic Battle with boss and defense instead of Build Battle)
    Prints a line starting with !! for every page error, broken invariant, or 'undefined' / NaN / non-English text on any screen. */
 const {setup}=require('./join');const {sleep,btns,shot}=require('./lib');const bot=require('./bot');const {check}=require('./inv');
 const LV=process.argv[2]||'OD1',UNITS=(process.argv[3]||'1').split(','),PR=+(process.argv[4]||.75),ROUNDS=+(process.argv[5]||14);
 const hc=async(host,sel)=>host.evaluate(sel=>{const b=[...document.querySelectorAll(sel)].filter(x=>!x.disabled&&x.offsetParent!==null);if(!b.length)return false;b[Math.floor(Math.random()*b.length)].click();return true;},sel);
 (async()=>{
-  const {w,host,studs}=await setup([['Amy'],['Ben','Cal'],['Dan'],['Eve'],['Fay','Gus','Hal'],['Ivy']]);const seen=new Set();const ck=l=>check(l,host,studs,w.errors,seen);
+  const {w,host,studs}=await setup([['Amy'],['Ben','Cal'],['Dan'],['Eve'],['Fay','Gus','Hal'],['Ivy']],{fight:process.env.BATTLE==='fight'});const seen=new Set();const ck=l=>check(l,host,studs,w.errors,seen);
   const T0=Date.now();const allBot=async(n,pr=PR)=>{let acted=0;for(let i=0;i<n;i++){let any=0;for(const s of studs){const r=await s.evaluate(bot,pr).catch(e=>'ERR '+e.message);if(r){any++;acted++;}}await sleep(40);if(!any)break;}return acted;};
   await host.click('[data-act="bank"]');await host.click(`[data-act="bk-level"][data-k="${LV}"]`);for(const u of UNITS)await host.click(`[data-act="bk-unit"][data-n="${u}"]`);await host.click('[data-act="bk-use"]');await sleep(300);await ck('bank');
   const cats=await host.evaluate(()=>[...document.querySelectorAll('[data-act="lt-cat"]')].map(b=>b.dataset.k));console.log('cats',cats);
@@ -38,6 +38,9 @@ const hc=async(host,sel)=>host.evaluate(sel=>{const b=[...document.querySelector
   await host.click('[data-act="start-battle"]');await sleep(500);await ck('battle-start');
   for(let r=0;r<ROUNDS;r++){
     for(let t=0;t<40;t++){if(await hc(host,'[data-act="next-round"]'))break;await sleep(250);}
+    /* Team Talk (Build Battle): every third question starts locked, the teacher ends it early */
+    if(await hc(host,'[data-act="talk-skip"]')){await ck(`r${r}-talk`);await sleep(150);}
+    await host.evaluate(n=>{S.talk=n%3===1?15:0;},r+1);
     await sleep(250);const qt=await host.evaluate(()=>S.battle&&S.battle.q?S.battle.q.type+' | '+(S.battle.q.text||'').slice(0,50):'none');
     await ck(`r${r}-q`);
     await allBot(25);await ck(`r${r}-ans`);
@@ -46,13 +49,13 @@ const hc=async(host,sel)=>host.evaluate(sel=>{const b=[...document.querySelector
     for(let g=0;g<5;g++){await hc(host,'[data-act="tier"]');if(Math.random()<.2)await hc(host,'[data-act="no"]');}
     await sleep(80);await ck(`r${r}-graded`);
     await allBot(20);await ck(`r${r}-acted`);
-    if(r%4===2){await hc(host,'[data-act="boss"]');await sleep(900);await ck(`r${r}-boss`);}
+    if(r%4===2&&await hc(host,'[data-act="boss"]')){await sleep(900);await ck(`r${r}-boss`);}
     if(r%5===3&&await hc(host,'[data-act="vote-open"]')){await sleep(200);await allBot(8);await ck(`r${r}-vote`);await hc(host,'[data-act="vote-reveal"]');await sleep(300);await ck(`r${r}-reveal`);await hc(host,'[data-act="vote-close"]');await sleep(200);}
     if(r%3===1&&await hc(host,'[data-act="defense"]')){await sleep(300);await ck(`r${r}-def`);await allBot(15);for(let g=0;g<3;g++)await hc(host,'[data-act="block"]');await ck(`r${r}-blocked`);}
     await hc(host,'[data-act="resolve"]');
     await host.waitForFunction(()=>!S.battle||(!H.busy&&S.battle.step!=='resolving')||S.phase!=='battle',null,{timeout:30000}).catch(()=>console.log('!! resolve never finished, step',r));
     await ck(`r${r}-resolved`);
-    console.log(`  round ${r} ${qt} → hp ${await host.evaluate(()=>Object.values(S.players).map(p=>(p.down?'x':'')+p.hp+'/'+p.armor).join(' '))} step=${await host.evaluate(()=>S.battle&&S.battle.step)} phase=${await host.evaluate(()=>S.phase)}`);
+    console.log(`  round ${r} ${qt} → ${await host.evaluate(()=>S.battle&&S.battle.mode==='build'?'🧱 '+S.battle.base.map(x=>x.n+'/'+x.goal+' 🤝'+x.help).join('  '):'hp '+Object.values(S.players).map(p=>(p.down?'x':'')+p.hp+'/'+p.armor).join(' '))} step=${await host.evaluate(()=>S.battle&&S.battle.step)} phase=${await host.evaluate(()=>S.phase)}`);
     if(r===3){await shot(host,`battle-${LV}-host`);await shot(studs[1],`battle-${LV}-stu`);}
     if(await host.evaluate(()=>S.phase)!=='battle')break;
   }

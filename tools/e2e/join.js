@@ -4,6 +4,8 @@ async function setup(names=[['Amy'],['Ben','Cal'],['Dan'],['Eve']],opts={}){
   const w=await world(opts);
   const host=await w.mk('host',w.BASE+(opts.hostQ||''));
   await host.waitForFunction(()=>typeof S!=='undefined'&&S&&S.code&&H.status==='on');
+  /* opts.fight = the Classic Battle (attack/shield/repair); otherwise Build Battle, Team Talk off unless opts.talk is given (seconds) */
+  await host.evaluate(o=>{S.mode=o.fight?'fight':'build';S.talk=o.talk||0;changed();},{fight:!!opts.fight,talk:opts.talk||0});
   const code=await host.evaluate(()=>S.code);
   const studs=[];
   for(let i=0;i<names.length;i++){

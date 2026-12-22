@@ -26,7 +26,7 @@ const BENCH_URL='https://reading-cert.vercel.app/cr-kit/testbench.html';
   await page.waitForFunction(()=>document.querySelector('#check li[data-k="ready"]').classList.contains('ok'),null,{timeout:20000});
   await board().waitForFunction(()=>typeof S!=='undefined'&&S&&Object.values(S.players).filter(p=>p.online).length>=2,null,{timeout:20000});
   const noJoinUI=await board().evaluate(()=>!document.querySelector('#qr canvas,#qr img')&&!/New class/.test(document.body.innerText));
-  await board().evaluate(()=>document.querySelector('[data-act="start-battle"]').click());await sleep(400);
+  await board().evaluate(()=>{S.talk=0;document.querySelector('[data-act="start-battle"]').click();});await sleep(400);
   await board().evaluate(()=>nextRound(battleQs().find(q=>q.type==='T')));await sleep(900);
   for(const t of tabs())await t.evaluate(()=>{const a=document.querySelector('#ans');if(a){a.value='Bears eat fish and berries.';a.dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('[data-sact="send"]').click();}});
   await sleep(500);await board().evaluate(()=>{const b=document.querySelector('[data-act="tier"]');if(b)b.click();});await sleep(400);

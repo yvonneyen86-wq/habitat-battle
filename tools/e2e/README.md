@@ -4,7 +4,9 @@ Plays the game with a real browser (Playwright + Chromium): one teacher page and
 pages, connected through a mock PeerJS (`mockpeer.js`), so no network is needed.
 
 ```
-node tools/e2e/all.js                    # everything below, one PASS/FAIL line per step (QUICK=1 skips the last two)
+node tools/e2e/all.js                    # everything below, one PASS/FAIL line per step (QUICK=1 skips the lessons and the testbench)
+node tools/e2e/build.js                  # Build Battle checks (THREE_JS=/path/three.min.js also runs the WebGL painter; r128 = npm three@0.128.0)
+BATTLE=fight node tools/e2e/lesson.js OD1 1   # the same lesson with the Classic Battle
 node tools/e2e/tests.js                  # regression checks, PASS/FAIL per line
 node tools/e2e/lesson.js OD1 1,2         # a whole lesson played by bots (level, units)
 node tools/e2e/lesson.js OPW1 8 .8 8     # phonics / alphabet level

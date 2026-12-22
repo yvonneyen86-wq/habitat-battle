@@ -11,6 +11,7 @@
 | `habitats.js` | `HAB[animal|dino|space|hero][0..2]` 三級棲息地建築；`BOSS[jungle|dino|space|town]` 四隻 Boss |
 | `scenes.js` | `ENV[jungle|dino|space|town]()` 四個場景，各回傳 `{sites, bossAt, tick}`；`sites` 是 4 個可選的隊伍基地（名稱、位置、`yAt`、`claim(team)`）；地平線層 `ground hills forest bushes rocks mountains cityBlocks carFleet birds`；基地零件 `patch signpost mkSite` |
 | `game.js` | 示範邏輯：`TEAM_DEFS`（最多 4 隊）、`teamCount / teamSite`、`ROSTER`、`makePlayer(p,site,k,n)`、`loadScene(key)`、`buildTeams()`、`setTeamCount(n)`、`chooseSite(team,siteIdx)`、`renderHud()`、動作 `setHp knockOut revive jump attack levelUp summonBoss bossAttack resetAll`、鏡頭拖曳／縮放、主迴圈 `loop` |
+| `houses.js` | Build Battle 的四種建築（樹屋、太空梭、恐龍棲息地、大樓）。`BUILD_MODEL` 是共用模型（部件依建造順序排列），`BUILD3D` 用 Three.js 畫、`BUILD2D` 不用 WebGL 畫同一個模型。由 `build.py` 嵌進 `index.html` 的 HOUSES 區塊，**不要直接改 index.html 那段** |
 | `build.py` | 把 head + 五個 js 串成單檔 `habitat-3d.html` |
 | `stubtest.js` | 無瀏覽器的冒煙測試（Proxy 假 THREE），`node stubtest.js` 應印出 `smoke ok` |
 | `habitat-3d.html` | 組好的獨立展示頁（可直接雙擊開） |

@@ -99,5 +99,9 @@ if os.path.exists(ip):
     if B in h and E in h:
         a=h.index(B)+len(B);b=h.index(E)
         h=h[:a]+'\nwindow.HB3D_INIT=function(){\n'+js+'\nreturn HB3D_API;};\n'+h[b:]
+        # Build Battle houses (3d/houses.js): plain functions in the game script, between their own markers
+        HB='/*HOUSES-BEGIN*/';HE='/*HOUSES-END*/'
+        if HB in h and HE in h:
+            a=h.index(HB)+len(HB);b=h.index(HE);h=h[:a]+'\n'+open('houses.js').read()+h[b:]
         open(ip,'w').write(h);print('embedded into index.html',len(h))
 print(len(out))

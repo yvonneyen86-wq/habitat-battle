@@ -1,7 +1,7 @@
 /* Everything to run before a change goes live, in one command:  node tools/e2e/all.js
-   (syntax of the three inline scripts, bank check, 3D smoke test, regression checks, one bot-played lesson, runner testbench)
-   Prints one PASS/FAIL line per step; exit code 1 if any step fails. QUICK=1 skips the lesson and the runner testbench. */
-const {spawnSync}=require('child_process');const fs=require('fs');const path=require('path');const os=require('os');
+   (syntax of the three inline scripts, bank check, 3D smoke test, regression checks, Build Battle checks, one bot-played lesson per battle game, runner testbench)
+   Prints one PASS/FAIL line per step; exit code 1 if any step fails. QUICK=1 skips the lessons and the runner testbench. */
+const {spawnSync,spawn}=require('child_process');const fs=require('fs');const path=require('path');const os=require('os');
 const ROOT=path.join(__dirname,'..','..');const steps=[];
 const run=(name,cmd,args,opt={})=>{const t0=Date.now();const r=spawnSync(cmd,args,{cwd:ROOT,encoding:'utf8',timeout:opt.timeout||600000,env:process.env});const out=(r.stdout||'')+(r.stderr||'');const ok=r.status===0&&(!opt.ok||opt.ok(out));
   steps.push([name,ok]);console.log(`${ok?'PASS':'FAIL'}  ${name}  (${Math.round((Date.now()-t0)/1000)}s)`);if(!ok)console.log(out.split('\n').filter(l=>opt.show?opt.show(l):true).slice(-25).map(l=>'      '+l.slice(0,300)).join('\n'));};
@@ -11,9 +11,18 @@ const run=(name,cmd,args,opt={})=>{const t0=Date.now();const r=spawnSync(cmd,arg
   steps.push(['inline scripts parse',ok]);console.log(`${ok?'PASS':'FAIL'}  inline scripts parse (${parts.length} scripts)`);if(!ok)console.log(msg);}
 run('bank files (tools/check_bank.py)','python3',['tools/check_bank.py'],{ok:o=>/\bOK\s*$/.test(o.trim())});
 run('3D stage smoke test (3d/stubtest.js)',process.execPath,['3d/stubtest.js'],{ok:o=>/smoke ok/.test(o)});
-run('regression checks (tools/e2e/tests.js)',process.execPath,['tools/e2e/tests.js'],{show:l=>/FAIL|passed|Error/.test(l)});
-if(!process.env.QUICK){
-  run('bot-played lesson OD1 U1 (tools/e2e/lesson.js)',process.execPath,['tools/e2e/lesson.js','OD1','1','.8','6'],{show:l=>/^!!|problem|FAIL|Error/.test(l)});
-  run('classroom-runner testbench (tools/e2e/runner.js)',process.execPath,['tools/e2e/runner.js'],{timeout:180000});
-}
+/* the browser steps do not depend on each other: three lanes run at the same time, the steps inside a lane one after another */
+const runA=(name,args,opt={})=>new Promise(done=>{const t0=Date.now();let out='';const c=spawn(process.execPath,args,{cwd:ROOT,env:{...process.env,...(opt.env||{})}});const to=setTimeout(()=>c.kill('SIGKILL'),opt.timeout||600000);
+  c.stdout.on('data',d=>out+=d);c.stderr.on('data',d=>out+=d);c.on('close',code=>{clearTimeout(to);const ok=code===0;steps.push([name,ok]);console.log(`${ok?'PASS':'FAIL'}  ${name}  (${Math.round((Date.now()-t0)/1000)}s)`);
+    if(!ok)console.log(out.split('\n').filter(l=>opt.show?opt.show(l):true).slice(-25).map(l=>'      '+l.slice(0,300)).join('\n'));done();});});
+const ls=l=>/^!!|problem|FAIL|Error/.test(l),ts=l=>/FAIL|passed|Error/.test(l);
+(async()=>{
+const quick=!!process.env.QUICK;
+await Promise.all([
+  runA('regression checks (tools/e2e/tests.js)',['tools/e2e/tests.js'],{show:ts}),
+  (async()=>{await runA('Build Battle checks (tools/e2e/build.js)',['tools/e2e/build.js'],{show:ts});
+    if(!quick)await runA('bot-played lesson OD1 U1, Classic Battle (BATTLE=fight tools/e2e/lesson.js)',['tools/e2e/lesson.js','OD1','1','.8','6'],{show:ls,env:{BATTLE:'fight'}});})(),
+  quick?null:(async()=>{await runA('classroom-runner testbench (tools/e2e/runner.js)',['tools/e2e/runner.js'],{timeout:180000});
+    await runA('bot-played lesson OD1 U1, Build Battle (tools/e2e/lesson.js)',['tools/e2e/lesson.js','OD1','1','.8','6'],{show:ls});})()]);
 const bad=steps.filter(s=>!s[1]);console.log(bad.length?`\n${bad.length} step(s) failed — do not push`:'\nAll steps passed');process.exit(bad.length?1:0);
+})();
