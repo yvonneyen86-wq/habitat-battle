@@ -134,7 +134,10 @@ const useUnit=async(host,lv,n)=>{await host.click('[data-act="bank"]');await hos
     // Speak & Write: late joiner gets a partner
     await host.click('[data-act="lt-cat"][data-k="sw"]');await sleep(200);
     const code=await host.evaluate(()=>S.code);const late=await w.mk('stu-Zed',w.BASE+'?join='+code,{width:1024,height:768});
-    await late.waitForSelector('#j-name');await late.fill('#j-name','Zed');await late.click('[data-jnav="1"]');await late.click('[data-team="0"]');await late.waitForSelector('[data-char]');await late.click('[data-char="robot"]');await late.waitForSelector('#j-go');await late.click('#j-go');await late.waitForFunction(()=>ST.me&&ST.view!=='join');await sleep(200);
+    await late.waitForSelector('#j-name');await late.fill('#j-name','Zed');await late.click('[data-jnav="1"]');await late.click('[data-team="0"]');await late.waitForSelector('[data-char]');
+    const jh=await late.evaluate(()=>document.querySelector('.hint').textContent+' || '+[...document.querySelectorAll('.class-block .cl span')].map(x=>x.textContent.trim()+(x.querySelector('img')?' img':'')).join(' | '));
+    T('join screen: the character step shows each group\'s three homes and no old gear',/^Tap one\. Each group has its own home\. \|\| /.test(jh)&&!/gear|img/.test(jh)&&jh.split(' || ')[1].split(' | ').every(x=>x.split(' → ').length===3&&!/·/.test(x)),jh);
+    await late.click('[data-char="robot"]');await late.waitForSelector('#j-go');await late.click('#j-go');await late.waitForFunction(()=>ST.me&&ST.view!=='join');await sleep(200);
     T('late joiner gets a Speak & Write partner',await late.evaluate(()=>!!(ST.my&&ST.my.lt&&ST.my.lt.partner)),await late.evaluate(()=>JSON.stringify(ST.my.lt)));
     T('no page errors (learning time)',w.errors.length===0,w.errors.join(' | ').slice(0,300));await w.close();}
   // ---------- joining / connection ----------
@@ -429,6 +432,9 @@ const useUnit=async(host,lv,n)=>{await host.click('[data-act="bank"]');await hos
     T('camp: the header names the level "Moon B"',b.hdr==='📚 Moon B U3',b.hdr);
     T('camp: no empty Learning Time buttons (panel hidden, Question Card and Practice Rush stay)',b.lt===0&&!b.ltH&&b.card&&b.rushBtn&&b.rush>0,JSON.stringify(b));
     T('camp: Auto typing is easy for Moon B',b.easy===true);
+    // 2026-12-22: the projector card and the join screen still described the old rules ("+1 🪙 + item", "Buy gear", gear icons)
+    const ic=await host.evaluate(()=>[...document.querySelectorAll('#infocard .rules span')].map(x=>x.textContent).join(' | '));
+    T('camp: the projector info card shows the current rules (✓ +2, ⭐ +3, bigger home, shield; no item or gear)',ic===`✓ Correct answer +${await host.evaluate(()=>CORRECT_COINS)} 🪙 | ⭐ Great job +${await host.evaluate(()=>GREAT_COINS)} 🪙 | 🏠 Buy a bigger home | 🛡️ Buy a shield for the battle`&&/\+3 🪙/.test(ic)&&!/item|gear|habitat/i.test(ic),ic);
     await host.click('[data-act="rush-start"]');await sleep(1200);
     const tab=await studs[0].evaluate(()=>document.body.innerText.includes('Practice Rush'));
     T('camp: Practice Rush reaches the tablets',tab);
