@@ -98,7 +98,7 @@ const sees=(pg,f)=>pg.waitForFunction(f,null,{timeout:5000}).then(()=>true).catc
     await host.click('[data-act="next-round"]');await sleep(1300);
     T('a KO home stays asleep at the next question',!!sleeper&&await host.evaluate(x=>S.players[x].down&&S.players[x].hp===0,sleeper));
     const si=sleeper===amy?0:2;await host.evaluate(x=>markCorrect(x,1),sleeper);await sleep(250);
-    T('a sleeping home can only Wake up (no Shield)',await studs[si].evaluate(()=>document.querySelector('[data-sact="act"][data-k="shield"]').disabled&&/Wake up/.test(document.querySelector('[data-sact="act"][data-k="repair"]').textContent)));
+    T('a sleeping home can only Wake up (no Shield)',await sees(studs[si],()=>{const a=document.querySelector('[data-sact="act"][data-k="shield"]'),b=document.querySelector('[data-sact="act"][data-k="repair"]');return !!a&&!!b&&a.disabled&&/Wake up/.test(b.textContent);}));
     await send(studs[si],{t:'act',kind:'repair'});await sleep(150);
     await host.click('[data-act="resolve"]');await done();
     T('Repair wakes the home up with +3 ❤️',await host.evaluate(x=>!S.players[x].down&&S.players[x].hp===3,sleeper));
