@@ -6,45 +6,52 @@ const send=(pg,m)=>pg.evaluate(m=>sSend(m),m);
 const useUnit=async(host,lv,n)=>{await host.click('[data-act="bank"]');await host.click(`[data-act="bk-level"][data-k="${lv}"]`);await host.evaluate(()=>document.querySelector('[data-act="bk-none"]').click());await host.click(`[data-act="bk-unit"][data-n="${n}"]`);await host.click('[data-act="bk-use"]');await sleep(250);};
 /* wait (max 5 s) until the tablet shows it: a fixed pause is too short when several suites run at the same time */
 const sees=(pg,f)=>pg.waitForFunction(f,null,{timeout:5000}).then(()=>true).catch(()=>false);
+/* battle animations have no fixed length on a busy machine: wait for the game itself (H.busy, the step, the actions that arrived), never for a number of ms */
+const until=(pg,f,a=null,ms=30000)=>pg.waitForFunction(f,a,{timeout:ms}).then(()=>true).catch(()=>false);
+const asked=h=>h.waitForFunction(()=>!H.busy&&S.battle&&S.battle.step==='question',null,{timeout:30000});
+const resolved=h=>h.waitForFunction(()=>!H.busy&&S.battle&&S.battle.step==='done',null,{timeout:60000});
+const acted=(h,n)=>h.waitForFunction(n=>Object.keys(S.battle.acts).length>=n,n,{timeout:15000});
 (async()=>{
   // ---------- battle ----------
   {const {w,host,studs}=await setup([['Amy'],['Ben'],['Dan'],['Eve']],{fight:true});/* Classic Battle */
     await host.click('[data-act="start-battle"]');await sleep(300);
-    await host.click('[data-act="next-round"]');await sleep(1300);
-    T('next question: buttons come back without a student message',await host.evaluate(()=>!document.querySelector('[data-act="resolve"]').disabled&&!document.querySelector('[data-act="next-round"]').disabled));
+    await host.click('[data-act="next-round"]');
+    T('next question: buttons come back without a student message',await until(host,()=>!H.busy&&!document.querySelector('[data-act="resolve"]').disabled&&!document.querySelector('[data-act="next-round"]').disabled));
     // own question survives a re-render
     await host.fill('#cq','What do birds have');await send(studs[0],{t:'buy',item:'shield'});await sleep(200);
     T('own question text survives a tablet message',await host.evaluate(()=>document.querySelector('#cq').value)==='What do birds have');
     // everyone correct → all attack; end battle while resolving
     await host.evaluate(()=>{Object.keys(S.players).forEach(pid=>markCorrect(pid,1));});
     for(const [i,s] of studs.entries())await send(s,{t:'act',kind:'attack',target:(i+1)%2});
-    await sleep(200);await host.click('[data-act="resolve"]');await sleep(700);
-    await host.click('[data-act="end-battle"]');await sleep(200);
-    T('End Battle waits for the running round',await host.evaluate(()=>S.phase==='battle'&&!document.querySelector('.modal [data-act="eb-go"]')));
+    await acted(host,4);await host.click('[data-act="resolve"]');
+    /* the click runs in the same page call that sees H.busy, so the round cannot end in between */
+    const eb=await host.waitForFunction(()=>{if(!H.busy)return S.battle.step==='done'?{late:true}:null;document.querySelector('[data-act="end-battle"]').click();return {busy:H.busy,phase:S.phase,modal:!!document.querySelector('.modal [data-act="eb-go"]'),toast:document.querySelector('#toast').textContent};},null,{timeout:30000}).then(h=>h.jsonValue());
+    T('End Battle waits for the running round',eb.busy===true&&eb.phase==='battle'&&!eb.modal&&/Wait for this round/.test(eb.toast),JSON.stringify(eb));
     // remove a player mid-resolve (support action queued)
-    await host.waitForFunction(()=>!H.busy,null,{timeout:30000});
+    await resolved(host);
     T('round resolved, damage applied in battle',await host.evaluate(()=>S.phase==='battle'&&S.battle.step==='done'&&Object.values(S.players).some(p=>p.hp<10)));
-    await host.click('[data-act="next-round"]');await sleep(900);
+    await host.click('[data-act="next-round"]');await asked(host);
     await host.evaluate(()=>{Object.keys(S.players).forEach(pid=>markCorrect(pid,1));});
-    for(const s of studs)await send(s,{t:'act',kind:'shield'});await sleep(150);
-    await host.click('[data-act="resolve"]');await sleep(500);
-    await host.evaluate(()=>{const pid=Object.keys(S.players)[3];delete S.players[pid];changed();});
-    const freed=await host.waitForFunction(()=>!H.busy&&S.battle.step==='done',null,{timeout:15000}).then(()=>true).catch(()=>false);
-    T('removing a player during a round does not freeze the battle',freed);
+    for(const s of studs)await send(s,{t:'act',kind:'shield'});await acted(host,4);
+    await host.click('[data-act="resolve"]');
+    /* while the round runs and before this player's own shield is played */
+    const mid=await until(host,()=>{const pid=Object.keys(S.players)[3];if(!H.busy||S.battle.res[pid]||S.battle.step!=='resolving')return false;delete S.players[pid];changed();return true;},null,10000);
+    const freed=await until(host,()=>!H.busy&&S.battle.step==='done');
+    T('removing a player during a round does not freeze the battle',mid&&freed,'removed mid-round '+mid);
     // empty team cannot be attacked
-    await host.evaluate(()=>{S.teamCount=3;changed();});await host.click('[data-act="next-round"]');await sleep(900);
-    await host.evaluate(()=>{Object.keys(S.players).forEach(pid=>markCorrect(pid,1));});await sleep(200);
-    T('tablet does not offer an empty team as a target',await studs[0].evaluate(()=>![...document.querySelectorAll('[data-sact="act"][data-k="attack"]')].some(b=>b.dataset.t==='2')&&document.querySelectorAll('[data-sact="act"][data-k="attack"]').length===1));
+    await host.evaluate(()=>{S.teamCount=3;changed();});await host.click('[data-act="next-round"]');await asked(host);
+    await host.evaluate(()=>{Object.keys(S.players).forEach(pid=>markCorrect(pid,1));});
+    T('tablet does not offer an empty team as a target',await sees(studs[0],()=>![...document.querySelectorAll('[data-sact="act"][data-k="attack"]')].some(b=>b.dataset.t==='2')&&document.querySelectorAll('[data-sact="act"][data-k="attack"]').length===1));
     await send(studs[0],{t:'act',kind:'attack',target:2});await sleep(150);
     T('host refuses an attack on an empty team',await host.evaluate(()=>!S.battle.acts[Object.keys(S.players)[0]]));
     // attacks after the boss falls do nothing
     await host.evaluate(()=>{S.teamCount=2;summonBoss();S.battle.boss.hp=1;changed();});
-    for(const s of studs.slice(0,3))await send(s,{t:'act',kind:'attack',target:'boss'});await sleep(150);
-    await host.click('[data-act="resolve"]');await host.waitForFunction(()=>!H.busy,null,{timeout:30000});
+    for(const s of studs.slice(0,3))await send(s,{t:'act',kind:'attack',target:'boss'});await acted(host,3);
+    await host.click('[data-act="resolve"]');await resolved(host);
     T('only one attack lands on a boss with 1 ❤️',await host.evaluate(()=>S.battle.boss.defeated&&Object.values(S.battle.res).filter(r=>r.k==='boss').length===1),JSON.stringify(await host.evaluate(()=>S.battle.res)));
     // approved pool + vote
-    await host.evaluate(()=>{nextRound({type:'T',text:'Write a sentence.',model:''});});await sleep(900);
-    await send(studs[0],{t:'answer',text:'I like cats because they are soft.'});await send(studs[1],{t:'answer',text:'Dogs can run fast and they are fun.'});await sleep(200);
+    await host.evaluate(()=>{nextRound({type:'T',text:'Write a sentence.',model:''});});await asked(host);
+    await send(studs[0],{t:'answer',text:'I like cats because they are soft.'});await send(studs[1],{t:'answer',text:'Dogs can run fast and they are fun.'});await until(host,()=>Object.keys(S.battle.subs).length>=2,null,15000);
     await host.evaluate(()=>{const ids=Object.keys(S.players);markCorrect(ids[0],1);markCorrect(ids[1],1);markCorrect(ids[0],0);markCorrect(ids[0],2);markCorrect(ids[1],0);});
     T('rejected sentence leaves the vote pool, re-approval adds one copy',await host.evaluate(()=>S.battle.approved.length)===1);
     await host.evaluate(()=>{markCorrect(Object.keys(S.players)[1],1);openVote();});await sleep(200);
@@ -57,7 +64,7 @@ const sees=(pg,f)=>pg.waitForFunction(f,null,{timeout:5000}).then(()=>true).catc
   // ---------- battle rules (2026-12-21): one score = team ❤️ %, Attack / Shield / Repair ----------
   {const {w,host,studs}=await setup([['Amy'],['Ben'],['Dan'],['Eve']],{fight:true});/* Classic Battle */
     const ids=await host.evaluate(()=>Object.fromEntries(Object.values(S.players).map(p=>[p.name,p.pid])));const {Amy:amy,Ben:ben,Dan:dan}=ids;
-    const done=()=>host.waitForFunction(()=>!H.busy&&S.battle&&S.battle.step==='done',null,{timeout:30000});
+    const done=()=>resolved(host);
     const c0=await host.evaluate(a=>S.players[a].coins,amy);await host.click(`[data-act="great"][data-pid="${amy}"]`);await sleep(150);
     T('⭐ Great job gives +3 coins',await host.evaluate(a=>S.players[a].coins,amy)===c0+3);
     await host.evaluate(()=>{Object.values(S.players).forEach(p=>p.coins=20);changed();});await sleep(250);
@@ -69,7 +76,7 @@ const sees=(pg,f)=>pg.waitForFunction(f,null,{timeout:5000}).then(()=>true).catc
     await studs[0].evaluate(()=>{const b=document.querySelector('[data-sact="shop-close"]');if(b)b.click();});
     await host.click('[data-act="start-battle"]');await sleep(400);
     T('the rules card shows when the battle starts',await host.evaluate(()=>!document.querySelector('#ovl').hidden&&/most ❤️ at the end wins/.test(document.querySelector('#ovl').textContent)));
-    await host.click('[data-act="next-round"]');await sleep(1300);
+    await host.click('[data-act="next-round"]');await asked(host);
     T('First Question closes the rules card',await host.evaluate(()=>!H.rules&&(document.querySelector('#ovl').hidden||!/How to win/i.test(document.querySelector('#ovl').textContent))));
     await host.click('[data-act="rules"]');await sleep(150);
     const reopened=await host.evaluate(()=>!document.querySelector('#ovl').hidden&&/How to win/i.test(document.querySelector('#ovl').textContent));
@@ -80,26 +87,26 @@ const sees=(pg,f)=>pg.waitForFunction(f,null,{timeout:5000}).then(()=>true).catc
     // one shield blocks one whole attack; damage = attack level × grade
     await host.evaluate(({Amy,Ben,Dan,Eve})=>{const Q=S.players;Q[Amy].armor=1;Q[Dan].armor=0;Q[Ben].lv=2;Q[Ben].hp=15;markCorrect(Ben,2);markCorrect(Eve,1);changed();},ids);await sleep(250);
     T('the tablet shows the damage on the Attack button',await studs[1].waitForFunction(()=>/−6 ❤️/.test((document.querySelector('[data-sact="act"][data-k="attack"]')||{}).textContent||''),null,{timeout:5000}).then(()=>true).catch(()=>false));
-    await send(studs[1],{t:'act',kind:'attack',target:0});await send(studs[3],{t:'act',kind:'attack',target:0});await sleep(200);
-    await host.click('[data-act="resolve"]');await done();await sleep(200);
+    await send(studs[1],{t:'act',kind:'attack',target:0});await send(studs[3],{t:'act',kind:'attack',target:0});await acted(host,2);
+    await host.click('[data-act="resolve"]');await done();
     const r1=await host.evaluate(({Ben,Eve})=>({b:S.battle.res[Ben],e:S.battle.res[Eve]}),ids);
     const hit=[r1.b,r1.e].find(x=>x&&x.k==='hit'),blk=[r1.b,r1.e].filter(x=>x&&x.k==='blocked');
     const lost=await host.evaluate(({Amy,Dan})=>20-S.players[Amy].hp-S.players[Dan].hp,ids);
     T('one shield blocks one whole attack, the other attack hits',blk.length===1&&!!hit&&await host.evaluate(a=>S.players[a].armor,amy)===0,JSON.stringify(r1));
     T('damage = attack level × grade (Ben lv2 ⭐ = 6, Eve lv1 ✓ = 2)',!!hit&&(hit===r1.b?hit.n===6:hit.n===2)&&lost===hit.n,`hit ${JSON.stringify(hit)} lost ${lost}`);
-    T("the attacker's tablet says what happened",await studs[r1.b&&r1.b.k==='hit'?1:3].evaluate(()=>/You hit/.test(document.querySelector('#s-dock').textContent))&&await studs[r1.b&&r1.b.k==='hit'?3:1].evaluate(()=>/blocked your attack/.test(document.querySelector('#s-dock').textContent)));
+    T("the attacker's tablet says what happened",await sees(studs[r1.b&&r1.b.k==='hit'?1:3],()=>/You hit/.test(document.querySelector('#s-dock').textContent))&&await sees(studs[r1.b&&r1.b.k==='hit'?3:1],()=>/blocked your attack/.test(document.querySelector('#s-dock').textContent)));
     T('the big screen shows the team ❤️ % and no 🏆',await host.evaluate(()=>/❤️ \d+%/.test(document.querySelector('#terr-0 .terr-h').textContent)&&!/🏆/.test(document.querySelector('#terrs').textContent)));
     // a home at 0 ❤️ sleeps until its owner repairs it
-    await host.click('[data-act="next-round"]');await sleep(1300);
-    await host.evaluate(({Amy,Dan,Ben})=>{const Q=S.players;Q[Amy].hp=1;Q[Dan].hp=1;Q[Amy].armor=0;Q[Dan].armor=0;markCorrect(Ben,1);changed();},ids);await sleep(150);
-    await send(studs[1],{t:'act',kind:'attack',target:0});await sleep(150);
+    await host.click('[data-act="next-round"]');await asked(host);
+    await host.evaluate(({Amy,Dan,Ben})=>{const Q=S.players;Q[Amy].hp=1;Q[Dan].hp=1;Q[Amy].armor=0;Q[Dan].armor=0;markCorrect(Ben,1);changed();},ids);
+    await send(studs[1],{t:'act',kind:'attack',target:0});await acted(host,1);
     await host.click('[data-act="resolve"]');await done();
     const sleeper=await host.evaluate(({Amy,Dan})=>[Amy,Dan].find(x=>S.players[x].down)||null,ids);
-    await host.click('[data-act="next-round"]');await sleep(1300);
+    await host.click('[data-act="next-round"]');await asked(host);
     T('a KO home stays asleep at the next question',!!sleeper&&await host.evaluate(x=>S.players[x].down&&S.players[x].hp===0,sleeper));
     const si=sleeper===amy?0:2;await host.evaluate(x=>markCorrect(x,1),sleeper);await sleep(250);
     T('a sleeping home can only Wake up (no Shield)',await sees(studs[si],()=>{const a=document.querySelector('[data-sact="act"][data-k="shield"]'),b=document.querySelector('[data-sact="act"][data-k="repair"]');return !!a&&!!b&&a.disabled&&/Wake up/.test(b.textContent);}));
-    await send(studs[si],{t:'act',kind:'repair'});await sleep(150);
+    await send(studs[si],{t:'act',kind:'repair'});await acted(host,1);
     await host.click('[data-act="resolve"]');await done();
     T('Repair wakes the home up with +3 ❤️',await host.evaluate(x=>!S.players[x].down&&S.players[x].hp===3,sleeper));
     // the team with the most ❤️ wins, not the most answer stars
@@ -186,7 +193,7 @@ const sees=(pg,f)=>pg.waitForFunction(f,null,{timeout:5000}).then(()=>true).catc
     T('recordings are dropped at the next question',await host.evaluate(()=>H.vox.key!==''&&Object.keys(H.vox.items).length===0||H.vox.key===''));
     await host.click('[data-act="lt-stop"]');
     // battle: speak question, recording, grade, summary
-    await host.click('[data-act="start-battle"]');await sleep(300);await host.evaluate(()=>{nextRound({type:'S',text:'Tell us about your family.',model:''});});await sleep(900);
+    await host.click('[data-act="start-battle"]');await sleep(300);await host.evaluate(()=>{nextRound({type:'S',text:'Tell us about your family.',model:''});});await asked(host);
     await studs[2].click('[data-sact="vox-rec"]');await studs[2].waitForSelector('[data-sact="vox-stop"]',{timeout:8000});await sleep(1000);await studs[2].click('[data-sact="vox-stop"]');
     await host.waitForFunction(()=>H.vox&&H.vox.items.p3,null,{timeout:10000}).catch(()=>{});
     T('battle speak question: recording listed with grade buttons',await host.evaluate(()=>!!document.querySelector('[data-act="vox-play"][data-pid="p3"]')&&!!document.querySelector('.subs [data-act="tier"][data-pid="p3"]')));
@@ -194,8 +201,8 @@ const sees=(pg,f)=>pg.waitForFunction(f,null,{timeout:5000}).then(()=>true).catc
     await host.evaluate(()=>{markCorrect('p3',0);markCorrect('p3',2);});
     await host.evaluate(()=>{S.vox=false;changed();});
     T('voice answers can be switched off',await sees(studs[0],()=>!document.querySelector('[data-sact="vox-rec"]')));
-    await host.click('[data-act="resolve"]');await host.waitForFunction(()=>!H.busy,null,{timeout:20000});await host.click('[data-act="end-battle"]');await sleep(200);
-    T('End Battle asks for confirmation first',await host.evaluate(()=>S.phase==='battle'&&!!document.querySelector('.modal [data-act="eb-go"]')));
+    await host.click('[data-act="resolve"]');await resolved(host);await host.click('[data-act="end-battle"]');
+    T('End Battle asks for confirmation first',await sees(host,()=>S.phase==='battle'&&!!document.querySelector('.modal [data-act="eb-go"]')));
     await host.click('.modal [data-act="m-close"]');await sleep(100);T('Keep playing closes the dialog and the battle goes on',await host.evaluate(()=>S.phase==='battle'&&!document.querySelector('.modal')));
     await host.click('[data-act="end-battle"]');await host.click('[data-act="eb-go"]');await sleep(400);T('Yes, end the battle shows the results',await host.evaluate(()=>S.phase==='end'&&!!S.results));
     await host.evaluate(()=>document.querySelector('#topbar [data-act="sum-open"]').click());await sleep(200);
@@ -223,20 +230,20 @@ const sees=(pg,f)=>pg.waitForFunction(f,null,{timeout:5000}).then(()=>true).catc
     const left=await host.evaluate(()=>{const o=S.typeMode;S.typeMode='easy';const r=['OD1','OD2','OD3','OD4','OD5'].flatMap(L=>OD_BANK[L].units.flatMap(u=>u.battle)).map(parseQ).filter(q=>q&&['PT','W','T'].includes(q.type)).map(easeQ).filter(e=>e.type!=='B'&&/\b(type|write)\b/i.test(e.text)).map(e=>e.text);S.typeMode=o;return r;});
     T('easier mode: no spoken question in OD1-OD5 tells students to type or write',left.length===0,left.slice(0,3).join(' | '));
     await host.click('[data-act="start-battle"]');await sleep(300);
-    await host.evaluate(()=>{const q=battleQs().find(q=>q.type==='T'&&q.model);nextRound(easeQ(q));});await sleep(1000);
-    T('tablet shows the question and word tiles, no keyboard',await studs[0].evaluate(()=>!!document.querySelector('[data-sact="tile-add"]')&&!document.querySelector('#ans')&&/Build your answer/.test(document.querySelector('#s-pop').textContent)));
+    await host.evaluate(()=>{const q=battleQs().find(q=>q.type==='T'&&q.model);nextRound(easeQ(q));});await asked(host);
+    T('tablet shows the question and word tiles, no keyboard',await sees(studs[0],()=>!!document.querySelector('[data-sact="tile-add"]')&&!document.querySelector('#ans')&&/Build your answer/.test(document.querySelector('#s-pop').textContent)));
     const ok=await studs[0].evaluate(async()=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));const model=null;const tiles=ST.s.battle.q.tiles;return tiles.length;});
     await host.evaluate(()=>{const q=S.battle.q;const order=[];const used=new Set();q.model.split(' ').forEach(w=>{const i=q.tiles.findIndex((t,k)=>t===w&&!used.has(k));used.add(i);order.push(i);});window.__order=order;});
     const order=await host.evaluate(()=>window.__order);
-    await studs[0].evaluate(async o=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));for(const i of o){document.querySelector(`[data-sact="tile-add"][data-i="${i}"]`).click();await sl(30);}document.querySelector('[data-sact="tile-check"]').click();},order);await sleep(400);
-    T('building the model answer counts as correct',await host.evaluate(()=>!!S.battle.ok.p1),ok+' tiles');
+    await studs[0].evaluate(async o=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));for(const i of o){document.querySelector(`[data-sact="tile-add"][data-i="${i}"]`).click();await sl(30);}document.querySelector('[data-sact="tile-check"]').click();},order);
+    T('building the model answer counts as correct',await sees(host,()=>!!S.battle.ok.p1),ok+' tiles');
     await host.click('[data-act="type-mode"][data-k="type"]');await sleep(100);
     T('teacher can switch back to typing',await host.evaluate(()=>{const q=battleQs().find(q=>q.type==='T');return easeQ(q).type==='T'&&S.typeMode==='type';}));
     await host.click('[data-act="type-mode"][data-k="auto"]');await useUnit(host,'OD3',1);
     T('auto leaves typing on for older levels (OD3)',await host.evaluate(()=>{const q=battleQs().find(q=>q.type==='T');return easeQ(q).type==='T';}));
     // Learning Time reading: type-a-sentence questions become word tiles too
-    await host.click('[data-act="end-battle"]');await sleep(200);await host.evaluate(()=>{const b=document.querySelector('[data-act="eb-go"]');if(b)b.click();});await sleep(300);
-    await host.evaluate(()=>{const b=document.querySelector('[data-act="back-gather"]');if(b)b.click();});await sleep(200);
+    await host.click('[data-act="end-battle"]');await host.click('[data-act="eb-go"]');await until(host,()=>S.phase==='end');
+    await host.evaluate(()=>document.querySelector('[data-act="back-gather"]').click());await until(host,()=>S.phase==='gather');
     await useUnit(host,'OD1',1);await host.click('[data-act="lt-cat"][data-k="reading"]');await sleep(200);
     const ti=await host.evaluate(()=>{const u=ltUnit();const i=u.reading.qs.findIndex(q=>q.type==='T');S.lt.i=i;changed();return i;});await sleep(300);
     T('reading (OD1): a type-a-sentence question shows word tiles, no keyboard',await studs[0].evaluate(()=>!!document.querySelector('[data-sact="lt-place"]')&&!document.querySelector('#lt-ans')));
@@ -268,24 +275,25 @@ const sees=(pg,f)=>pg.waitForFunction(f,null,{timeout:5000}).then(()=>true).catc
     await w.close();}
   // ---------- buzzer question: judged on the big screen (2026-11-30: games looked frozen when nobody pressed ✓ in the small Buzzer panel) ----------
   {const {w,host,studs}=await setup([['Amy'],['Ben'],['Dan']]);
+    const buzzN=n=>until(host,n=>S.battle.buzz.length>=n,n,15000),allBuzz=()=>Promise.all(studs.map(s=>until(s,()=>{const b=document.querySelector('[data-sact="buzz"]');return !!b&&!b.disabled;},null,15000)));
     await host.click('[data-act="start-battle"]');await sleep(300);
-    await host.evaluate(()=>{nextRound({type:'Z',text:'Name four times of the day.'});});await sleep(900);
+    await host.evaluate(()=>{nextRound({type:'Z',text:'Name four times of the day.'});});await asked(host);await allBuzz();
     T('buzzer: the big screen tells students to tap I KNOW',await host.evaluate(()=>/Tap 🔔 I KNOW/.test(document.querySelector('#qbar').textContent)));
     const pidOf=async pg=>pg.evaluate(()=>ST.me);const p0=await pidOf(studs[0]),p1=await pidOf(studs[1]);
-    await studs[0].evaluate(()=>document.querySelector(`[data-sact="buzz"]`).click());await sleep(250);await studs[1].evaluate(()=>document.querySelector(`[data-sact="buzz"]`).click());await sleep(350);
-    T('buzzer: ✓ Correct / ✗ Not quite for the first team are on the big screen',await host.evaluate(p=>!!document.querySelector(`#qbar [data-act="tier"][data-t="1"][data-pid="${p}"]`)&&!!document.querySelector(`#qbar [data-act="bz-no"][data-pid="${p}"]`),p0));
+    await studs[0].evaluate(()=>document.querySelector(`[data-sact="buzz"]`).click());await buzzN(1);await studs[1].evaluate(()=>document.querySelector(`[data-sact="buzz"]`).click());await buzzN(2);
+    T('buzzer: ✓ Correct / ✗ Not quite for the first team are on the big screen',await until(host,p=>!!document.querySelector(`#qbar [data-act="tier"][data-t="1"][data-pid="${p}"]`)&&!!document.querySelector(`#qbar [data-act="bz-no"][data-pid="${p}"]`),p0));
     T('buzzer: the first team tablet says it is their turn',await sees(studs[0],()=>/Your turn/.test(document.body.innerText)));
-    await host.click('#qbar [data-act="bz-no"]');await sleep(350);
-    T('buzzer: ✗ Not quite passes the turn to the second team',await host.evaluate(p=>!!document.querySelector(`#qbar [data-act="tier"][data-pid="${p}"]`)&&!!document.querySelector('.console .row.bzcur'),p1));
-    T('buzzer: tablets show "not this time" / "your turn"',await studs[0].evaluate(()=>/Not this time/.test(document.body.innerText))&&await studs[1].evaluate(()=>/Your turn/.test(document.body.innerText)));
-    await host.click('#qbar [data-act="tier"][data-t="1"]');await sleep(400);
-    T('buzzer: ✓ Correct on the big screen grades the team and shows Resolve',await host.evaluate(p=>S.battle.ok[p]===1&&!!document.querySelector('#qbar [data-act="resolve"]'),p1));
-    T('buzzer: the graded tablet goes on to choose an action',await studs[1].evaluate(()=>!/Your turn/.test(document.body.innerText)));
-    await host.evaluate(()=>{nextRound({type:'Z',text:'Name four times of the day.'});});await sleep(900);
+    await host.click('#qbar [data-act="bz-no"]');
+    T('buzzer: ✗ Not quite passes the turn to the second team',await until(host,p=>!!document.querySelector(`#qbar [data-act="tier"][data-pid="${p}"]`)&&!!document.querySelector('.console .row.bzcur'),p1));
+    T('buzzer: tablets show "not this time" / "your turn"',await sees(studs[0],()=>/Not this time/.test(document.body.innerText))&&await sees(studs[1],()=>/Your turn/.test(document.body.innerText)));
+    await host.click('#qbar [data-act="tier"][data-t="1"]');
+    T('buzzer: ✓ Correct on the big screen grades the team and shows Resolve',await until(host,p=>S.battle.ok[p]===1&&!!document.querySelector('#qbar [data-act="resolve"]'),p1));
+    T('buzzer: the graded tablet goes on to choose an action',await sees(studs[1],()=>!/Your turn/.test(document.body.innerText)));
+    await host.evaluate(()=>{nextRound({type:'Z',text:'Name four times of the day.'});});await asked(host);await allBuzz();
     T('buzzer: ✗ marks are cleared for the next question',await host.evaluate(()=>Object.keys(S.battle.bzNo||{}).length===0));
-    await studs[2].evaluate(()=>document.querySelector(`[data-sact="buzz"]`).click());await sleep(300);await host.click('#qbar [data-act="bz-no"]');await sleep(300);
-    T('buzzer: everyone wrong → ⏭ Next question on the big screen',await host.evaluate(()=>!!document.querySelector('#qbar [data-act="next-round"]')));
-    await host.click('#qbar [data-act="next-round"]');await sleep(900);
+    await studs[2].evaluate(()=>document.querySelector(`[data-sact="buzz"]`).click());await buzzN(1);await host.click('#qbar [data-act="bz-no"]');
+    T('buzzer: everyone wrong → ⏭ Next question on the big screen',await until(host,()=>!!document.querySelector('#qbar [data-act="next-round"]')));
+    await host.click('#qbar [data-act="next-round"]');await asked(host);
     T('buzzer: ⏭ Next question moves on',await host.evaluate(()=>S.battle.round===3));
     T('buzzer: no page errors',w.errors.length===0,w.errors.join(' | ').slice(0,300));
     await w.close();}

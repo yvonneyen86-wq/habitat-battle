@@ -4,7 +4,7 @@ Plays the game with a real browser (Playwright + Chromium): one teacher page and
 pages, connected through a mock PeerJS (`mockpeer.js`), so no network is needed.
 
 ```
-node tools/e2e/all.js                    # everything below, one PASS/FAIL line per step (QUICK=1 skips the lessons and the testbench)
+node tools/e2e/all.js                    # everything below, one PASS/FAIL line per step (QUICK=1 skips the lessons and the testbench; LANES=1 one browser step at a time, default 2 on ≤4 cores, else 3)
 node tools/e2e/build.js                  # Build Battle checks (THREE_JS=/path/three.min.js also runs the WebGL painter; r128 = npm three@0.128.0)
 node tools/e2e/final.js                  # Build Battle + Final checks (preliminary, matches, knocks, limits, results, Setup)
 BATTLE=fight node tools/e2e/lesson.js OD1 1   # the same lesson with the Classic Battle
