@@ -53,6 +53,7 @@ async function rules(){/* ---------- shop, goal, Build / Give, Team Bonus ------
     T('same score: both teams have the crown, on the board and on the tablets',r===2&&await until(studs[0],()=>[...document.querySelectorAll('.tw-n i')].filter(e=>/👑/.test(e.textContent)).length===2));
     await host.evaluate(()=>{S.battle.base=JSON.parse(window.__keep);changed();});}
   T('teacher list: no character name next to the student name',await host.evaluate(()=>[...document.querySelectorAll('.prow .nm small')].every(e=>!CHARS.some(c=>e.textContent.includes(c.n)))));
+  T('camera: looks down from higher up and hardly swings (teacher, 2026-12-23)',await host.evaluate(()=>BUILD_CAM.up/BUILD_CAM.out>.65&&BUILD_CAM.sway<=.15));
   T('homes grow with the base (7/12 → level 2 for the whole team only)',await host.evaluate(()=>S.players.p1.lv===2&&S.players.p3.lv===2&&S.players.p2.lv===1));
   T("big screen: 🧱 score and crown, no ❤️",await host.evaluate(()=>{const t=document.querySelector("#terrs").textContent;return /🧱 7\/12/.test(t)&&document.querySelectorAll(".base .crown").length===1&&!!document.querySelector("#base-0 .crown")&&!/❤️/.test(t);}));
   await ask(host,MQ);await host.evaluate(()=>['p1','p2','p3','p4'].forEach(p=>markCorrect(p,1)));await sleep(150);
