@@ -138,7 +138,7 @@ const BUILD_MODEL=(()=>{
   model.crew=crew;const bl={};model.block=color=>bl[color]||(bl[color]=pack([box(0,0,0,.95,.5,.55,mix(color,1.15))]));model.chars=Object.keys(C);return model;
 })();
 /* where n characters stand: along the front edge of the island, in two rows when the team is big; a = where the character looks */
-function crewSpots(n,yaw){const two=n>8,s=n<=4?1.15:n<=6?1:n<=8?.88:.72;return Array.from({length:n},(_,i)=>{const row=two&&i%2,k=two?i>>1:i,m=two?(row?n>>1:n+1>>1):n,w=n===1?0:m<3?.62:m<5?.98:1.28,a=yaw+(m===1?-.5:-w+2*w*k/(m-1))+(row?.12:0),r=row?3.75:4.75;return{x:Math.sin(a)*r,z:Math.cos(a)*r*.86,a:yaw+(a-yaw)*.4,s};/* a: they look at the class, not straight outwards */});}
+function crewSpots(n,yaw){const two=n>8,s=n<=4?1.15:n<=6?.95:n<=8?.76:.62;return Array.from({length:n},(_,i)=>{const row=two&&i%2,k=two?i>>1:i,m=two?(row?n>>1:n+1>>1):n,w=n===1?0:m<3?.62:m<5?.98:m<7?1.28:1.5,a=yaw+(m===1?-.5:-w+2*w*k/(m-1))+(row?.12:0),r=row?4.15:n>4?5:4.75;return{x:Math.sin(a)*r,z:Math.cos(a)*r*.86,a:yaw+(a-yaw)*.4,s};/* a: they look at the class, not straight outwards */});}
 /* how many pieces of every part stand when f (0…1) of the building is done */
 function buildCounts(m,f){let k=f*m.tot+1e-6;return m.parts.map(p=>{const s=Math.max(0,Math.min(1,k/p.k));k-=p.k;return Math.floor(s*p.n+1e-6);});}
 /* a character (or its arm, turned by k round the pivot) moved to its place on the island */

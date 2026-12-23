@@ -49,6 +49,10 @@ async function rules(){/* ---------- shop, goal, Build / Give, Team Bonus ------
   await host.evaluate(()=>{S.tabView='row';changed();});T('tablet: the other layout shows a building for every team',await until(studs[2],()=>document.querySelectorAll('#h-town.row canvas').length===2));await host.evaluate(()=>{S.tabView='own';changed();});
   T('no Team Bonus when a teammate was not right',await host.evaluate(()=>S.battle.bonus.length)===0);
   T('big screen: name chips instead of small homes, a progress bar with marks for every team',await host.evaluate(()=>{const c=[...document.querySelectorAll('#terrs .hab')];return c.length===Object.keys(S.players).length&&c.every(e=>e.classList.contains('chip')&&!e.querySelector('.he'))&&[...document.querySelectorAll('#terrs .terr-h .bar.marks')].filter(e=>e.offsetHeight>0).length===S.teamCount;}));
+  {const r=await host.evaluate(()=>{const keep=JSON.stringify(S.battle.base),b=S.battle.base,f=()=>document.querySelectorAll('.base .crown').length;b.forEach(x=>{x.goal=12;x.n=5;x.done=0;});changed();const tie=f();window.__keep=keep;return tie;});
+    T('same score: both teams have the crown, on the board and on the tablets',r===2&&await until(studs[0],()=>[...document.querySelectorAll('.tw-n i')].filter(e=>/👑/.test(e.textContent)).length===2));
+    await host.evaluate(()=>{S.battle.base=JSON.parse(window.__keep);changed();});}
+  T('teacher list: no character name next to the student name',await host.evaluate(()=>[...document.querySelectorAll('.prow .nm small')].every(e=>!CHARS.some(c=>e.textContent.includes(c.n)))));
   T('homes grow with the base (7/12 → level 2 for the whole team only)',await host.evaluate(()=>S.players.p1.lv===2&&S.players.p3.lv===2&&S.players.p2.lv===1));
   T("big screen: 🧱 score and crown, no ❤️",await host.evaluate(()=>{const t=document.querySelector("#terrs").textContent;return /🧱 7\/12/.test(t)&&document.querySelectorAll(".base .crown").length===1&&!!document.querySelector("#base-0 .crown")&&!/❤️/.test(t);}));
   await ask(host,MQ);await host.evaluate(()=>['p1','p2','p3','p4'].forEach(p=>markCorrect(p,1)));await sleep(150);
