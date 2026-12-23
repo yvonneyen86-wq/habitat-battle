@@ -113,6 +113,20 @@ async function choice(){/* ---------- Setup, default, short battles, wording ---
   await host.evaluate(()=>{backToGather();openNewClass();});await host.click('[data-act="nc-go"]');await sleep(300);T('New class keeps the choice',await host.evaluate(()=>S.final===true&&S.mode==='build'));
   await host.evaluate(()=>{S.mode='fight';S.final=false;addPlayer('Tom',0,'lion');addPlayer('Sue',1,'lion');startBattle();endBattle();});await sleep(200);T('Classic Battle keeps its own words',await host.evaluate(()=>/Show the battlefield/.test(document.querySelector('#ovl').textContent)&&S.battle.fin===null));
   T('no page errors (Setup)',w.errors.length===0,w.errors.join(' | ').slice(0,300));await w.close();}
-(async()=>{await Promise.all([four(),small(),choice()]);
+async function uneven(){/* ---------- teams of different sizes: level at Level 3 = level in the ranking, 🤝 and stars count per student ---------- */
+  const {w,host}=await setup([['Amy'],['Ben']],{});
+  for(const [a,b,per] of [[4,5,8],[4,5,10],[5,4,8],[5,4,10],[4,5,6],[3,7,8],[6,7,10],[2,5,8]]){
+    const r=await host.evaluate(([a,b,per])=>{if(S.battle){H.busy=false;S.phase='battle';endBattle();backToGather();}
+      S.players={};S.nextId=1;S.teamCount=2;S.final=true;S.mode='build';S.battleMin=20;S.goalPer=per;for(let i=0;i<a;i++)newPlayer('A'+i,'lion',0,true);for(let i=0;i<b;i++)newPlayer('B'+i,'trex',1,true);startBattle();
+      const B=S.battle.base,out={goal:B.map(x=>x.goal)};B.forEach(x=>{x.n=capOf(x,S.battle.fin);x.lv=3;});const rank=(h0,h1,s0=0,s1=0)=>{B[0].help=h0;B[1].help=h1;Object.values(S.players).forEach(p=>{p.pts=0;});Object.values(S.players).find(p=>p.team===0).pts=s0;Object.values(S.players).find(p=>p.team===1).pts=s1;return finRank(S.battle).join('');};
+      out.pct=teamStats(S).map(t=>t.pct);out.help0=rank(8,0);out.help1=rank(0,10);
+      /* the same number of helps or stars: the smaller team did more per student */
+      out.same=rank(6,6);out.stars=rank(0,0,9,9);out.crown=leadersOf(teamStats(S),S.battle.fin).length;
+      startFinal();out.tie=matchWin(S.battle.fin.m[0],teamStats(S)).length;return out;},[a,b,per]);
+    const small=a<b?'01':'10';
+    T(`${a} against ${b} students, ${per} blocks each: both at Level 3 = level, helps per student decide, then stars per student`,r.pct[0]===r.pct[1]&&r.help0==='01'&&r.help1==='10'&&r.same===small&&r.stars===small&&r.crown===2&&r.tie===2&&Math.abs(r.goal[0]-a*per)<=1&&Math.abs(r.goal[1]-b*per)<=1,JSON.stringify(r));}
+  await host.evaluate(()=>{S.battle&&endBattle();backToGather();S.final=false;S.goalPer=8;startBattle();});T('co-op game: the size stays students × blocks',await host.evaluate(()=>S.battle.base[0].goal===16&&S.battle.base[1].goal===40));
+  T('no page errors (different sizes)',w.errors.length===0,w.errors.join(' | ').slice(0,300));await w.close();}
+(async()=>{await Promise.all([four(),small(),choice(),uneven()]);
   const bad=res.filter(r=>!r[1]);console.log(`\n${res.length-bad.length}/${res.length} passed`);process.exit(bad.length?1:0);
 })().catch(e=>{console.error('SCRIPT FAIL',e);process.exit(1);});

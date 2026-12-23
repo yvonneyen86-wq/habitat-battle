@@ -1480,6 +1480,8 @@ function rushPanel(){const R=S.rush,hist=S.rushHist||[];
 function typeModeRow(){const m=S.typeMode||'auto';return `<div class="row"><small title="Type-a-sentence, fix-the-mistake and word-bomb questions">Typing questions</small>${[['auto',`Auto${typeEasy()&&m==='auto'?' · easier':''}`],['type','⌨️ Type'],['easy','🧩 Tap & 🎤 Say']].map(([k,t])=>`<button class="btn${m===k?' primary':''}" data-act="type-mode" data-k="${k}">${t}</button>`).join('')}</div>`;}
 /* the Setup choice: 'build' = Build Battle (co-op, default), 'final' = Build Battle + Final, 'fight' = Classic Battle */
 const FIN_MIN=15,FIN_PER=3;
+/* the size is a multiple of 3 (at most 1 block more or less), so Level 2 and Level 3 are exactly 1/3 and 2/3 for every team: teams of different sizes that wait at Level 3 are really level, and 🤝 decides (2026-12-23) */
+const finGoal=n=>Math.max(3,Math.round(n/3)*3);
 const modeKey=()=>S.mode==='fight'?'fight':S.final?'final':'build';
 /* is the next battle played with the Final? Too short a battle falls back to the co-op game */
 const finOn=()=>modeKey()==='final'&&S.battleMin>=FIN_MIN;
@@ -1537,7 +1539,7 @@ const basePct=x=>x&&x.goal?x.n/x.goal:0;
 /* goals follow the number of students, full bases are marked done, homes grow at 1/3 and 2/3; called by changed(), so it also covers late joiners, removed players and shop blocks */
 function syncBases(){const b=S.battle;if(!b||b.mode!=='build'||S.phase!=='battle')return;let live=0,open=0;
   for(let ti=0;ti<S.teamCount;ti++){const x=b.base[ti]||(b.base[ti]=newBase()),ps=baseTeam(ti);
-    if(!x.done){x.goal=ps.length*b.per;x.n=Math.min(x.n,capOf(x,b.fin));
+    if(!x.done){x.goal=b.fin&&ps.length?finGoal(ps.length*b.per):ps.length*b.per;x.n=Math.min(x.n,capOf(x,b.fin));
       if(x.goal&&x.n>=x.goal){x.done=1+b.base.filter(y=>y&&y.done).length;log(`🎉 ${teamName(ti)} finished the ${bw()}!`);banner(`${bw("big")} DONE!`,x.done===1?`${teamName(ti)} finished first!`:`${teamName(ti)} finished the ${bw()}!`,teamColor(ti));fanfare();setTimeout(()=>confetti(basePt(ti),[teamColor(ti),'#ffd43b','#fff'],50,{speed:45}),200);}}
     const lv=basePct(x)>=2/3?3:basePct(x)>=1/3?2:1;
     if(lv>x.lv){x.lv=lv;log(b.fin?`${teamName(ti)} is at Level ${lv}! 🔒`:`${teamName(ti)}: ${lv===2?'one third':'two thirds'} done! 🔨`);chime();setTimeout(()=>baseTeam(ti).forEach(p=>{popHab(p.pid);burst(p.pid,['✨','🔨'],6,{ring:true,g:0,speed:14,drag:.95});}),80);}
@@ -1591,7 +1593,7 @@ function onFinAct(pid,p,b,kind){const o=finOpt(p.team);
   else return;
   beep(900,.06);changed();}
 /* matches: 4 teams = top two + bottom two, 2 teams = one match, 3 teams = a ring (3rd knocks 2nd, 2nd knocks 1st, 1st knocks 3rd) */
-function finRank(b){const ts=teamStats(S).filter(t=>t.goal);const h=t=>t.help/Math.max(1,baseTeam(t.ti).length);return ts.sort((x,y)=>y.lv-x.lv||y.pct-x.pct||h(y)-h(x)||y.pts-x.pts||x.ti-y.ti).map(t=>t.ti);}
+function finRank(b){const ts=teamStats(S).filter(t=>t.goal);const per=(t,v)=>v/Math.max(1,baseTeam(t.ti).length);return ts.sort((x,y)=>y.lv-x.lv||y.pct-x.pct||per(y,y.help)-per(x,x.help)||per(y,y.pts)-per(x,x.pts)||x.ti-y.ti).map(t=>t.ti);}
 function finPairs(b){const r=finRank(b),f=b.fin;f.opp={};
   f.m=r.length>=4?[{k:'champ',t:r.slice(0,2)},{k:'chal',t:r.slice(2,4)}]:r.length>1?[{k:'all',t:r}]:[];
   f.m.forEach(m=>m.t.forEach((t,i)=>{f.opp[t]=m.t[(i+m.t.length-1)%m.t.length];}));}
