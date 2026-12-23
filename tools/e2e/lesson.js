@@ -1,5 +1,5 @@
 /* A whole lesson played by bots: Learning Time (4 activities) → Question Card → coins/shop → Practice Rush → Battle → End game.
-   usage: node tools/e2e/lesson.js [LEVEL=OD1] [UNITS=1] [pRight=.75] [ROUNDS=14]   (SHOTS=dir saves screenshots; BATTLE=fight plays the Classic Battle with boss and defense instead of Build Battle)
+   usage: node tools/e2e/lesson.js [LEVEL=OD1] [UNITS=1] [pRight=.75] [ROUNDS=14]   (SHOTS=dir saves screenshots; BATTLE=fight plays the Classic Battle with boss and defense, BATTLE=final the Build Battle with the Final, instead of Build Battle)
    Prints a line starting with !! for every page error, broken invariant, or 'undefined' / NaN / non-English text on any screen. */
 const {setup}=require('./join');const {sleep,btns,shot}=require('./lib');const bot=require('./bot');const {check}=require('./inv');
 const LV=process.argv[2]||'OD1',UNITS=(process.argv[3]||'1').split(','),PR=+(process.argv[4]||.75),ROUNDS=+(process.argv[5]||14);
@@ -35,12 +35,14 @@ const hc=async(host,sel)=>host.evaluate(sel=>{const b=[...document.querySelector
     await hc(host,'[data-act="rush-stop"]');await sleep(300);await ck('rush-stop');await shot(host,`rush-${LV}-report`);console.log('after rush btns',(await btns(host,'#modal-root,#overlay,.rush-ovl')).slice(0,300));await hc(host,'[data-act="rush-close"]');await sleep(200);await ck('rush-close');}
   else console.log('rush-start not available');
   // battle
+  const FIN=process.env.BATTLE==='final';if(FIN)await host.evaluate(()=>{S.final=true;changed();});let knocks=0;
   await host.click('[data-act="start-battle"]');await sleep(500);await ck('battle-start');
   for(let r=0;r<ROUNDS;r++){
     for(let t=0;t<40;t++){if(await hc(host,'[data-act="next-round"]'))break;await sleep(250);}
     /* Team Talk (Build Battle): every third question starts locked, the teacher ends it early */
     if(await hc(host,'[data-act="talk-skip"]')){await ck(`r${r}-talk`);await sleep(150);}
     await host.evaluate(n=>{S.talk=n%3===1?15:0;},r+1);
+    if(FIN&&await host.evaluate(()=>S.battle&&S.battle.fin.show)){await ck(`r${r}-matches`);await hc(host,'[data-act="match-close"]');await hc(host,'[data-act="next-round"]');}
     await sleep(250);const qt=await host.evaluate(()=>S.battle&&S.battle.q?S.battle.q.type+' | '+(S.battle.q.text||'').slice(0,50):'none');
     await ck(`r${r}-q`);
     await allBot(25);await ck(`r${r}-ans`);
@@ -55,10 +57,14 @@ const hc=async(host,sel)=>host.evaluate(sel=>{const b=[...document.querySelector
     await hc(host,'[data-act="resolve"]');
     await host.waitForFunction(()=>!S.battle||(!H.busy&&S.battle.step!=='resolving')||S.phase!=='battle',null,{timeout:30000}).catch(()=>console.log('!! resolve never finished, step',r));
     await ck(`r${r}-resolved`);
+    if(FIN)knocks+=await host.evaluate(()=>S.battle?(S.battle.ev||[]).filter(e=>e[2]<0).length:0);
+    /* the teacher starts the Final after a third of the questions */
+    if(FIN&&r===Math.floor(ROUNDS/3)&&await hc(host,'[data-act="start-final"]')){await sleep(300);await ck(`r${r}-final`);await hc(host,'[data-act="match-close"]');await sleep(150);}
     console.log(`  round ${r} ${qt} → ${await host.evaluate(()=>S.battle&&S.battle.mode==='build'?'🧱 '+S.battle.base.map(x=>x.n+'/'+x.goal+' 🤝'+x.help).join('  '):'hp '+Object.values(S.players).map(p=>(p.down?'x':'')+p.hp+'/'+p.armor).join(' '))} step=${await host.evaluate(()=>S.battle&&S.battle.step)} phase=${await host.evaluate(()=>S.phase)}`);
     if(r===3){await shot(host,`battle-${LV}-host`);await shot(studs[1],`battle-${LV}-stu`);}
     if(await host.evaluate(()=>S.phase)!=='battle')break;
   }
+  if(FIN)console.log('final:',await host.evaluate(()=>S.battle&&S.battle.fin?S.battle.fin.st:'-'),'knocks',knocks);
   await hc(host,'[data-act="end-battle"]');await sleep(200);await ck('end-battle-dialog');await hc(host,'[data-act="eb-go"]');await sleep(1500);await ck('end');await shot(host,`end-${LV}-host`);await shot(studs[0],`end-${LV}-stu`);
   console.log('end btns',(await btns(host)).slice(0,400));
   await hc(host,'[data-act="end-game"]');await sleep(300);await ck('eg-dialog');await shot(host,`eg-${LV}`);await hc(host,'[data-act="eg-go"]');await sleep(500);await ck('eg-done');

@@ -188,6 +188,12 @@ h1,h2,h3{font-family:var(--display);margin:0;line-height:1.05;text-wrap:balance}
 .base .plot{position:absolute;inset:0}.base .plot canvas{width:100%;height:100%;display:block}.stage.h3d .base .plot canvas{visibility:hidden}
 .terr-grid.street .bwrap{flex-direction:column}.terr-grid.cols .terr-h .bar{order:3;flex:1 0 100%;height:1.5cqmin}.terr-grid.cols .terr-h .tn{flex:1;font-size:2.7cqmin}.terr-grid.cols .terr-h{flex-wrap:wrap;gap:.6cqmin;padding-left:1.2cqmin;padding-right:1.2cqmin}.terr-grid.cols .terr-h .pts{font-size:3.1cqmin}.terr-grid.street .hab .hn{font-size:max(1.7cqmin,calc(var(--hw,12cqmin)*.12));padding:0 .6cqmin}.terr-grid.cols .habs{gap:.6cqmin}.terr-grid.street .base{flex:1 1 0}.terr-grid.street .bwrap .habs{flex:0 0 auto}.base .crown{position:absolute;top:.4cqmin;left:0;z-index:3;font-family:var(--emoji);font-size:6cqmin;line-height:1;filter:drop-shadow(0 .4cqmin .3cqmin rgba(0,0,0,.2))}
 .stage>#houses{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}.stage>#houses[hidden]{display:none}
+.bar.marks.lk{overflow:visible}.bar.marks.lk.l2::before,.bar.marks.lk.l3::before,.bar.marks.lk.l3::after{content:'🔒';font-family:var(--emoji);width:auto;background:none;top:50%;bottom:auto;transform:translate(-50%,-54%);font-size:2.2cqmin;line-height:1}
+.base .lvl3{position:absolute;top:0;right:0;z-index:3;font-family:var(--display);font-size:2.4cqmin;background:#fff;color:#2b2f45;border-radius:99px;padding:.2cqmin 1.2cqmin;box-shadow:0 .3cqmin 0 rgba(0,0,0,.12)}.base.haslv .bhelp{top:4.2cqmin}.base .aim{position:absolute;bottom:.4cqmin;left:50%;transform:translateX(-50%);z-index:3;white-space:nowrap;font-family:var(--display);font-size:2.1cqmin;background:#c92a2a;color:#fff;border-radius:99px;padding:.2cqmin 1.4cqmin}
+.terr-grid.build.street.final{grid-template-rows:auto minmax(0,1fr);row-gap:.8cqmin}.mhead{grid-row:1;text-align:center;color:#fff;font-family:var(--display);font-size:3cqmin;line-height:1.1;padding:.6cqmin 1cqmin;border-radius:1.6cqmin;background:#c98a00;box-shadow:0 .4cqmin 0 rgba(0,0,0,.25);letter-spacing:.05em}.mhead.chal{background:#5f6ad8}
+.terr-grid .vs{grid-row:2;justify-self:start;align-self:center;z-index:4;transform:translate(calc(-50% - .8cqmin),-50%) rotate(-8deg);width:8cqmin;height:8cqmin;border-radius:50%;display:grid;place-items:center;background:#fff;color:#d6336c;font-family:var(--display);font-size:3.6cqmin;border:.5cqmin solid #ffd43b;box-shadow:0 .5cqmin 1.4cqmin rgba(0,0,0,.35)}.terr.knocked{box-shadow:0 0 0 .7cqmin #ff8787}
+.overlay .mcards,.overlay .mres{display:flex;flex-wrap:wrap;gap:2cqmin;justify-content:center;width:100%}.overlay .mcard{flex:1 1 40cqmin;max-width:80cqmin;background:#fff8e1;border:.5cqmin solid #f0b429;border-radius:2.4cqmin;padding:1.6cqmin 2cqmin;display:grid;gap:1.2cqmin;justify-items:center}.overlay .mcard.chal{background:#eef0ff;border-color:#5f6ad8}.overlay .mcard>b{font-family:var(--display);font-size:3.6cqmin}.overlay .mcard>span{font-weight:900;font-size:3cqmin}.overlay .mvs{display:flex;align-items:center;gap:1.4cqmin;flex-wrap:wrap;justify-content:center}.overlay .mvs i{font-style:normal;font-family:var(--display);font-size:3.4cqmin;color:#d6336c}.overlay .mt{background:var(--tc);color:#fff;border-radius:99px;padding:.6cqmin 2cqmin;font-family:var(--display);font-size:3.2cqmin}.overlay .ring{display:grid;gap:1cqmin}.overlay .ring div{display:grid;grid-template-columns:1fr auto 1fr;gap:1.2cqmin;align-items:center}.overlay .ring em{font-style:normal;font-weight:900;font-size:2.4cqmin}.overlay .ring .mt{text-align:center;font-size:2.7cqmin}
+.overlay .podium.flat .pr>span,.overlay .podium.flat .pr>b{white-space:nowrap}.overlay .podium.flat.two{width:100%;display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:1.2cqmin 2cqmin}.overlay .podium.flat.two .pr{width:auto;min-width:0;padding-left:1.4cqmin;padding-right:1.4cqmin;gap:1cqmin}.overlay .podium.flat.two .pr>b{font-size:2.8cqmin}.overlay .podium.flat.two .pr>span:nth-child(2){overflow:hidden;text-overflow:ellipsis}
 .base .bhelp{position:absolute;top:0;right:0;z-index:3;font-family:var(--display);font-size:2.4cqmin;background:#fff;border-radius:99px;padding:.2cqmin 1.2cqmin;box-shadow:0 .3cqmin 0 rgba(0,0,0,.12)}
 .qbar .talkbar{font-family:var(--display);font-size:3.4cqmin;background:#fff3bf;border-radius:1.4cqmin;padding:.6cqmin 2cqmin;justify-self:start}.qbar .talkbar b{color:#d9480f;font-variant-numeric:tabular-nums}
 .banner{position:absolute;left:0;right:0;top:38%;text-align:center;z-index:25!important;pointer-events:none;animation:banner 1.9s cubic-bezier(.2,1,.3,1) forwards}
@@ -389,6 +395,7 @@ button.av{border:0;padding:0;cursor:pointer;position:relative;overflow:visible}b
 .acts3.bb{grid-template-columns:1fr 1fr}
 .acts3.bb button{padding:20px 8px;font-family:var(--display);font-size:1.6rem;background:var(--tc);color:#fff}
 .acts3.bb button:disabled{opacity:.45}
+.acts3.bb.fin button:disabled{opacity:1;background:#dee2e6;color:#495057}.acts3.bb.fin button:disabled small{color:#343a40}
 .acts3.bb small{color:rgba(255,255,255,.95);font-size:1rem}
 .dock-msg.talk b{font-size:1.7rem}.dock-msg.talk #s-talk{color:#d9480f;font-variant-numeric:tabular-nums}
 .shop{display:grid;gap:8px}
@@ -476,6 +483,8 @@ button.av{border:0;padding:0;cursor:pointer;position:relative;overflow:visible}b
 .tw-c{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:6px}.tw-c .bar{height:12px;border-radius:99px;background:#e6dccb;overflow:hidden}.tw-c .bar i{display:block;height:100%;border-radius:99px;background:var(--tc);transition:width .5s}.tw-c span{font-family:var(--display);font-size:1.1rem;white-space:nowrap}.tw-c em{font-style:normal;font-weight:900;color:#d9480f;font-size:1rem}.tw-c em:empty{display:none}
 .town.row .tw-c{grid-template-columns:1fr auto}.town.row .tw-c .bar{grid-column:1/-1}.tw-l{display:flex;flex-direction:column;gap:8px}.town.low .tw-p{height:min(20cqi,150px)}.town.row .tw{position:relative}.town.row .tw-n i{position:absolute;right:8px;top:30px;z-index:2;font-size:1.5rem}
 @container (max-width:520px){.tw-n b{font-size:.78rem;padding:1px 7px}.tw-c span{font-size:.88rem}.tw{padding:5px;border-radius:14px}.town.row .tw-g,.tw-g{gap:5px}.town.row .tw-n b{padding:1px 5px;font-size:.68rem}.town.row .tw-c{display:block;text-align:center}.town.row .tw-c span{font-size:.8rem}.town.row .tw-c em{font-size:.8rem}}
+.tw .bar.lk{position:relative;overflow:visible}.tw .bar.lk::before,.tw .bar.lk::after{content:'';position:absolute;top:0;bottom:0;width:2px;background:#fff;left:33.3%;z-index:1}.tw .bar.lk::after{left:66.6%}.tw .bar.lk.l2::before,.tw .bar.lk.l3::before,.tw .bar.lk.l3::after{content:'🔒';font-family:var(--emoji);width:auto;background:none;top:50%;bottom:auto;transform:translate(-50%,-54%);font-size:14px;line-height:1}
+.tw-n u{margin-left:auto;text-decoration:none;font-weight:900;font-size:.92rem;white-space:nowrap}.tw.opp{border-color:#ffd43b;box-shadow:0 0 0 3px #ffd43b}.tw.opp .tw-n u{color:#c2255c}.town.own .tw.opp{order:-1}.tw.dim{opacity:.62}.town.row .tw-n u{font-size:.72rem}
 .s-news{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-height:92px;overflow:auto}.s-news span{background:#fff3d6;color:#5b4636;border-radius:12px;padding:4px 12px;font-size:.98rem}
 .hname{font-family:var(--display);font-size:1.35rem;background:var(--tc);color:#fff;border-radius:99px;padding:2px 18px;box-shadow:0 3px 0 rgba(0,0,0,.15);line-height:1.4}
 .hname .st{color:#ffe066;letter-spacing:.08em}
@@ -830,10 +839,10 @@ const CHARS=[
   {id:'detective',e:'🕵️',n:'Detective',c:'hero'},{id:'chef',e:'🧑‍🍳',n:'Chef',c:'hero'},{id:'wizard',e:'🧙',n:'Wizard',c:'hero'},{id:'firefighter',e:'🧑‍🚒',n:'Firefighter',c:'hero'}
 ];
 const SCENES={
-  jungle:{name:'Jungle Safari',icon:'🌴',tag:'Defend your jungle home!',bg:'#cfeebd',deep:'#2b7a3d',soft:'#eef8e4',sky1:'#7fd0f2',sky2:'#dff6c8',mound:'#86cf6e',mound2:'#4f9e4c'},
-  dino:{name:'Dino Valley',icon:'🌋',tag:'A battle in the land of dinosaurs!',bg:'#f6dcb8',deep:'#9a4a14',soft:'#fdf1e1',sky1:'#ffa95e',sky2:'#ffe7c2',mound:'#e2bb83',mound2:'#b8864f'},
-  space:{name:'Space Quest',icon:'🪐',tag:'Protect your base in outer space!',bg:'#2b2f7d',deep:'#3b3a8f',soft:'#eef0fd',sky1:'#0b1036',sky2:'#2b2f7d',mound:'#c3c8de',mound2:'#8d93ad'},
-  town:{name:'Hero Town',icon:'🏙️',tag:'Heroes, protect our town!',bg:'#ffe08a',deep:'#b4321f',soft:'#fff7dd',sky1:'#79c4ff',sky2:'#fff3cc',mound:'#bfe08e',mound2:'#7fb05a'}
+  jungle:{name:'Jungle Safari',icon:'🌴',tag:'Defend your jungle home!',btag:'Build your treehouse together!',bg:'#cfeebd',deep:'#2b7a3d',soft:'#eef8e4',sky1:'#7fd0f2',sky2:'#dff6c8',mound:'#86cf6e',mound2:'#4f9e4c'},
+  dino:{name:'Dino Valley',icon:'🌋',tag:'A battle in the land of dinosaurs!',btag:'Build a home for the dinosaurs!',bg:'#f6dcb8',deep:'#9a4a14',soft:'#fdf1e1',sky1:'#ffa95e',sky2:'#ffe7c2',mound:'#e2bb83',mound2:'#b8864f'},
+  space:{name:'Space Quest',icon:'🪐',tag:'Protect your base in outer space!',btag:'Build your space shuttle together!',bg:'#2b2f7d',deep:'#3b3a8f',soft:'#eef0fd',sky1:'#0b1036',sky2:'#2b2f7d',mound:'#c3c8de',mound2:'#8d93ad'},
+  town:{name:'Hero Town',icon:'🏙️',tag:'Heroes, protect our town!',btag:'Heroes, build our town!',bg:'#ffe08a',deep:'#b4321f',soft:'#fff7dd',sky1:'#79c4ff',sky2:'#fff3cc',mound:'#bfe08e',mound2:'#7fb05a'}
 };
 const TEAM_DEFAULT=[{name:'Red Team',color:'#e03131'},{name:'Blue Team',color:'#3b5bdb'},{name:'Green Team',color:'#2f9e44'},{name:'Yellow Team',color:'#f08c00'}];
 const DEFAULT_Q=`What is your favorite animal? Why?
@@ -1037,9 +1046,20 @@ function sentenceCheck(t){t=String(t||'').trim();const words=t.split(/\s+/).filt
 const checkOK=c=>c.cap&&c.end&&c.len;
 function teamStats(st){return st.teams.slice(0,st.teamCount).map((t,ti)=>{const ps=Object.values(st.players).filter(p=>p.team===ti);const hp=ps.reduce((a,p)=>a+(p.down?0:p.hp),0),mx=ps.reduce((a,p)=>a+HPMAX[p.lv||1],0);return{...t,ti,count:ps.length,hp,max:mx,pct:mx?hp/mx:0,pts:ps.reduce((a,p)=>a+(p.pts||0),0),coins:ps.reduce((a,p)=>a+p.coins,0),alive:ps.filter(p=>!p.down).length,...baseStats(st,ti,ps)};});}
 /* Build Battle numbers of a team (host state and tablet snapshot): blocks, goal, finishing order; pct becomes the base progress */
-function baseStats(st,ti,ps){const x=st.battle&&st.battle.base&&st.battle.base[ti];const o={blk:ps.reduce((a,p)=>a+(p.blk||0),0)};return x?{...o,n:x.n,goal:x.goal,done:x.done,help:x.help||0,pct:x.goal?x.n/x.goal:0}:o;}
+function baseStats(st,ti,ps){const x=st.battle&&st.battle.base&&st.battle.base[ti];const o={blk:ps.reduce((a,p)=>a+(p.blk||0),0)};return x?{...o,n:x.n,goal:x.goal,done:x.done,help:x.help||0,pct:x.goal?x.n/x.goal:0,lv:x.lv||1}:o;}
+/* Build Battle + Final (rules approved by the teacher 2026-12-23): `f` = battle.fin, null in the co-op game. Level 2 starts at 1/3, Level 3 at 2/3 of the building */
+const lvLine=(x,l)=>l>=3?Math.ceil(x.goal*2/3):l===2?Math.ceil(x.goal/3):0;
+/* the preliminary stops at Level 3, the roof is for the Final */
+const capOf=(x,f)=>f&&f.st==='pre'?lvLine(x,3):x.goal;
+/* a building never falls below the level it has reached */
+const floorOf=x=>lvLine(x,x.lv||1);
+const matchOf=(f,ti)=>f&&f.st==='final'?f.m.find(m=>m.t.includes(ti))||null:null;
+/* first finished team of a match (-1 = still open); at the end of the battle the best progress wins (several = a tie) */
+const matchDone=(m,ts)=>{const d=m.t.filter(t=>ts[t]&&ts[t].done).sort((a,b)=>ts[a].done-ts[b].done);return d.length?d[0]:-1;};
+function matchWin(m,ts){const d=matchDone(m,ts);if(d>=0)return[d];const l=m.t.filter(t=>ts[t]&&ts[t].goal),mx=Math.max(0,...l.map(t=>ts[t].pct));return l.filter(t=>ts[t].pct===mx);}
+const M_NAME={champ:['🏆','Champion Match'],chal:['⭐','Challenger Match'],all:['🏆','The Final']};
 /* who gets the 👑 in Build Battle, the same on the board and the tablets: the first finished team, otherwise every team with the top score */
-function leadersOf(ts){const f=ts.find(t=>t.done===1);if(f)return[f.ti];const lv=ts.filter(t=>t.count>0),mx=Math.max(0,...lv.map(t=>t.pct));return lv.length<2||!mx?[]:lv.filter(t=>t.pct===mx).map(t=>t.ti);}
+function leadersOf(ts,fin){if(fin&&fin.st==='final'&&fin.m.length)return fin.m.flatMap(m=>{const w=matchWin(m,ts);return w.length<m.t.length?w:[];});const f=ts.find(t=>t.done===1);if(f)return[f.ti];const lv=ts.filter(t=>t.count>0),mx=Math.max(0,...lv.map(t=>t.pct));return lv.length<2||!mx?[]:lv.filter(t=>t.pct===mx).map(t=>t.ti);}
 function fmtTime(ms){ms=Math.max(0,ms);const s=Math.ceil(ms/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;}
 let audioCtx=null;
 function beep(f=600,d=.08,type='triangle',vol=.15){if(MODE!=='host'||!H.sound)return;try{audioCtx=audioCtx||new AudioContext();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=f;g.gain.value=vol;o.connect(g);g.connect(audioCtx.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+d);o.stop(audioCtx.currentTime+d);}catch(e){}}
@@ -1279,7 +1299,7 @@ const H={sound:true,busy:false,conns:new Map(),peer:null,status:'wait',statusTex
 let S=null;
 function newState(keep){
   return {code:genCode(),scene:keep?.scene||'jungle',teamCount:keep?.teamCount||2,teams:keep?.teams||TEAM_DEFAULT.map(t=>({...t})),
-    players:{},cidMap:{},nextId:1,phase:'gather',qText:keep?.qText||DEFAULT_Q,bText:keep?.bText||DEFAULT_B,battleMin:keep?.battleMin||20,mode:keep?.mode==='fight'?'fight':'build',goalPer:keep?.goalPer||0,talk:keep?.talk??15,
+    players:{},cidMap:{},nextId:1,phase:'gather',qText:keep?.qText||DEFAULT_Q,bText:keep?.bText||DEFAULT_B,battleMin:keep?.battleMin||20,mode:keep?.mode==='fight'?'fight':'build',final:keep?.mode==='final',goalPer:keep?.goalPer||0,talk:keep?.talk??15,
     qOrder:[],qPtr:0,bOrder:[],bPtr:0,card:null,bankSel:null,log:['Scan the QR code to join! Answer questions to collect supplies.'],showQR:true,battle:null,results:null};
 }
 const P=pid=>S.players[pid];
@@ -1307,7 +1327,7 @@ let bcastT=null;
 function changed(){syncBases();render();save();clearTimeout(bcastT);bcastT=setTimeout(broadcast,40);}
 function pub(){
   const b=S.battle;let bp=null;
-  if(b){const q=b.q;bp={...(b.mode==='build'?{base:b.base.map(x=>({n:x.n,goal:x.goal,done:x.done})),talk:talkLeft(b),ev:b.ev||[]}:{}),round:b.round,step:b.step,qid:b.qid,endsIn:b.endsAt-Date.now(),
+  if(b){const q=b.q;bp={...(b.mode==='build'?{base:b.base.map(x=>({n:x.n,goal:x.goal,done:x.done,...(b.fin?{lv:x.lv}:{})})),...(b.fin?{fin:{st:b.fin.st,m:b.fin.m,opp:b.fin.opp,show:!!b.fin.show}}:{}),talk:talkLeft(b),ev:b.ev||[]}:{}),round:b.round,step:b.step,qid:b.qid,endsIn:b.endsAt-Date.now(),
     q:q?{type:q.type,text:q.text,word:q.word||'',pic:q.pic||'',opts:q.opts||null,tiles:q.tiles||null,fix:q.fix||'',ci:q.ci}:null,
     choiceN:[0,1].map(i=>Object.values(b.choice||{}).filter(v=>v===i).length),buzz:(b.buzz||[]).slice(0,3),
     def:b.def?{teams:b.def.teams,q:b.def.q}:null,
@@ -1317,7 +1337,7 @@ function pub(){
 }
 function myView(pid){const b=S.battle,lt=ltMy(pid),rush=rushMy(pid);if(!pid||!b)return (lt||rush)?{lt,rush}:null;const sb=b.subs[pid],v=b.vote,p=P(pid);
   return{qid:b.qid,ok:b.ok[pid]||0,act:b.acts[pid]||null,sub:sb?{text:sb.text,ok:sb.ok}:null,choice:b.choice[pid]??-1,buzz:b.buzz.indexOf(pid),bzNo:!!(b.bzNo&&b.bzNo[pid]),bzTurn:bzTurn(b)===pid,
-    defender:!!(b.def&&p&&b.def.teams.includes(p.team)),blocked:!!(b.def&&b.def.blocks[pid]),res:(b.res&&b.res[pid])||null,...(b.mode==='build'&&p?{give:giveTarget(p.team),bonus:!!(b.bonus||[]).includes(p.team)}:{}),voice:voxMine(pid),
+    defender:!!(b.def&&p&&b.def.teams.includes(p.team)),blocked:!!(b.def&&b.def.blocks[pid]),res:(b.res&&b.res[pid])||null,...(b.mode==='build'&&p?{give:giveTarget(p.team),bonus:!!(b.bonus||[]).includes(p.team),...(b.fin?{opt:finOpt(p.team)}:{})}:{}),voice:voxMine(pid),
     vote:v?{mine:v.items.findIndex(x=>x.pid===pid),voted:v.votes[pid]??-1}:null,lt,rush};}
 function broadcast(){const s=pub();for(const[conn,info]of H.conns){if(conn.open&&!info.stale){const me=info.pid&&S.players[info.pid]?info.pid:null;try{conn.send({t:'state',s,me,my:myView(me)});}catch(e){}}}}
 function sendTo(pid,m){for(const[conn,info]of H.conns)if(info.pid===pid&&conn.open&&!info.stale)try{conn.send(m);}catch(e){}}
@@ -1458,11 +1478,16 @@ function rushPanel(){const R=S.rush,hist=S.rushHist||[];
     <div class="row">${[10,15,20].map(m=>`<button class="btn${m===15?' primary':''}" data-act="rush-start" data-min="${m}" ${can?'':'disabled'}>⚡ ${m} min</button>`).join('')}</div>
     ${last?`<div class="row"><button class="btn" data-act="rush-report" data-i="0">📊 Last report (${last.pct}%)</button>${hist.length>1?`<select id="rush-hist">${hist.map((h,i)=>`<option value="${i}">${ymd(h.at)} ${esc(lvName(h.level))} · ${h.pct}%</option>`).join('')}</select>`:''}<button class="btn" data-act="rush-copy" data-i="0">📋 Copy</button></div>`:''}</div>`;}
 function typeModeRow(){const m=S.typeMode||'auto';return `<div class="row"><small title="Type-a-sentence, fix-the-mistake and word-bomb questions">Typing questions</small>${[['auto',`Auto${typeEasy()&&m==='auto'?' · easier':''}`],['type','⌨️ Type'],['easy','🧩 Tap & 🎤 Say']].map(([k,t])=>`<button class="btn${m===k?' primary':''}" data-act="type-mode" data-k="${k}">${t}</button>`).join('')}</div>`;}
+/* the Setup choice: 'build' = Build Battle (co-op, default), 'final' = Build Battle + Final, 'fight' = Classic Battle */
+const FIN_MIN=15,FIN_PER=3;
+const modeKey=()=>S.mode==='fight'?'fight':S.final?'final':'build';
+/* is the next battle played with the Final? Too short a battle falls back to the co-op game */
+const finOn=()=>modeKey()==='final'&&S.battleMin>=FIN_MIN;
 function goalAuto(){return Math.max(1,Math.round((S.battleMin||20)*.4));}
-function goalPer(){return S.goalPer||goalAuto();}
+function goalPer(){const g=S.goalPer||goalAuto();return finOn()?Math.max(FIN_PER,g):g;}
 function goalRow(){const g=goalPer();return `<div class="row"><small title="How many blocks each student adds to the size of the team's building">Building size</small><button class="btn" data-act="goal" data-n="${Math.max(1,g-1)}" aria-label="Smaller building">−</button><b>${g} 🧱 per student</b><button class="btn" data-act="goal" data-n="${Math.min(20,g+1)}" aria-label="Bigger building">+</button><button class="btn${S.goalPer?'':' primary'}" data-act="goal" data-n="0">Auto</button></div>`;}
 function talkRow(){const t=S.talk??15;return `<div class="row"><small title="Tablets stay locked while the team talks about the question">Team Talk</small>${[[0,'Off'],[15,'15 s'],[30,'30 s']].map(([k,x])=>`<button class="btn${t===k?' primary':''}" data-act="talk" data-n="${k}">${x}</button>`).join('')}</div>`;}
-function battlePanel(){const n=battleQs().length;return `<h2>⚔️ Battle</h2><div class="panel"><div class="row"><small>Length</small>${[10,15,20,25,30].map(m=>`<button class="btn${S.battleMin===m?' primary':''}" data-act="battle-min" data-n="${m}">${m} min</button>`).join('')}</div>${/^JH/.test((S.bankSel&&S.bankSel.level)||'')?'':typeModeRow()}${buildOn()?goalRow()+talkRow():''}<small>${buildOn()?'🧱 Build Battle: teams build their buildings. ':'⚔️ Classic Battle: teams attack each other. '}Change the game in ⚙️ Setup.</small><small>${n?`${n} battle question${n===1?'':'s'} ready${/^JH/.test((S.bankSel&&S.bankSel.level)||'')?' (multiple choice + cloze; the reading test stays in Practice Rush)':''}. Press ⚔️ Start Battle at the top.`:'No battle questions yet: pick units in 📚 Textbook.'}</small></div>`;}
+function battlePanel(){const n=battleQs().length;return `<h2>⚔️ Battle</h2><div class="panel"><div class="row"><small>Length</small>${[10,15,20,25,30].map(m=>`<button class="btn${S.battleMin===m?' primary':''}" data-act="battle-min" data-n="${m}">${m} min</button>`).join('')}</div>${/^JH/.test((S.bankSel&&S.bankSel.level)||'')?'':typeModeRow()}${buildOn()?goalRow()+talkRow():''}<small>${modeKey()==='final'?(finOn()?'🏆 Build Battle + Final: first build, then two teams play against each other. ':`🧱 The Final needs ${FIN_MIN} minutes or more, so this battle is a normal Build Battle. `):buildOn()?'🧱 Build Battle: teams build their buildings. ':'⚔️ Classic Battle: teams attack each other. '}Change the game in ⚙️ Setup.</small><small>${n?`${n} battle question${n===1?'':'s'} ready${/^JH/.test((S.bankSel&&S.bankSel.level)||'')?' (multiple choice + cloze; the reading test stays in Practice Rush)':''}. Press ⚔️ Start Battle at the top.`:'No battle questions yet: pick units in 📚 Textbook.'}</small></div>`;}
 function rushOverlay(o){if(S.phase!=='gather')return false;const R=S.rush;
   if(R&&R.on){const rows=Object.values(S.players).filter(p=>!p.pre).map(p=>({p,r:R.res[p.pid]||{a:0,ok:0,streak:0}})).sort((a,b)=>b.r.ok-a.r.ok);const ts=S.teams.slice(0,S.teamCount).map((t,ti)=>({t,ok:rows.filter(x=>x.p.team===ti).reduce((s,x)=>s+x.r.ok,0)}));const mx=Math.max(1,...ts.map(x=>x.ok));
     o.innerHTML=`<div class="kind">⚡ Practice Rush · ${esc(lvName(R.level))} U${R.units.map(u=>u.n).join(', ')}</div><div class="rbig" id="rush-clock2">${fmtTime(R.endsAt-Date.now())}</div>
@@ -1498,7 +1523,7 @@ function buy(pid,item){
 /* 🧱 Block (Build Battle): bought in Learning Time it waits for the battle start, bought in the battle it goes to the house at once */
 function buyBlock(pid,p){const b=S.battle,x=b&&b.base[p.team];
   if(S.phase==='end')return sendErr(pid,'The battle is over!');if((p.blk||0)>=BLOCK_MAX)return sendErr(pid,`You already bought ${BLOCK_MAX} blocks!`);
-  if(x&&x.done)return sendErr(pid,`Your team's ${bw()} is finished!`);if(p.coins<BLOCK_COST)return sendErr(pid,`You need ${BLOCK_COST} 🪙.`);
+  if(x&&x.done)return sendErr(pid,`Your team's ${bw()} is finished!`);if(x&&x.goal&&x.n>=capOf(x,b.fin))return sendErr(pid,'Your team is at Level 3! Buy blocks again in the Final.');if(p.coins<BLOCK_COST)return sendErr(pid,`You need ${BLOCK_COST} 🪙.`);
   p.coins-=BLOCK_COST;p.blk=(p.blk||0)+1;if(p.crId)crEvent('points',{student:p.crId,delta:-BLOCK_COST,reason:'block'});log(`${p.name} bought a block for ${teamName(p.team)}! 🧱`);beep(880);if(x)x.n++;
   changed();setTimeout(()=>{popHab(pid);if(x)popBase(p.team);burst(x?basePt(p.team):pid,['🧱','✨'],8,{ring:true,g:0,speed:16,drag:.95});},60);}
 
@@ -1512,44 +1537,92 @@ const basePct=x=>x&&x.goal?x.n/x.goal:0;
 /* goals follow the number of students, full bases are marked done, homes grow at 1/3 and 2/3; called by changed(), so it also covers late joiners, removed players and shop blocks */
 function syncBases(){const b=S.battle;if(!b||b.mode!=='build'||S.phase!=='battle')return;let live=0,open=0;
   for(let ti=0;ti<S.teamCount;ti++){const x=b.base[ti]||(b.base[ti]=newBase()),ps=baseTeam(ti);
-    if(!x.done){x.goal=ps.length*b.per;x.n=Math.min(x.n,x.goal);
+    if(!x.done){x.goal=ps.length*b.per;x.n=Math.min(x.n,capOf(x,b.fin));
       if(x.goal&&x.n>=x.goal){x.done=1+b.base.filter(y=>y&&y.done).length;log(`🎉 ${teamName(ti)} finished the ${bw()}!`);banner(`${bw("big")} DONE!`,x.done===1?`${teamName(ti)} finished first!`:`${teamName(ti)} finished the ${bw()}!`,teamColor(ti));fanfare();setTimeout(()=>confetti(basePt(ti),[teamColor(ti),'#ffd43b','#fff'],50,{speed:45}),200);}}
     const lv=basePct(x)>=2/3?3:basePct(x)>=1/3?2:1;
-    if(lv>x.lv){x.lv=lv;log(`${teamName(ti)}: ${lv===2?'one third':'two thirds'} done! 🔨`);chime();setTimeout(()=>baseTeam(ti).forEach(p=>{popHab(p.pid);burst(p.pid,['✨','🔨'],6,{ring:true,g:0,speed:14,drag:.95});}),80);}
+    if(lv>x.lv){x.lv=lv;log(b.fin?`${teamName(ti)} is at Level ${lv}! 🔒`:`${teamName(ti)}: ${lv===2?'one third':'two thirds'} done! 🔨`);chime();setTimeout(()=>baseTeam(ti).forEach(p=>{popHab(p.pid);burst(p.pid,['✨','🔨'],6,{ring:true,g:0,speed:14,drag:.95});}),80);}
     Object.values(S.players).filter(p=>p.team===ti).forEach(p=>{p.lv=x.lv;p.hp=maxHp(p);p.down=false;});
     if(ps.length){live++;if(!x.done)open++;}}
+  if(b.fin&&b.fin.st==='final'&&b.fin.m.some(m=>m.t.some(t=>t>=S.teamCount)))finPairs(b);/* a team was removed in Setup */
   if(live&&!open&&!b.mission){b.mission=1;missionEnd();}}
 /* every house is finished: the battle ends by itself, but never in the middle of a question */
 function missionEnd(){const b=S.battle;setTimeout(()=>{if(b&&S.battle===b&&b.mission&&S.phase==='battle'&&!H.busy&&['idle','done'].includes(b.step)){H.hideResults=false;endBattle();}},1600);}
 /* the other team with the lowest progress (ties: fewer blocks, then the next team in order); -1 = nobody needs a block */
 function giveTarget(ti){const b=S.battle;if(!b||!b.base)return -1;let best=-1,bk=null;
-  for(let k=1;k<S.teamCount;k++){const t=(ti+k)%S.teamCount,x=b.base[t];if(!x||!x.goal||x.done)continue;const key=[basePct(x),x.n];if(best<0||key[0]<bk[0]||(key[0]===bk[0]&&key[1]<bk[1])){best=t;bk=key;}}
+  for(let k=1;k<S.teamCount;k++){const t=(ti+k)%S.teamCount,x=b.base[t];if(!x||!x.goal||x.done||x.n>=capOf(x,b.fin))continue;const key=[finWait(b,t),basePct(x),x.n],i=key.findIndex((v,j)=>bk&&v!==bk[j]);if(best<0||(i>=0&&key[i]<bk[i])){best=t;bk=key;}}
   return best;}
 function talkLeft(b){return b&&b.talkUntil&&b.step==='question'?Math.max(0,b.talkUntil-Date.now()):0;}
 /* 700 ms of grace: the tablet starts its own countdown when the question arrives */
 function talkLock(pid){if(talkLeft(S.battle)<=700)return false;sendErr(pid,'Talk with your team first! 🗣️');return true;}
 /* Team Bonus: every connected student of the team is right (Board play: students without a tablet count too), at least 2, never on a buzzer question */
 function bonusTeams(b){if(!b.q||b.q.type==='Z')return [];const board=!!(H.bp&&H.bp.on);
-  return [...Array(S.teamCount).keys()].filter(ti=>{const x=b.base[ti];if(!x||x.done)return false;const ps=Object.values(S.players).filter(p=>p.team===ti&&!p.pre&&(board||hasTablet(p.pid)));return ps.length>1&&ps.every(p=>b.ok[p.pid]);});}
+  return [...Array(S.teamCount).keys()].filter(ti=>{const x=b.base[ti];if(!x||x.done||x.n>=capOf(x,b.fin))return false;const ps=Object.values(S.players).filter(p=>p.team===ti&&!p.pre&&(board||hasTablet(p.pid)));return ps.length>1&&ps.every(p=>b.ok[p.pid]);});}
 function basePt(ti){return elCenter($('#base-'+ti)||$('#terr-'+ti));}
 function popBase(ti){return anim($('#base-'+ti),[{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:380,easing:'ease-out'});}
 const nBlocks=n=>n===1?'1 block':n+' blocks';
-function onBuildAct(pid,p,b,kind){const x=b.base[p.team];
+function onBuildAct(pid,p,b,kind){if(b.fin)return onFinAct(pid,p,b,kind);const x=b.base[p.team];
   if(kind==='build'){if(!x||x.done)return sendErr(pid,`Your team's ${bw()} is finished! Give a block to another team.`);b.acts[pid]={kind,target:p.team};}
   else if(kind==='give'){const t=giveTarget(p.team);if(t<0)return sendErr(pid,'No other team needs a block now.');b.acts[pid]={kind,target:t};}
   else return;
   beep(900,.06);changed();}
-/* Resolve in Build Battle: all Builds, then all Gives, then the Team Bonus */
+/* ----- Build Battle + Final (S.final; approved by the teacher 2026-12-23): preliminary (Build / Give, up to Level 3) → matches → Final (Build / Knock).
+   b.fin = {st:'pre'|'final', half: time the Final starts by itself, m:[{k:'champ'|'chal'|'all',t:[teams]}], opp:{team:the team it can knock}, show: the match card is on the board} ----- */
+const newFin=()=>finOn()?{st:'pre',half:Date.now()+S.battleMin*30000,m:[],opp:{},show:false}:null;
+/* Give in the Final helps teams whose match is decided first, so nobody else decides an open match */
+function finWait(b,ti){const m=matchOf(b.fin,ti);return m&&matchDone(m,b.base)<0?1:0;}
+/* most blocks a team can lose in one question */
+const knockMax=ti=>baseTeam(ti).length>=6?2:1;
+const nKnocks=(b,ti)=>Object.entries(b.acts).filter(([pid,a])=>a.kind==='knock'&&a.target===ti&&P(pid)).length;
+/* '' = this team can knock a block off its opponent now, otherwise the reason on the grey button */
+function knockWhy(b,ti){const o=b.fin.opp[ti],x=o===undefined?null:b.base[o],m=matchOf(b.fin,ti);
+  if(!x||!x.goal||!m)return 'No other team to knock.';if(matchDone(m,b.base)>=0)return 'This match is over.';
+  if(x.n<=floorOf(x))return x.lv>1?`Level ${x.lv} is locked.`:'No blocks to knock.';
+  return nKnocks(b,o)>=Math.min(knockMax(o),x.n-floorOf(x))?'No knocks left.':'';}
+/* what a student of this team can choose: b = why Build is grey ('' = open), k = the second button, t = its team, w = why it is grey, left = knocks left this question */
+function finOpt(ti){const b=S.battle,x=b.base[ti]||newBase(),fin=b.fin.st==='final';
+  const bw0=x.done?`Your ${bw()} is finished! 🚩`:x.goal&&x.n>=capOf(x,b.fin)?'Level 3! Save the last part for the Final.':'';
+  if(fin&&!x.done){const o=b.fin.opp[ti],w=knockWhy(b,ti),y=b.base[o];return{b:bw0,k:'knock',t:o===undefined?-1:o,w,left:w?0:Math.min(knockMax(o),y.n-floorOf(y))-nKnocks(b,o)};}
+  const g=giveTarget(ti);return{b:bw0,k:'give',t:g,w:g<0?'No other team needs a block now':''};}
+function onFinAct(pid,p,b,kind){const o=finOpt(p.team);
+  if(kind==='build'){if(o.b)return sendErr(pid,o.b);b.acts[pid]={kind,target:p.team};}
+  else if(kind==='give'||kind==='knock'){
+    if(kind!==o.k)return sendErr(pid,kind==='knock'?(b.fin.st==='pre'?'No knocking before the Final!':`Your ${bw()} is finished! Give a block to another team.`):'It is the Final now! Build or Knock.');
+    if(o.w)return sendErr(pid,kind==='knock'?`${o.w} Choose Build!`:o.w);b.acts[pid]={kind,target:o.t};}
+  else return;
+  beep(900,.06);changed();}
+/* matches: 4 teams = top two + bottom two, 2 teams = one match, 3 teams = a ring (3rd knocks 2nd, 2nd knocks 1st, 1st knocks 3rd) */
+function finRank(b){const ts=teamStats(S).filter(t=>t.goal);const h=t=>t.help/Math.max(1,baseTeam(t.ti).length);return ts.sort((x,y)=>y.lv-x.lv||y.pct-x.pct||h(y)-h(x)||y.pts-x.pts||x.ti-y.ti).map(t=>t.ti);}
+function finPairs(b){const r=finRank(b),f=b.fin;f.opp={};
+  f.m=r.length>=4?[{k:'champ',t:r.slice(0,2)},{k:'chal',t:r.slice(2,4)}]:r.length>1?[{k:'all',t:r}]:[];
+  f.m.forEach(m=>m.t.forEach((t,i)=>{f.opp[t]=m.t[(i+m.t.length-1)%m.t.length];}));}
+const finFull=b=>{const l=b.base.slice(0,S.teamCount).filter(x=>x&&x.goal);return l.length>0&&l.every(x=>x.n>=capOf(x,b.fin));};
+/* never in the middle of a question or a vote */
+function finReady(){const b=S.battle;return !!(b&&b.fin&&b.fin.st==='pre'&&S.phase==='battle'&&!H.busy&&['idle','done'].includes(b.step)&&!b.vote);}
+function finCheck(){const b=S.battle;if(!finReady()||!(Date.now()>=b.fin.half||(b.round&&finFull(b))))return false;startFinal();return true;}
+function startFinal(){if(!finReady())return;const b=S.battle;finPairs(b);b.fin.st='final';b.fin.show=true;H.rules=false;Object.assign(b,{step:'idle',acts:{},ok:{},res:{},ev:[],bonus:[]});actCap('');
+  log(`🏆 The Final! ${b.fin.m.map(m=>`${M_NAME[m.k][1]}: ${m.t.map(teamName).join(' vs ')}`).join(' · ')}`);changed();fanfare();banner('THE FINAL!','Build, or knock a block off the other team!','#e67700');setTimeout(()=>confetti(stageMid(),PARTY,60,{speed:55}),300);}
+/* Resolve in Build Battle: all Knocks (Final only), then all Builds, then all Gives, then the Team Bonus */
 async function resolveBuild(b){
   const bonus=bonusTeams(b),acts=Object.entries(b.acts).filter(([pid])=>P(pid));b.bonus=[];b.ev=[];
   if(!acts.length&&!bonus.length)log('No blocks this round.');else banner('ACTION!','',teamColor(0));
   await sleep(acts.length||bonus.length?900:100);
+  for(const[pid,a]of acts.filter(([,a])=>a.kind==='knock')){
+    if(S.battle!==b)return;const p=P(pid);if(!p)continue;const t=a.target,x=b.base[t];
+    /* a block bought in the shop (or a new player) can lock the level after the student chose Knock: the answer then builds, it is never lost */
+    if(!x||x.done||x.n<=floorOf(x)){a.kind='build';a.target=p.team;continue;}
+    const nm=esc(p.name),tn=teamName(t);crewAct(p.team,pid,'work');await sleep(280);if(S.battle!==b)return;
+    await projectileP(habPt(pid),basePt(t),'💥');if(S.battle!==b)return;
+    x.n--;b.res[pid]={k:'knock',t,n:1};b.ev.push([pid,t,-1]);
+    log(`💥 ${p.name} knocked 1 block off ${tn}`);actCap(`💥 <b>${nm}</b> knocked 1 block off ${esc(tn)}`,'#e03131');
+    changed();const el=$('#terr-'+t);if(el)el.classList.add('knocked');anim($('#base-'+t),[0,-1.6,1.6,-1,0].map(v=>({transform:`translateX(${v}cqmin)`})),{duration:420});floatText(basePt(t),'−1 🧱','#e03131');burst(basePt(t),['🧱','💥','🧱'],9,{speed:24});boom();
+    await sleep(700);
+  }
   for(const[pid,a]of [...acts.filter(([,a])=>a.kind==='build'),...acts.filter(([,a])=>a.kind==='give')]){
     if(S.battle!==b)return;const p=P(pid);if(!p)continue;const m=b.ok[pid]||1,nm=esc(p.name);
     /* a base that is full by now passes the block on to a team that still needs it */
-    let t=a.kind==='build'?p.team:a.target;if(!b.base[t]||b.base[t].done||!b.base[t].goal){t=giveTarget(p.team);if(t<0&&b.base[p.team]&&!b.base[p.team].done)t=p.team;}
+    let t=a.kind==='build'?p.team:a.target;const shut=i=>!b.base[i]||b.base[i].done||!b.base[i].goal||b.base[i].n>=capOf(b.base[i],b.fin);if(shut(t)){t=giveTarget(p.team);if(t<0&&!shut(p.team))t=p.team;}
     if(t<0){b.res[pid]={k:'full'};continue;}
-    const x=b.base[t],n=Math.min(m,x.goal-x.n),give=t!==p.team,tn=teamName(t);
+    const x=b.base[t],n=Math.min(m,capOf(x,b.fin)-x.n),give=t!==p.team,tn=teamName(t);
     crewAct(p.team,pid,give?'give':'work');await sleep(280);if(S.battle!==b)return;
     if(give){await projectileP(habPt(pid),basePt(t),'🎁');if(S.battle!==b)return;}
     x.n+=n;b.res[pid]={k:give?'give':'build',t,n};b.ev.push([pid,t,n]);
@@ -1560,7 +1633,7 @@ async function resolveBuild(b){
     await sleep(420);
   }
   for(const ti of bonus){
-    if(S.battle!==b)return;const x=b.base[ti];if(!x||x.done)continue;const n=Math.min(TEAM_BONUS,x.goal-x.n);x.n+=n;b.bonus.push(ti);b.ev.push(['',ti,n]);
+    if(S.battle!==b)return;const x=b.base[ti];if(!x||x.done)continue;const n=Math.min(TEAM_BONUS,capOf(x,b.fin)-x.n);if(n<1)continue;x.n+=n;b.bonus.push(ti);b.ev.push(['',ti,n]);
     log(`🎉 TEAM BONUS! Everyone in ${teamName(ti)} was right: +${n} 🧱`);banner('TEAM BONUS!',`${teamName(ti)}: everyone was right! +${n} 🧱`,teamColor(ti));actCap(`🎉 ${esc(teamName(ti))}: everyone was right! +${n} 🧱`,teamColor(ti));
     changed();popBase(ti);crewAct(ti,null,'cheer');floatText(basePt(ti),`+${n} 🧱`,'#e67700');burst(basePt(ti),['🎉','🧱','⭐'],14,{speed:22});chime();await sleep(900);
   }
@@ -1568,23 +1641,23 @@ async function resolveBuild(b){
 
 /* ----- battle ----- */
 const bossOn=()=>!!(S.battle&&S.battle.boss&&!S.battle.boss.defeated);
-function freshBattle(){return{round:0,step:'idle',q:null,qid:0,ok:{},subs:{},acts:{},approved:[],choice:{},buzz:[],bzNo:{},tries:{},def:null,boss:null,vote:null,spells:{},res:{},mode:S.mode==='fight'?'fight':'build',base:[],per:goalPer(),bonus:[],ev:[],talkUntil:0,mission:0,endsAt:Date.now()+S.battleMin*60000,timeUpShown:false};}
+function freshBattle(){return{round:0,step:'idle',q:null,qid:0,ok:{},subs:{},acts:{},approved:[],choice:{},buzz:[],bzNo:{},tries:{},def:null,boss:null,vote:null,spells:{},res:{},mode:S.mode==='fight'?'fight':'build',base:[],per:goalPer(),fin:S.mode==='fight'?null:newFin(),bonus:[],ev:[],talkUntil:0,mission:0,endsAt:Date.now()+S.battleMin*60000,timeUpShown:false};}
 function ensureBattle(b){const f=freshBattle();for(const k in f)if(b[k]===undefined)b[k]=f[k];return b;}
 function startBattle(){
   if(!Object.keys(S.players).length)return toast('Add players first.');
   if(S.rush&&S.rush.on)rushEnd();H.rushView=null;
   S.phase='battle';S.showQR=false;S.card=null;S.lt=null;S.results=null;S.battle=freshBattle();crStart();H.rules=true;
   Object.values(S.players).forEach(p=>{p.hp=maxHp(p);p.down=false;p.pts=0;p.streak=0;p.armor=Math.min(SHIELD_MAX,p.armor||0);p.help=0;});
-  if(buildOn()){const b=S.battle;b.base=S.teams.slice(0,S.teamCount).map(newBase);Object.values(S.players).forEach(p=>{p.lv0=p.lv;p.lv=1;p.blk=Math.min(BLOCK_MAX,p.blk||0);b.base[p.team].n+=p.blk;});
+  if(buildOn()){const b=S.battle;b.base=S.teams.slice(0,S.teamCount).map(newBase);Object.values(S.players).forEach(p=>{p.lv0=p.lv;p.lv=1;p.blk=Math.min(BLOCK_MAX,p.blk||0);b.base[p.team].n+=p.blk;});if(S.final&&!b.fin)log(`The Final needs ${FIN_MIN} minutes or more. This is a normal Build Battle.`);
     log(`🧱 Build Battle start! ${S.battleMin} minutes. Build your team's ${bw()} together!`);changed();fanfare();banner('BATTLE START!',`${S.battleMin} minutes · Build your team's ${bw()}!`);setTimeout(()=>confetti(stageMid(),PARTY,60,{speed:55}),300);return;}
   log(`⚔️ Battle start! ${S.battleMin} minutes. Keep your team's home safe: the most ❤️ at the end wins!`);
   changed();fanfare();banner('BATTLE START!',`${S.battleMin} minutes · Team vs Team`);
   setTimeout(()=>confetti(stageMid(),PARTY,60,{speed:55}),300);
 }
 async function nextRound(custom){
-  const b=S.battle;if(!b||H.busy)return;if(b.mission)return endBattle();
+  const b=S.battle;if(!b||H.busy)return;if(b.mission)return endBattle();if(finCheck())return;
   const q=custom||easeQ(pick(battleQs,'bOrder','bPtr'));if(!q)return toast('Add battle questions in Setup.');
-  H.busy=true;H.rules=false;
+  H.busy=true;H.rules=false;if(b.fin)b.fin.show=false;
   q.ci=crIndex(q.src);b.round++;b.qid++;b.q=q;crStart();Object.assign(b,{ok:{},subs:{},acts:{},choice:{},buzz:[],bzNo:{},tries:{},def:null,vote:null,spells:{},res:{}});b.tallied={};b.bonus=[];b.ev=[];b.step='question';b.talkUntil=b.mode==='build'&&(S.talk??15)?Date.now()+(S.talk??15)*1000:0;H.showModel=false;Object.values(S.players).forEach(p=>{if(!p.pre)recOf(p.pid).bN++;});
     if(b.round>1)Object.values(S.players).forEach(p=>pairFlip(p));
   let drop=null;
@@ -1726,7 +1799,7 @@ async function resolveRound(){
   if(S.battle===b&&bossOn())await bossAttack();
   if(S.battle===b&&!b.boss){const ts=teamStats(S).filter(t=>t.count>0).sort((x,y)=>y.pct-x.pct);if(ts.length>1)log(`After round ${b.round}: ${ts[0].name} leads with ❤️ ${Math.round(ts[0].pct*100)}%`);}
   }catch(e){console.error(e);}
-  finally{H.busy=false;if(S.battle===b){b.step='done';b.acts={};}changed();if(S.battle===b&&b.mission)missionEnd();}
+  finally{H.busy=false;if(S.battle===b){b.step='done';b.acts={};}changed();if(S.battle===b&&b.mission)missionEnd();else if(S.battle===b&&b.fin&&b.fin.st==='pre')setTimeout(finCheck,1200);}
 }
 function bossPt(){return elCenter($('#boss-e'));}
 function summonBoss(){
@@ -1770,16 +1843,20 @@ function onVote(pid,i){const v=S.battle&&S.battle.vote;if(!v||v.revealed||!P(pid
 function revealVote(){const v=S.battle&&S.battle.vote;if(!v||v.revealed)return;const c=voteCounts();const mx=Math.max(...c);if(!(mx>0))return toast('No votes yet. Ask the students to tap a sentence, or press Close.');const tops=c.map((n,i)=>n===mx?i:-1).filter(i=>i>=0);const w=tops[rnd(tops.length)];v.revealed=true;v.winner=w;const p=P(v.items[w].pid);
   if(p){p.coins+=3;if(p.crId)crEvent('points',{student:p.crId,delta:3,reason:'best sentence'});log(`🏅 Best sentence: ${p.name} — “${v.items[w].text}” (+3 🪙)`);}changed();fanfare();banner('BEST SENTENCE!',p?p.name:'','#0c8599');if(ui3d()&&p)H.hb3d.cheer(p.pid);setTimeout(()=>confetti(stageMid(),PARTY,70,{speed:55}),200);}
 function closeVote(){if(S.battle){S.battle.vote=null;changed();}}
-function buildWin(r){const t=r.teams[0];return !t?'':t.done?`${t.name} finished first!`:t.n?`${t.name} built the most: ${t.n}/${t.goal} 🧱`:'';}
+/* the Final: only the winner of each match is announced, no places 1–4 */
+function finResults(b){const f=b.fin;if(!f||f.st!=='final'||!f.m.length)return {};const ts=teamStats(S);return{fin:f.m.map(m=>({k:m.k,t:m.t.map(teamName),w:matchWin(m,ts).map(teamName),d:matchDone(m,ts)>=0}))};}
+const finLine=m=>`${M_NAME[m.k].join(' ')}: ${m.w.length===1?`${m.w[0]} ${m.d?'finished first':'built the most'}!`:'It is a tie!'}`;
+function buildWin(r){if(r.fin)return r.fin.map(finLine).join(' · ');const t=r.teams[0];return !t?'':t.done?`${t.name} finished first!`:t.n?`${t.name} built the most: ${t.n}/${t.goal} 🧱`:'';}
 function bestHelpers(r){const mx=Math.max(0,...r.teams.map(t=>t.help||0));return mx?{names:r.teams.filter(t=>t.help===mx).map(t=>t.name).join(' & '),n:mx}:null;}
 function endBattle(){
   if(!S.battle)return;if(H.busy)return toast('Wait for this round to finish, then press End Battle.');
   const bb=S.battle.mode==='build',ts=teamStats(S).sort((a,b)=>(b.count>0)-(a.count>0)||(bb?(a.done||9)-(b.done||9):0)||b.pct-a.pct||b.pts-a.pts);
+  const fr=bb?finResults(S.battle).fin:null,fo=fr?S.battle.fin.m.flatMap(m=>m.t):[],pos=t=>{const i=fo.indexOf(t.ti);return i<0?99:i;};if(fr)ts.sort((a,b)=>pos(a)-pos(b));/* side by side as in the matches: not a ranking */
   const mvp=Object.values(S.players).sort((a,b)=>(b.pts||0)-(a.pts||0))[0];
-  S.results={teams:ts.map(t=>({name:t.name,color:t.color,pts:t.pts,pct:Math.round(t.pct*100),...(bb?{n:t.n,goal:t.goal,done:t.done,help:t.help}:{})})),...(bb?{build:true,mission:!!S.battle.mission}:{}),mvp:mvp?{name:mvp.name,e:charById(mvp.char).e,pts:mvp.pts,team:teamName(mvp.team)}:null,
+  S.results={teams:ts.map(t=>({name:t.name,color:t.color,pts:t.pts,pct:Math.round(t.pct*100),...(bb?{n:t.n,goal:t.goal,done:t.done,help:t.help,...(fr?{win:fr.some((m,i)=>m.w.length===1&&matchWin(S.battle.fin.m[i],teamStats(S))[0]===t.ti)}:{})}:{})})),...(bb?{build:true,mission:!!S.battle.mission,...finResults(S.battle)}:{}),mvp:mvp?{name:mvp.name,e:charById(mvp.char).e,pts:mvp.pts,team:teamName(mvp.team)}:null,
       pairs:Object.values(S.players).filter(p=>p.pair).map(p=>({e:charById(p.char).e,names:p.pair,ok:p.pair.map((x,i)=>(p.pairOk||[])[i]||0),color:teamColor(p.team)}))};
   S.phase='end';S.battle.step='done';H.rules=false;actCap('');
-  if(bb){const r=S.results;log(r.mission?`🏁 MISSION COMPLETE! Every ${bw()} is finished!`:`🏁 Battle over! ${buildWin(r)}`);changed();fanfare();banner(r.mission?'MISSION COMPLETE!':'BATTLE OVER!',r.mission?`Every ${bw()} is finished! Amazing teamwork, everyone!`:buildWin(r),r.mission?'#2f9e44':ts[0]?.color);
+  if(bb){const r=S.results;log(r.mission?`🏁 MISSION COMPLETE! Every ${bw()} is finished!`:`🏁 Battle over! ${buildWin(r)}`);changed();fanfare();banner(r.mission?'MISSION COMPLETE!':'BATTLE OVER!',r.mission?`Every ${bw()} is finished! Amazing teamwork, everyone!`:r.fin?r.fin.map(m=>m.w.length===1?`${M_NAME[m.k][0]} ${m.w[0]}`:`${M_NAME[m.k][0]} Tie`).join('  ·  '):buildWin(r),r.mission?'#2f9e44':ts[0]?.color);
     setTimeout(()=>{confetti({x:FX.w*.3,y:FX.h*.7},PARTY,r.mission?110:60,{speed:60});confetti({x:FX.w*.7,y:FX.h*.7},PARTY,r.mission?110:60,{speed:60});},400);return;}
   log(`🏁 Battle over! ${ts[0]?.name||''} wins with ❤️ ${ts[0]?Math.round(ts[0].pct*100):0}% left!`);changed();
   fanfare();banner(`${ts[0]?.name||'Game'} WINS!`,`❤️ ${ts[0]?Math.round(ts[0].pct*100):0}% left · Great battle, everyone!`,ts[0]?.color);
@@ -1876,6 +1953,7 @@ function hostShell(){
 function tick(){rushTick();hbSweep();{const e2=$('#rush-clock2');if(e2&&S.rush&&S.rush.on)e2.textContent=fmtTime(S.rush.endsAt-Date.now());}
   const b=S&&S.battle;if(!b||S.phase!=='battle')return;
   if(b.talkUntil&&b.step==='question'){const l=talkLeft(b),e=$('#talk-t');if(l<=0){b.talkUntil=0;beep(880,.15);changed();}else if(e)e.textContent=fmtTime(l);}
+  if(b.fin&&b.fin.st==='pre')finCheck();
   const left=b.endsAt-Date.now();const el=$('#tm');if(el){el.textContent=fmtTime(left);el.classList.toggle('warn',left<120000);}
   if(left<=0&&!b.timeUpShown){b.timeUpShown=true;save();banner("TIME'S UP!",'Finish this round, then press End Battle','#f08c00');beep(440,.3);}
 }
@@ -1932,9 +2010,9 @@ function renderHeader(){
 }
 function renderStage(){
   const sc=SCENES[S.scene],ph=S.phase,b=S.battle;
-  $('#sc-icon').textContent=sc.icon;$('#sc-name').textContent=sc.name;$('#sc-tag').textContent=sc.tag;
+  $('#sc-icon').textContent=sc.icon;$('#sc-name').textContent=sc.name;$('#sc-tag').textContent=buildOn()?sc.btag:sc.tag;
   const phEl=$('#phase');phEl.className='phase'+(ph!=='gather'?' battle':'');
-  phEl.innerHTML=ph==='gather'?'🌱 Learning Time':ph==='battle'?`⚔️ ${b.round?'Round '+b.round:'Battle'}<span class="tm" id="tm">${fmtTime(b.endsAt-Date.now())}</span>`:'🏁 Battle Over';
+  phEl.innerHTML=ph==='gather'?'🌱 Learning Time':ph==='battle'?`${b.fin&&b.fin.st==='final'?'🏆 The Final':`${b.mode==='build'?'🧱':'⚔️'} ${b.round?'Round '+b.round:'Battle'}`}<span class="tm" id="tm">${fmtTime(b.endsAt-Date.now())}</span>`:'🏁 Battle Over';
   // top row (gather)
   $('#toprow').hidden=ph!=='gather';
   $('#qr-box').hidden=!S.showQR;$('#qr-code').textContent=S.code;
@@ -1969,12 +2047,15 @@ function renderStage(){
   const live=b&&['question','defense'].includes(b.step);const readyIds=live?b.acts:{},okIds=live?b.ok:{};const defT=b&&b.step==='defense'&&b.def?b.def.teams:[];
   const bm=buildOn(),street=bm&&ph!=='gather';terr.classList.toggle('build',bm);terr.classList.toggle('street',street);terr.classList.toggle('cols',street&&S.teamCount>2);
   terr.style.gridTemplateColumns=`repeat(${street?S.teamCount:S.teamCount===3?3:2},minmax(0,1fr))`;
-  const lead=(()=>{if(ph==='gather'||bm)return -1;const lv=ts.filter(t=>t.count>0);if(lv.length<2)return -1;const mx=Math.max(...lv.map(t=>t.pct));const tops=lv.filter(t=>t.pct===mx);return tops.length===1?tops[0].ti:-1;})(),leads=bm&&ph!=='gather'?leadersOf(ts):[];
-  terr.innerHTML=ts.map(t=>{const bt=bm&&ph!=='gather'&&t.goal!==undefined;
+  const lead=(()=>{if(ph==='gather'||bm)return -1;const lv=ts.filter(t=>t.count>0);if(lv.length<2)return -1;const mx=Math.max(...lv.map(t=>t.pct));const tops=lv.filter(t=>t.pct===mx);return tops.length===1?tops[0].ti:-1;})(),leads=bm&&ph!=='gather'?leadersOf(ts,b&&b.fin):[];
+  /* the Final: opponents stand next to each other under the name of their match */
+  const fin=street&&b&&b.fin?b.fin:null,fm=fin&&fin.st==='final'&&fin.m.length?fin.m:null,ord=fm?[...new Set([...fm.flatMap(m=>m.t),...ts.map(t=>t.ti)])].filter(i=>ts[i]):ts.map(t=>t.ti);terr.classList.toggle('final',!!fm);
+  let col=1;const heads=fm?fm.map(m=>{const c=col;col+=m.t.length;return `<div class="mhead ${m.k}" style="grid-column:${c}/span ${m.t.length}">${M_NAME[m.k][0]} ${M_NAME[m.k][1].toUpperCase()}</div>${m.t.length===2?`<div class="vs" style="grid-column:${c+1}">VS</div>`:''}`;}).join(''):'';
+  terr.innerHTML=heads+ord.map((ti,oi)=>ts[ti]).map((t,oi)=>{const bt=bm&&ph!=='gather'&&t.goal!==undefined;
     const ps=Object.values(S.players).filter(p=>p.team===t.ti);const n=ps.length;
     const hw=(S.teamCount<=2?(n<=4?17:n<=8?13:10):(n<=3?14:n<=6?11:8.5))*(bt?(S.teamCount<=2?.62:S.teamCount===3?.72:n<=3?.7:.58):1);
-    return `<div class="terr${defT.includes(t.ti)?' defend':''}" style="--tc:${t.color}" id="terr-${t.ti}"><div class="terr-h"><span class="tn">${esc(t.name)}</span>${bm&&!bt?'<span class="sp" style="flex:1"></span>':`<div class="bar${bt?' marks':''}"><i class="${bt?'brick':t.pct<.35?'low':''}" style="width:${Math.round(t.pct*100)}%"></i></div>`}${bt?`<span class="pts">🧱 ${t.n}/${t.goal}</span>`:bm?`<span class="hpt">🧱 ${t.blk}</span><span class="hpt">🪙 ${t.coins}</span>`:ph!=='gather'?`<span class="pts">${t.ti===lead?'👑 ':''}❤️ ${Math.round(t.pct*100)}%</span>`:`<span class="hpt">❤️ ${t.hp}/${t.max}</span><span class="hpt">🪙 ${t.coins}</span>`}</div>
-    ${bt?`<div class="bwrap">${baseHTML(t,leads.includes(t.ti))}`:''}<div class="habs" style="--hw:${hw}cqmin">${n?ps.map((p,k)=>{const h=habOf(p),ch=charById(p.char),pct=p.down?0:p.hp/maxHp(p);
+    return `<div class="terr${defT.includes(t.ti)?' defend':''}" style="--tc:${t.color}${fm?`;grid-row:2;grid-column:${oi+1}`:''}" id="terr-${t.ti}"><div class="terr-h"><span class="tn">${esc(t.name)}</span>${bm&&!bt?'<span class="sp" style="flex:1"></span>':`<div class="bar${bt?' marks':''}${bt&&fin?` lk l${t.lv}`:''}"><i class="${bt?'brick':t.pct<.35?'low':''}" style="width:${Math.round(t.pct*100)}%"></i></div>`}${bt?`<span class="pts">🧱 ${t.n}/${t.goal}</span>`:bm?`<span class="hpt">🧱 ${t.blk}</span><span class="hpt">🪙 ${t.coins}</span>`:ph!=='gather'?`<span class="pts">${t.ti===lead?'👑 ':''}❤️ ${Math.round(t.pct*100)}%</span>`:`<span class="hpt">❤️ ${t.hp}/${t.max}</span><span class="hpt">🪙 ${t.coins}</span>`}</div>
+    ${bt?`<div class="bwrap">${baseHTML(t,leads.includes(t.ti),fin&&t.goal?`<div class="lvl3">${t.done?'Finished! 🎉':`Level ${t.lv}${t.lv>1?' 🔒':''}`}</div>${fm&&fm[0].t.length===3&&!t.done?`<div class="aim">💥 → ${esc(teamName(fin.opp[t.ti]))}</div>`:''}`:'')}`:''}<div class="habs" style="--hw:${hw}cqmin">${n?ps.map((p,k)=>{const h=habOf(p),ch=charById(p.char),pct=p.down?0:p.hp/maxHp(p);
       const tr=okIds[p.pid]||0;const st=readyIds[p.pid]?'⚡':tr===3?'🌟':tr===2?'⭐':tr?'✓':(live&&b.subs[p.pid]&&b.subs[p.pid].ok==null?'📝':'');const blk=b&&b.step==='defense'&&b.def&&b.def.blocks[p.pid];
       if(bt)return `<div class="hab chip${readyIds[p.pid]?' ready':''}" id="hab-${p.pid}" title="${esc(p.name)}"><span class="av">${ch.e}</span><span class="hn">${esc(p.name)}</span>${st?`<span class="st">${st}</span>`:''}</div>`;/* Build Battle: only who is in the team and how far they are */
       return `<div class="hab${p.down?' down':''}${readyIds[p.pid]?' ready':''}" id="hab-${p.pid}" title="${esc(p.name)}" style="--d:${((k*.53)%2.2).toFixed(2)}s"><span class="flag"></span>${p.lv>=3?'<span class="spark">✨</span>':''}<span class="av">${ch.e}</span>${p.armor&&!bm?`<span class="ar">${'🛡️'.repeat(Math.min(SHIELD_MAX,p.armor))}</span>`:''}<span class="he">${h[1]}</span>${p.armor&&!p.down&&!bm?`<span class="wall" style="--r:${wallRows(p.armor)}"></span>`:''}${p.down?'<span class="zz">💤</span>':''}${blk?'<span class="blk">🛡️</span>':''}<span class="lvl">${'★'.repeat(p.lv)}${'☆'.repeat(3-p.lv)}</span><span class="hn">${esc(p.name)}</span>${bm?'':`<div class="bar"><i class="${pct<.35?'low':''}" style="width:${Math.round(pct*100)}%"></i></div>`}${st?`<span class="st">${st}</span>`:''}</div>`;}).join(''):'<div class="empty-t">Waiting for players…</div>'}</div>${bt?'</div>':''}</div>`;
@@ -1986,7 +2067,7 @@ function renderStage(){
   else foot.hidden=true;
 }
 /* one team's house: .plot is the place on the screen; the 2D drawing sits in it until (or unless) the WebGL layer #houses is running */
-function baseHTML(t,top){return `<div class="base${t.done?' done':''}" id="base-${t.ti}"><div class="plot" id="plot-${t.ti}"></div>${top?'<div class="crown">👑</div>':''}${t.help?`<div class="bhelp">🤝 ${t.help}</div>`:''}</div>`;}
+function baseHTML(t,top,lv=''){return `<div class="base${t.done?' done':''}${lv?' haslv':''}" id="base-${t.ti}"><div class="plot" id="plot-${t.ti}"></div>${lv}${top?'<div class="crown">👑</div>':''}${t.help?`<div class="bhelp">🤝 ${t.help}</div>`:''}</div>`;}
 /* the name of what this scene builds: treehouse, space shuttle, dino habitat, skyscraper */
 function bw(k){const sc=(typeof S!=='undefined'&&S&&S.scene)||(ST&&ST.s&&ST.s.scene);return (BUILDS[sc]||BUILDS.jungle)[k||'one'];}
 /*HOUSES-BEGIN*/
@@ -2251,11 +2332,21 @@ function houseTick(now){if(!HS.api||!housesOn()){HS.raf=0;return;}HS.raf=request
   if(HS.still&&!HS.api.busy()&&!(HS.once>0)){return;}HS.once=(HS.once||0)-1;
   const gap=now-HS.last;HS.last=now;try{HS.api.frame(now);}catch(e){housesOff(e);return;}
   if(!HS.still&&gap<1500){HS.slow=gap>110?HS.slow+1:Math.max(0,HS.slow-1);if(HS.slow>25){HS.still=true;HS.api.setStill(true);HS.once=2;}}}
-function rulesHTML(){if(buildOn())return `<div class="kind">How to win</div><div class="rules"><div class="rgoal">Build your team's ${bw()} together.<br>Finished? Help the other teams!</div>
+function rulesHTML(){const f=S.battle&&S.battle.fin;if(f)return finRulesHTML(f.st==='final');if(buildOn())return `<div class="kind">How to win</div><div class="rules"><div class="rgoal">Build your team's ${bw()} together.<br>Finished? Help the other teams!</div>
   <ol class="rsteps"><li><span>1</span>Answer the question.</li><li><span>2</span>Right answer? Choose ONE:</li></ol>
   <div class="racts two"><div><b>🧱 Build</b><small>Your ${bw()} gets a block</small></div><div><b>🎁 Give</b><small>Another team gets a block</small></div></div>
   <div class="rtier">⭐ Great = ×2 &nbsp; 🌟 Amazing = ×3</div><div class="rbonus">Everyone on your team is right? <b>TEAM BONUS +${TEAM_BONUS} 🧱</b></div></div>
   <div class="acts"><button class="btn primary" data-act="rules-close">Let's build! 🧱</button></div>`;return oldRulesHTML();}
+function finRulesHTML(final){return `<div class="kind">${final?'🏆 The Final':'How to win'}</div><div class="rules"><div class="rgoal">${final?`Finish your ${bw()} before the other team!`:`Build your team's ${bw()} up to Level 3.<br>Then play the Final!`}</div>
+  <ol class="rsteps"><li><span>1</span>Answer the question.</li><li><span>2</span>Right answer? Choose ONE:</li></ol>
+  <div class="racts two"><div><b>🧱 Build</b><small>Your ${bw()} gets a block</small></div>${final?'<div><b>💥 Knock</b><small>The other team loses 1 block</small></div>':'<div><b>🎁 Give</b><small>Another team gets a block</small></div>'}</div>
+  <div class="rtier">⭐ Great = Build ×2 &nbsp; 🌟 Amazing = Build ×3</div><div class="rbonus">${final?'🔒 Level 2 and Level 3 are safe. Nobody can knock them.':`No knocking yet! Everyone on your team is right? <b>TEAM BONUS +${TEAM_BONUS} 🧱</b>`}</div></div>
+  <div class="acts"><button class="btn primary" data-act="rules-close">${final?"Let's go! 🏆":"Let's build! 🧱"}</button></div>`;}
+/* the board announces who plays against whom; goes away with the button or with the next question */
+function matchHTML(f){const t=i=>`<span class="mt" style="--tc:${teamColor(i)}">${esc(teamName(i))}</span>`;
+  return `<div class="kind">🏆 The Final</div><div class="mcards">${f.m.map(m=>`<div class="mcard ${m.k}"><b>${M_NAME[m.k].join(' ')}</b>${m.t.length===3?`<div class="ring">${m.t.map(i=>`<div>${t(i)}<em>💥 can knock</em>${t(f.opp[i])}</div>`).join('')}</div>`:`<div class="mvs">${t(m.t[0])}<i>VS</i>${t(m.t[1])}</div>`}</div>`).join('')||`<div class="mcard all"><b>Finish your ${bw()}!</b></div>`}</div>
+  <div class="racts two"><div><b>🧱 Build</b><small>Finish your ${bw()} first!</small></div><div><b>💥 Knock</b><small>The other team loses 1 block</small></div></div><div class="rbonus">🔒 Level 2 and Level 3 are safe. Nobody can knock them.</div>
+  <div class="acts"><button class="btn primary" data-act="match-close">Let's go! 🏆</button></div>`;}
 function oldRulesHTML(){return `<div class="kind">How to win</div><div class="rules"><div class="rgoal">Keep your team's home safe.<br>The team with the most ❤️ at the end wins!</div>
   <ol class="rsteps"><li><span>1</span>Answer the question.</li><li><span>2</span>Right answer? Choose ONE:</li></ol>
   <div class="racts"><div><b>⚔️ Attack</b><small>Another team loses ❤️</small></div><div><b>🛡️ Shield</b><small>Block the next attack</small></div><div><b>❤️ Repair</b><small>Your home gets ❤️</small></div></div>
@@ -2265,8 +2356,9 @@ function renderOverlay(){
   const o=$('#ovl');
   if(rushOverlay(o))return;
   if(S.phase==='battle'&&H.rules){o.innerHTML=rulesHTML();o.hidden=false;return;}
+  if(S.phase==='battle'&&S.battle&&S.battle.fin&&S.battle.fin.show){o.innerHTML=matchHTML(S.battle.fin);o.hidden=false;return;}
   if(S.phase==='end'&&S.results){const r=S.results,m=['🥇','🥈','🥉','🏅'];
-    o.innerHTML=`<div class="kind">Battle Results</div>${r.mission?'<div class="mission">🎉 MISSION COMPLETE! 🎉</div>':''}<div class="podium">${r.teams.map((t,i)=>`<div class="pr${i===0?' first':''}" style="--tc:${t.color}"><span class="m">${m[i]||''}</span><span>${esc(t.name)}</span><small style="color:var(--muted)">⭐ ${t.pts} answer star${t.pts===1?'':'s'}</small><b>${r.build?`${t.done?'🚩 ':''}🧱 ${t.n}/${t.goal}`:`❤️ ${t.pct}%`}</b></div>`).join('')}</div>${r.build?`<div class="winline">🥇 ${esc(buildWin(r))||'Great teamwork, everyone!'}</div>${bestHelpers(r)?`<div class="mvp help">🤝 Best helpers: <b>${esc(bestHelpers(r).names)}</b> · ${bestHelpers(r).n}</div>`:''}`:r.teams[0]?`<div class="winline">${esc(r.teams[0].name)} wins with ❤️ ${r.teams[0].pct}% left!</div>`:''}${r.mvp&&r.mvp.pts>0?`<div class="mvp">⭐ Top answerer: ${r.mvp.e} <b>${esc(r.mvp.name)}</b> (${esc(r.mvp.team)}) · ⭐ ${r.mvp.pts}</div>`:''}${r.pairs&&r.pairs.length?`<div class="pairs">${r.pairs.map(x=>`<span style="--tc:${x.color}">${x.e} ${(x.names||[x.a,x.b]).map((n,i)=>`<b>${esc(n)}</b> ${(x.ok||[])[i]||0} ✓`).join(' · ')}</span>`).join('')}</div>`:''}<div class="acts"><button class="btn primary" data-act="ovl-hide">Show the battlefield</button><button class="btn" data-act="sum-open">📊 Lesson summary</button><button class="btn" data-act="end-game">🏁 End game</button>${CR.inRunner?'':'<button class="btn" data-act="new-game">🆕 New class</button>'}</div>`;
+    o.innerHTML=`<div class="kind">Battle Results</div>${r.mission?'<div class="mission">🎉 MISSION COMPLETE! 🎉</div>':''}${r.fin?`<div class="mres">${r.fin.map(x=>`<div class="mcard ${x.k}"><b>${M_NAME[x.k].join(' ')}</b><span>${x.w.length===1?`${esc(x.w[0])} ${x.d?'finished first!':'wins!'}`:'It is a tie!'}</span></div>`).join('')}</div>`:''}<div class="podium${r.fin?' flat':''}${r.fin&&r.fin.length>1?' two':''}">${r.teams.map((t,i)=>`<div class="pr${i===0&&!r.fin?' first':''}" style="--tc:${t.color}"><span class="m">${r.fin?(t.win?'🏆':'🧱'):m[i]||''}</span><span>${esc(t.name)}</span><small style="color:var(--muted)">⭐ ${t.pts} answer star${t.pts===1?'':'s'}</small><b>${r.build?`${t.done?'🚩 ':''}🧱 ${t.n}/${t.goal}`:`❤️ ${t.pct}%`}</b></div>`).join('')}</div>${r.build?`${r.fin?'':`<div class="winline">🥇 ${esc(buildWin(r))||'Great teamwork, everyone!'}</div>`}${bestHelpers(r)?`<div class="mvp help">🤝 Best helpers: <b>${esc(bestHelpers(r).names)}</b> · ${bestHelpers(r).n}</div>`:''}`:r.teams[0]?`<div class="winline">${esc(r.teams[0].name)} wins with ❤️ ${r.teams[0].pct}% left!</div>`:''}${r.mvp&&r.mvp.pts>0?`<div class="mvp">⭐ Top answerer: ${r.mvp.e} <b>${esc(r.mvp.name)}</b> (${esc(r.mvp.team)}) · ⭐ ${r.mvp.pts}</div>`:''}${r.pairs&&r.pairs.length?`<div class="pairs">${r.pairs.map(x=>`<span style="--tc:${x.color}">${x.e} ${(x.names||[x.a,x.b]).map((n,i)=>`<b>${esc(n)}</b> ${(x.ok||[])[i]||0} ✓`).join(' · ')}</span>`).join('')}</div>`:''}<div class="acts"><button class="btn primary" data-act="ovl-hide">${r.build?'Show the buildings':'Show the battlefield'}</button><button class="btn" data-act="sum-open">📊 Lesson summary</button><button class="btn" data-act="end-game">🏁 End game</button>${CR.inRunner?'':'<button class="btn" data-act="new-game">🆕 New class</button>'}</div>`;
     o.hidden=!!H.hideResults;return;}
   if(S.phase==='battle'&&S.battle&&S.battle.vote){const v=S.battle.vote,c=voteCounts(),tot=Math.max(1,c.reduce((a,x)=>a+x,0)),n=Object.keys(v.votes).length;
     o.innerHTML=`<div class="kind">🗳️ Vote for the best sentence</div><div class="vote-items">${v.items.map((it,i)=>{const pp=P(it.pid);return `<div class="vi${v.revealed&&v.winner===i?' win':''}${!v.revealed&&H.voter?' pick':''}" ${!v.revealed?`data-act="vote-cast" data-i="${i}"`:''}>${v.revealed?`<i class="fill" style="width:${Math.round(c[i]/tot*100)}%"></i>`:''}<span class="L">${'ABCD'[i]}</span><span class="tx">${esc(it.text)}${v.revealed&&v.winner===i&&pp?`<small> — ${charById(pp.char).e} ${esc(pp.name)}</small>`:''}</span>${v.revealed?`<b class="cnt">${c[i]}</b>`:''}</div>`;}).join('')}</div>${v.revealed?'':`<div class="voters">${Object.values(S.players).filter(p=>!p.pre).map(p=>`<button class="vb${H.voter===p.pid?' cur':''}${v.votes[p.pid]!=null?' done':''}" data-act="vote-as" data-pid="${p.pid}" style="--tc:${teamColor(p.team)}">${charById(p.char).e} ${esc(p.name)}${v.votes[p.pid]!=null?' ✓':''}</button>`).join('')}</div>`}<div class="hint">🗳️ ${n} vote${n===1?'':'s'} so far · Students vote on their tablets${v.revealed?'':H.voter?` · <b>Now tap the sentence ${esc(P(H.voter)?.name||'')} chooses</b>`:' · or tap a name, then a sentence, to vote for them'}</div><div class="acts">${v.revealed?'':'<button class="btn primary" data-act="vote-reveal">🏅 Show results</button>'}<button class="btn" data-act="vote-close">Close</button></div>`;o.hidden=false;return;}
@@ -2286,10 +2378,11 @@ function renderConsole(){
       <div class="row"><button class="btn primary big" data-act="next-round" ${H.busy||b.step==='resolving'?'disabled':''}>❓ ${b.round?'Next':'First'} Question</button>${bm?'':`<button class="btn big def" data-act="defense" ${b.step!=='question'||H.busy?'disabled':''} title="Attacked teams answer to block">🛡️ Defense</button>`}<button class="btn war big" data-act="resolve" ${!live||H.busy?'disabled':''}>${bm?'🧱':'⚔️'} Resolve (${nAct}/${nOk})</button></div>
       <div class="row"><input id="cq" placeholder="Or ask your own question…" maxlength="160"><button class="btn" data-act="ask-s" title="Speaking question">🎤</button><button class="btn" data-act="ask-t" title="Typing question">⌨️</button><button class="btn" data-act="ask-z" title="Buzzer question">🔔</button></div>
       ${bm&&talkLeft(b)?'<div class="row"><button class="btn" data-act="talk-skip">⏩ End Team Talk now</button><small>The tablets are locked while the teams talk.</small></div>':''}
-      <div class="row">${bm?'':`<button class="btn boss-b" data-act="boss" ${bossOn()||H.busy?'disabled':''}>${bossOn()?`👹 ${esc(b.boss.name)} ❤️ ${b.boss.hp}/${b.boss.max}`:'👹 Summon Boss'}</button>`}<button class="btn vote-b" data-act="vote-open" ${b.approved.length<2||b.vote?'disabled':''}>🗳️ Vote best sentence</button><button class="btn" data-act="rules" title="Show the rules on the big screen">📜 Rules</button></div>
+      <div class="row">${bm?'':`<button class="btn boss-b" data-act="boss" ${bossOn()||H.busy?'disabled':''}>${bossOn()?`👹 ${esc(b.boss.name)} ❤️ ${b.boss.hp}/${b.boss.max}`:'👹 Summon Boss'}</button>`}<button class="btn vote-b" data-act="vote-open" ${b.approved.length<2||b.vote?'disabled':''}>🗳️ Vote best sentence</button><button class="btn" data-act="rules" title="Show the rules on the big screen">📜 Rules</button>${b.fin&&b.fin.st==='pre'?`<button class="btn vote-b" data-act="start-final" ${finReady()?'':'disabled'} title="Between two questions">🏆 Start the Final</button>`:''}</div>
+      ${b.fin?`<small>${b.fin.st==='pre'?`🧱 Preliminary: Build or Give, up to Level 3, no knocking. The Final starts by itself when the clock shows ${fmtTime(b.endsAt-b.fin.half)}, or when every team is at Level 3.`:`🏆 The Final: Build or Knock. A team can lose ${Object.keys(b.fin.opp).some(t=>knockMax(+t)===2)?'1 block per question (2 blocks with 6 or more students)':'1 block per question'}. Reached levels are locked.`}</small>`:''}
       ${q&&q.model?`<div class="row"><button class="btn" data-act="model">${H.showModel?'Hide':'Show'} model answer</button><small>${esc(q.model)}</small></div>`:''}
       ${/^JH/.test((S.bankSel&&S.bankSel.level)||'')?'':typeModeRow()}${bm?talkRow():''}
-      <small>${bm?`Ask → teams talk → grade ✓ Good / ⭐ Great (×2) / 🌟 Amazing (×3) → students choose 🧱 Build / 🎁 Give → 🧱 Resolve. Everyone on a team right = TEAM BONUS +${TEAM_BONUS} 🧱 (students whose tablet is offline do not count). The battle ends by itself when every building is finished.`:`Ask → grade ✓ Good / ⭐ Great (×2) / 🌟 Amazing (×3) → students choose ⚔️ Attack / 🛡️ Shield / ❤️ Repair → (optional 🛡️ Defense: a correct answer gets a shield) → ⚔️ Resolve. The team with the most ❤️ at the end wins.`}</small>
+      <small>${b.fin?`Ask → teams talk → grade ✓ Good / ⭐ Great (Build ×2) / 🌟 Amazing (Build ×3) → students choose ${b.fin.st==='pre'?'🧱 Build / 🎁 Give':'🧱 Build / 💥 Knock (always 1 block)'} → 🧱 Resolve (knocks first, then builds). Everyone on a team right = TEAM BONUS +${TEAM_BONUS} 🧱. The battle ends by itself when every building is finished.`:bm?`Ask → teams talk → grade ✓ Good / ⭐ Great (×2) / 🌟 Amazing (×3) → students choose 🧱 Build / 🎁 Give → 🧱 Resolve. Everyone on a team right = TEAM BONUS +${TEAM_BONUS} 🧱 (students whose tablet is offline do not count). The battle ends by itself when every building is finished.`:`Ask → grade ✓ Good / ⭐ Great (×2) / 🌟 Amazing (×3) → students choose ⚔️ Attack / 🛡️ Shield / ❤️ Repair → (optional 🛡️ Defense: a correct answer gets a shield) → ⚔️ Resolve. The team with the most ❤️ at the end wins.`}</small>
     </div>`;
     const tierBtns=(pid,cur)=>`<div class="row">${[1,2,3].map(t=>`<button class="btn tier t${t}${cur===t?' on':''}" data-act="tier" data-t="${t}" data-pid="${pid}">${['','✓ Good','⭐ Great','🌟 Amazing'][t]}</button>`).join('')}${cur!==false?`<button class="btn bad" data-act="no" data-pid="${pid}">✗ Fix it</button>`:''}</div>`;
     if(q&&TYPED.has(q.type)&&live){
@@ -2313,7 +2406,7 @@ function renderConsole(){
   const teamsHTML=`<h2>Teams</h2><div class="teams">${ts.map(t=>`<div class="tcard" style="--tc:${t.color}"><div class="tn">${esc(t.name)}</div><div class="ts">${bm?(ph==='gather'?`<b>${t.coins}</b> 🪙 · 🧱 ${t.blk}`:`<b>🧱 ${t.n||0}/${t.goal||0}</b> · 🤝 ${t.help||0}`):ph==='gather'?`<b>${t.coins}</b> 🪙 · ❤️ ${t.hp}/${t.max}`:`<b>❤️ ${Math.round(t.pct*100)}%</b> · ${t.hp}/${t.max}`} · 👤 ${t.count}</div>${ph==='gather'?`<div class="ta"><button class="btn" data-act="team-coin" data-team="${t.ti}">+1 🪙 all</button></div>`:''}</div>`).join('')}</div>`;
   const rows=ps.length?ps.map(p=>{const ch=charById(p.char),c=CLASSES[ch.c],h=habOf(p);
     const isOk=b&&b.ok[p.pid],act=b&&b.acts[p.pid],live=b&&['question','defense'].includes(b.step);
-    const stt=ph==='battle'&&live?(act?`<span class="stt" style="color:#c92a2a">⚡ ${act.kind==='attack'?(act.target==='boss'?'Attack Boss':'Attack '+esc(teamName(act.target))):act.kind==='build'?'Build':act.kind==='give'?'Give → '+esc(teamName(act.target)):act.kind==='repair'?'Repair':'Shield'}</span>`:isOk?'<span class="stt" style="color:var(--ok)">✓ choosing…</span>':''):'';
+    const stt=ph==='battle'&&live?(act?`<span class="stt" style="color:#c92a2a">⚡ ${act.kind==='attack'?(act.target==='boss'?'Attack Boss':'Attack '+esc(teamName(act.target))):act.kind==='build'?'Build':act.kind==='give'?'Give → '+esc(teamName(act.target)):act.kind==='knock'?'Knock → '+esc(teamName(act.target)):act.kind==='repair'?'Repair':'Shield'}</span>`:isOk?'<span class="stt" style="color:var(--ok)">✓ choosing…</span>':''):'';
     const canBlk=b&&b.step==='defense'&&b.def&&b.def.teams.includes(p.team);
     const btns=ph==='battle'?`${ui3d()?`<button class="btn mic" data-act="spot" data-pid="${p.pid}" title="Spotlight on the 3D stage">🎤</button>`:''}${[1,2,3].map(t=>`<button class="btn tier t${t}${isOk===t?' on':''}" data-act="tier" data-t="${t}" data-pid="${p.pid}" ${live?'':'disabled'} title="${['','Good','Great: ×2','Amazing: ×3'][t]}">${['','✓','⭐','🌟'][t]}</button>`).join('')}${isOk?`<button class="btn" data-act="no" data-pid="${p.pid}" title="Undo">↺</button>`:''}${canBlk?`<button class="btn blk${b.def.blocks[p.pid]?' on':''}" data-act="block" data-pid="${p.pid}" title="Answered the defense question: +1 shield">🛡️ +1</button>`:''}<button class="btn star" data-act="great" data-pid="${p.pid}" title="+${GREAT_COINS} 🪙">🎁</button>`
       :`${ui3d()?`<button class="btn mic" data-act="spot" data-pid="${p.pid}" title="Spotlight on the 3D stage">🎤</button>`:''}<button class="btn coin" data-act="coin" data-pid="${p.pid}">✓ +${CORRECT_COINS} 🪙</button><button class="btn star" data-act="great" data-pid="${p.pid}">⭐ Great job</button><button class="btn" data-act="coin-minus" data-pid="${p.pid}">−🪙</button>`;
@@ -2323,6 +2416,7 @@ function renderConsole(){
     <div class="acts">${btns}<button class="btn x" data-act="remove" data-pid="${p.pid}">${H.confirm==='rm-'+p.pid?'Remove?':'✕'}</button></div></div>`;}).join('')
     :`<div class="empty">No players yet. Students scan the QR code, type their name, pick a team and a character.<br><br>Code: <b>${esc(S.code)}</b></div>`;
   const legend=bm?(ph==='gather'?`<div class="legend"><b>Learning Time</b><br>Students earn 🪙 coins and spend them on their tablets:<br>🧱 Block (${BLOCK_COST} 🪙, max ${BLOCK_MAX} per student): +1 block for the team's building when the battle starts<br>✓ +${CORRECT_COINS} 🪙 · ⭐ Great job +${GREAT_COINS} 🪙. Press <b>⚔️ Start Battle</b> for the last ${S.battleMin} minutes.</div>`
+    :b&&b.fin?`<div class="legend"><b>Build Battle + Final rules</b><br>${b.per} 🧱 per student. <b>First half:</b> 🧱 Build or 🎁 Give, up to Level 3 (two thirds). <b>The Final:</b> the best two teams play the Champion Match, the other two the Challenger Match (2 teams: one match; 3 teams: each team can knock one other team). Ranking: level, then %, then 🤝 per student, then ⭐. 🧱 Build = 1–3 blocks, 💥 Knock = always 1 block. A team can lose 1 block per question (2 with 6 or more students) and never falls below Level 2 or Level 3 once it is there. The first finished building wins the match; time up = the higher %. A finished team can only Give. All buildings finished = MISSION COMPLETE!</div>`
     :`<div class="legend"><b>Build Battle rules</b><br>Each team builds one building (${b?b.per:goalPer()} 🧱 per student). Correct answer = 1 action: 🧱 Build (+1 for the own building) or 🎁 Give (+1 for the other team with the lowest progress; the giver gets a 🤝 helper star). ⭐ Great = 2 blocks, 🌟 Amazing = 3 blocks. A finished building can only Give. Everyone on a team right (at least 2, not on buzzer questions) = TEAM BONUS +${TEAM_BONUS}. Homes grow at 1/3 and 2/3 of the building. When all buildings are finished the whole class wins: MISSION COMPLETE! ⭐ answer stars (✓ 1, ⭐ 2, 🌟 3) pick the top answerer.</div>`):ph==='gather'?`<div class="legend"><b>Learning Time</b><br>Students earn 🪙 coins and spend them on their tablets:<br>🏠 Bigger home (${UPGRADE_COST[1]} / ${UPGRADE_COST[2]} 🪙): more ❤️ (${HPMAX[1]} → ${HPMAX[2]} → ${HPMAX[3]}) and stronger attacks (⚔️ ${ATK[1]} → ${ATK[2]} → ${ATK[3]})<br>🛡️ Shield (${GEAR_COST} 🪙, max ${SHIELD_MAX}): blocks one attack on the team<br>✓ +${CORRECT_COINS} 🪙 · ⭐ Great job +${GREAT_COINS} 🪙. Press <b>⚔️ Start Battle</b> for the last ${S.battleMin} minutes.</div>`
     :`<div class="legend"><b>Battle rules</b><br>The team with the most ❤️ (%) at the end wins. Correct answer = 1 action: ⚔️ Attack (−${ATK[1]} / −${ATK[2]} / −${ATK[3]} ❤️ by home level), 🛡️ Shield (blocks one attack on the team, max ${SHIELD_MAX} per home) or ❤️ Repair (+${REPAIR} ❤️). ⭐ Great = ×2, 🌟 Amazing = ×3. Attacks hit the team's fullest home; a shield anywhere in the team blocks the whole attack. A home at 0 ❤️ sleeps 💤 until its owner chooses Repair. A team more than 15% behind gets a 📦 supply drop (+1 🛡️ each). ⭐ answer stars (✓ 1, ⭐ 2, 🌟 3) pick the top answerer.</div>`;
   const keep=[...$('#console').querySelectorAll('input[id],textarea[id]')].filter(e=>e.type!=='checkbox'&&e.type!=='radio').map(e=>({id:e.id,v:e.value,f:document.activeElement===e,a:e.selectionStart,z:e.selectionEnd}));
@@ -2368,16 +2462,16 @@ function setupOpen(){return !!(H.setupDraft&&document.querySelector('#modal-root
 /* Cancel in Choose units / End game opened from Setup: back to Setup with the draft */
 function backToSetup(){const m=document.querySelector('#modal-root .modal');if(!m||!H.setupDraft)return false;const lb=m.getAttribute('aria-label');
   if((lb==='Textbook questions'&&H.bankFromSetup)||(lb==='End game'&&H.egFromSetup)){H.bankFromSetup=false;H.egFromSetup=false;H.ncDraft=null;H.confirm=null;renderSetup();applyScene(H.setupDraft.scene);return true;}return false;}
-function openSetup(){H.bankFromSetup=false;H.egFromSetup=false;H.setupDraft={scene:S.scene,teamCount:S.teamCount,teams:S.teams.map(t=>({...t})),qText:S.qText,bText:S.bText,battleMin:S.battleMin,mode:S.mode==='fight'?'fight':'build',tab3d:!!S.tab3d,vox:S.vox!==false};H.confirm=null;renderSetup();}
+function openSetup(){H.bankFromSetup=false;H.egFromSetup=false;H.setupDraft={scene:S.scene,teamCount:S.teamCount,teams:S.teams.map(t=>({...t})),qText:S.qText,bText:S.bText,battleMin:S.battleMin,mode:modeKey(),tab3d:!!S.tab3d,vox:S.vox!==false};H.confirm=null;renderSetup();}
 function renderSetup(){
   const d=H.setupDraft;
   $('#modal-root').innerHTML=`<div class="modal-bg"><div class="modal" role="dialog" aria-label="Game setup">
   <h2>Game Setup</h2>
-  <label>Scene</label><div class="scene-pick">${Object.entries(SCENES).map(([k,s])=>`<button class="${d.scene===k?'sel':''}" data-act="d-scene" data-k="${k}"><span class="e">${s.icon}</span><b>${esc(s.name)}</b><small style="color:var(--muted)">${esc(s.tag)}</small></button>`).join('')}</div>
+  <label>Scene</label><div class="scene-pick">${Object.entries(SCENES).map(([k,s])=>`<button class="${d.scene===k?'sel':''}" data-act="d-scene" data-k="${k}"><span class="e">${s.icon}</span><b>${esc(s.name)}</b><small style="color:var(--muted)">${esc(d.mode==='fight'?s.tag:s.btag)}</small></button>`).join('')}</div>
   <label>Number of teams</label><div class="seg">${[2,3,4].map(n=>`<button class="${d.teamCount===n?'sel':''}" data-act="d-teams" data-n="${n}">${n} teams</button>`).join('')}</div>
   <div class="tname-grid">${d.teams.slice(0,d.teamCount).map((t,i)=>`<label>Team ${i+1}<input id="tn${i}" value="${esc(t.name)}" maxlength="18" style="border-color:${t.color}"></label>`).join('')}</div>
-  <label>Battle game${S.phase==='battle'?' — a change starts with the next battle':''}</label><div class="seg"><button class="${d.mode!=='fight'?'sel':''}" data-act="d-mode" data-k="build">🧱 Build Battle (teams build and help)</button><button class="${d.mode==='fight'?'sel':''}" data-act="d-mode" data-k="fight">⚔️ Classic Battle (attack, shield, boss)</button></div>
-  <label>Battle length</label><div class="seg">${[10,15,20,25,30].map(n=>`<button class="${d.battleMin===n?'sel':''}" data-act="d-min" data-n="${n}">${n} min</button>`).join('')}</div>
+  <label>Battle game${S.phase==='battle'?' — a change starts with the next battle':''}</label><div class="seg"><button class="${d.mode==='build'?'sel':''}" data-act="d-mode" data-k="build">🧱 Build Battle (teams build and help)</button><button class="${d.mode==='final'?'sel':''}" data-act="d-mode" data-k="final">🏆 Build Battle + Final (build first, then team vs team)</button><button class="${d.mode==='fight'?'sel':''}" data-act="d-mode" data-k="fight">⚔️ Classic Battle (attack, shield, boss)</button></div>
+  ${d.mode==='final'&&d.battleMin<FIN_MIN?`<small>The Final needs ${FIN_MIN} minutes or more. With ${d.battleMin} minutes the class plays the normal Build Battle.</small>`:''}<label>Battle length</label><div class="seg">${[10,15,20,25,30].map(n=>`<button class="${d.battleMin===n?'sel':''}" data-act="d-min" data-n="${n}">${n} min</button>`).join('')}</div>
   <label>Student tablets — the home picture at the top of each tablet</label><div class="seg"><button class="${!d.tab3d?'sel':''}" data-act="d-tab3d" data-v="0">🖼️ 2D picture</button><button class="${d.tab3d?'sel':''}" data-act="d-tab3d" data-v="1">🎮 Mini 3D (own home)</button></div>
   <label>Voice answers — on 🎤 speak questions students can record their answer; you play it from the console (nothing is saved)</label><div class="seg"><button class="${d.vox!==false?'sel':''}" data-act="d-vox" data-v="1">🎙️ On</button><button class="${d.vox===false?'sel':''}" data-act="d-vox" data-v="0">Off</button></div>
   <div class="bk-tools"><b>📚 Textbook questions</b><small>${S.bankSel?`Loaded: ${esc(lvName(S.bankSel.level))} Unit${S.bankSel.units.length>1?'s':''} ${S.bankSel.units.join(', ')}`:'Pick Oxford Discover units to fill the two boxes below.'}</small><span class="sp"></span><button class="btn primary" data-act="bank">Choose units</button></div>
@@ -2394,7 +2488,7 @@ function renderSetup(){
 function openEndBattle(){const b=S.battle;if(!b||S.phase!=='battle')return;if(H.busy)return toast('Wait for this round to finish, then press End Battle.');H.confirm=null;
   const left=b.endsAt-Date.now(),nAct=Object.keys(b.acts).length,open=['question','defense'].includes(b.step);
   $('#modal-root').innerHTML=`<div class="modal-bg"><div class="modal" role="dialog" aria-label="End battle"><h2>🏁 End the battle?</h2>
-  <ul style="margin:0;padding-left:1.2em;line-height:1.6"><li>Round ${b.round} · ${left>0?fmtTime(left)+' left on the clock':'time is up'}.</li><li>${b.mode==='build'?'The results screen shows the buildings, the best helpers and the top answerer.':'The results screen shows the winning team and the MVP.'}</li>${open&&nAct?`<li><b>${nAct} action${nAct===1?'':'s'}</b> in this round ${nAct===1?'is':'are'} not resolved yet. Press ${b.mode==='build'?'🧱':'⚔️'} Resolve first if you want ${nAct===1?'it':'them'} to count.</li>`:''}</ul>
+  <ul style="margin:0;padding-left:1.2em;line-height:1.6"><li>Round ${b.round} · ${left>0?fmtTime(left)+' left on the clock':'time is up'}.</li><li>${b.fin&&b.fin.st==='final'?'The results screen shows the winner of each match (the higher % wins if nobody has finished), the best helpers and the top answerer.':b.fin?'<b>The Final has not started yet.</b> The results screen shows the buildings without match winners.':b.mode==='build'?'The results screen shows the buildings, the best helpers and the top answerer.':'The results screen shows the winning team and the MVP.'}</li>${open&&nAct?`<li><b>${nAct} action${nAct===1?'':'s'}</b> in this round ${nAct===1?'is':'are'} not resolved yet. Press ${b.mode==='build'?'🧱':'⚔️'} Resolve first if you want ${nAct===1?'it':'them'} to count.</li>`:''}</ul>
   <div class="mrow"><button class="btn" data-act="m-close">Keep playing</button><button class="btn primary" data-act="eb-go">🏁 Yes, end the battle</button></div></div></div>`;}
 function openEndGame(){H.confirm=null;H.ncDraft=null;const n=Object.keys(S.players).length;
   $('#modal-root').innerHTML=`<div class="modal-bg"><div class="modal" role="dialog" aria-label="End game"><h2>🏁 End the game?</h2>
@@ -2413,7 +2507,7 @@ function openNewClass(){if(CR.inRunner)return;H.ncDraft=null;if($('#qtext')&&H.s
   <ul style="margin:0;padding-left:1.2em;line-height:1.6">${ps.length?`<li>Removes <b>${ps.length}</b> player${ps.length>1?'s':''}: ${names}</li>`:'<li>No players in this class yet.</li>'}<li>New room code and QR code. The old tablets are disconnected.</li><li>Keeps the scene, team names, textbook units and questions.</li></ul>
   ${rep?`<p style="margin:0;color:var(--muted)">The Practice Rush report of this class will be cleared. <button class="btn" data-act="rush-copy" data-i="0">📋 Copy report</button></p>`:''}
   <div class="mrow"><button class="btn" data-act="m-close">Cancel</button><button class="btn primary" data-act="nc-go">🆕 Yes, new class</button></div></div></div>`;}
-function doNewClass(){if(CR.inRunner)return;const o=S,d=H.ncDraft||{scene:o.scene,teamCount:o.teamCount,teams:o.teams,qText:o.qText,bText:o.bText,battleMin:o.battleMin,mode:o.mode,tab3d:o.tab3d,vox:o.vox};H.ncDraft=null;
+function doNewClass(){if(CR.inRunner)return;const o=S,d=H.ncDraft||{scene:o.scene,teamCount:o.teamCount,teams:o.teams,qText:o.qText,bText:o.bText,battleMin:o.battleMin,mode:modeKey(),tab3d:o.tab3d,vox:o.vox};H.ncDraft=null;
   if(H.bp&&H.bp.on){H.bp.on=false;clearTimeout(H.bpTimer);document.body.classList.remove('bp-on');}
   if(H.svConn||document.body.classList.contains('sv-on'))closeStudentView();
   H.conns.forEach((_,c)=>{try{c.close();}catch(e){}});H.conns.clear();
@@ -2639,6 +2733,8 @@ function ltOverlayHTML(){const l=S.lt,u=ltUnit();if(!l||!u)return '';
   <div class="acts"><button class="btn" data-act="lt-prev" ${l.i<0?'disabled':''}>◀</button><button class="btn primary" data-act="lt-next" ${l.i>=r.qs.length-1?'disabled':''}>${l.i<0?'▶ First question':'Next question ▶'}</button><button class="btn" data-act="lt-text">🙈 Hide text</button></div>`;}
 function addPlayer(name,team,char){name=String(name||'').replace(/\s+/g,' ').trim().slice(0,14);if(!name)return false;const pid=newPlayer(name,char,team,true);log(`${name} joined ${teamName(team)}! ${charById(char).e}`);chime();changed();setTimeout(()=>popHab(pid),100);return true;}
 function openManualAct(pid){const p=P(pid);if(!p)return;
+  if(buildOn()&&S.battle.fin){const o=finOpt(p.team);if(o.b&&o.w)return toast(o.w);const bt=(k,t,l,w)=>`<button data-act="m-act" data-pid="${pid}" data-k="${k}" ${w?'disabled':''} style="background:${t<0?'#868e96':teamColor(t)};color:#fff;border-color:${t<0?'#868e96':teamColor(t)}${w?';opacity:.5':''}">${l}${w?`<br><small style="color:#fff">${esc(w)}</small>`:''}</button>`;
+    $('#modal-root').innerHTML=`<div class="modal-bg"><div class="modal"><h2>${charById(p.char).e} ${esc(p.name)}: choose an action</h2><div class="seg">${bt('build',p.team,`🧱 Build for ${esc(teamName(p.team))}`,o.b)}${bt(o.k,o.t,o.k==='knock'?`💥 Knock 1 block off ${esc(o.t<0?'…':teamName(o.t))}`:`🎁 Give to ${esc(o.t<0?'…':teamName(o.t))}`,o.w)}</div><div class="mrow"><button class="btn" data-act="m-close">Cancel</button></div></div></div>`;return;}
   if(buildOn()){const b=S.battle,x=b.base[p.team],g=giveTarget(p.team);if((!x||x.done)&&g<0)return;
     $('#modal-root').innerHTML=`<div class="modal-bg"><div class="modal"><h2>${charById(p.char).e} ${esc(p.name)}: choose an action</h2><div class="seg">${x&&!x.done?`<button data-act="m-act" data-pid="${pid}" data-k="build" style="background:${teamColor(p.team)};color:#fff;border-color:${teamColor(p.team)}">🧱 Build for ${esc(teamName(p.team))}</button>`:''}${g>=0?`<button data-act="m-act" data-pid="${pid}" data-k="give" style="background:${teamColor(g)};color:#fff;border-color:${teamColor(g)}">🎁 Give to ${esc(teamName(g))}</button>`:''}</div><div class="mrow"><button class="btn" data-act="m-close">Cancel</button></div></div></div>`;return;}
   $('#modal-root').innerHTML=`<div class="modal-bg"><div class="modal"><h2>${charById(p.char).e} ${esc(p.name)}: choose an action</h2><div class="seg">${bossOn()?`<button data-act="m-act" data-pid="${pid}" data-k="attack" data-t="boss" style="background:#5f3dc4;color:#fff;border-color:#5f3dc4">⚔️ Attack the ${esc(S.battle.boss.name)}</button>`:''}${S.teams.slice(0,S.teamCount).map((t,i)=>i===p.team||bossOn()||!Object.values(S.players).some(q=>q.team===i)?'':`<button data-act="m-act" data-pid="${pid}" data-k="attack" data-t="${i}" style="background:${t.color};color:#fff;border-color:${t.color}">⚔️ Attack ${esc(t.name)}</button>`).join('')}<button data-act="m-act" data-pid="${pid}" data-k="shield">🛡️ Shield</button><button data-act="m-act" data-pid="${pid}" data-k="repair">❤️ Repair</button></div><div class="mrow"><button class="btn" data-act="m-close">Cancel</button></div></div></div>`;}
@@ -2699,6 +2795,8 @@ function onHostClick(e){
     case 'approve-good':approveAllGood();break;
     case 'rules':H.rules=true;renderOverlay();break;
     case 'rules-close':H.rules=false;renderOverlay();break;
+    case 'match-close':if(S.battle&&S.battle.fin)S.battle.fin.show=false;changed();break;
+    case 'start-final':startFinal();break;
     case 'm-act':onAct(pid,b.dataset.k,b.dataset.t);$('#modal-root').innerHTML='';break;
     case 'fx':{if(FX.on&&!FX.lite){FX.lite=true;store('habitat-fx','lite');}else if(FX.on&&FX.lite){FX.on=false;FX.lite=false;store('habitat-fx',false);}else{FX.on=true;FX.lite=false;store('habitat-fx',true);}
       FX.parts=[];FX.amb=[];FX.projs.forEach(p=>p.res());FX.projs=[];document.body.classList.toggle('nofx',!fxOn());document.body.classList.toggle('lite',FX.lite);renderHeader();break;}
@@ -2740,7 +2838,7 @@ function onHostClick(e){
     case 'd-min':readSetupInputs();H.setupDraft.battleMin=+b.dataset.n;renderSetup();break;
     case 'd-mode':readSetupInputs();H.setupDraft.mode=b.dataset.k;renderSetup();break;
     case 'd-tab3d':readSetupInputs();H.setupDraft.tab3d=b.dataset.v==='1';renderSetup();break;
-    case 'd-save':{readSetupInputs();const d=H.setupDraft;if(d.qText!==S.qText)S.qOrder=[];if(d.bText!==S.bText)S.bOrder=[];S.scene=d.scene;S.teamCount=d.teamCount;S.teams=d.teams;S.qText=d.qText;S.bText=d.bText;S.battleMin=d.battleMin;S.mode=d.mode==='fight'?'fight':'build';S.tab3d=!!d.tab3d;S.vox=d.vox!==false;
+    case 'd-save':{readSetupInputs();const d=H.setupDraft;if(d.qText!==S.qText)S.qOrder=[];if(d.bText!==S.bText)S.bOrder=[];S.scene=d.scene;S.teamCount=d.teamCount;S.teams=d.teams;S.qText=d.qText;S.bText=d.bText;S.battleMin=d.battleMin;S.mode=d.mode==='fight'?'fight':'build';S.final=d.mode==='final';S.tab3d=!!d.tab3d;S.vox=d.vox!==false;
       rebalanceTeams();log(`Welcome to ${SCENES[S.scene].name}!`);$('#modal-root').innerHTML='';changed();break;}
     case 'reset-game':case 'end-game':{const fromSetup=setupOpen();if(fromSetup)readSetupInputs();openEndGame();H.egFromSetup=fromSetup;if(fromSetup)H.ncDraft=H.setupDraft;break;}
     case 'eg-go':{if(H.busy){doEndGame();break;}const back=H.egFromSetup;H.egFromSetup=false;doEndGame();if(back&&H.setupDraft)renderSetup();break;}
@@ -2960,14 +3058,15 @@ function sMini(s,me){const el=$('#dio3d'),dio=$('#h-dio');if(!el||!dio)return;co
    'own' = my team's building + a small ranking, 'row' = all teams side by side (S.tabView). */
 const minsLeft=()=>{const l=(ST.endAt||0)-Date.now();return l>60000?Math.ceil(l/60000)+' min left':l>0?'Last minute!':"Time is up!";};
 function sTown(s,me,ts){const el=$('#h-town');if(!el)return;const on=!!s.build&&s.phase!=='gather'&&!!s.battle&&!!s.battle.base,root=$('#s-root');root.classList.toggle('has-town',on);{const m=ST.my||{};root.classList.toggle('my-act',on&&!!m.act&&['question','defense'].includes(s.battle.step));}el.hidden=!on;if(!on){if(el.dataset.k){el.dataset.k='';el.innerHTML='';}return;}
-  const b=s.battle,row=s.tabView==='row',got=ts.map((t,i)=>(b.ev||[]).filter(e=>e[1]===i).reduce((a,e)=>a+e[2],0)),leads=leadersOf(ts);
-  const k=(row?'row':'own')+ts.length+'|'+me.team;
-  const cell=(t,i)=>`<div class="tw${i===me.team?' mine':''}" data-ti="${i}" style="--tc:${t.color}"><div class="tw-n"><b></b><i class="em"></i></div>${row||i===me.team?'<div class="tw-p"></div>':''}<div class="tw-c"><div class="bar"><i></i></div><span></span><em></em></div></div>`;
+  const b=s.battle,row=s.tabView==='row',got=ts.map((t,i)=>(b.ev||[]).filter(e=>e[1]===i).reduce((a,e)=>a+e[2],0)),leads=leadersOf(ts,b.fin),F=b.fin||null,fm=matchOf(F,me.team);
+  const k=(row?'row':'own')+ts.length+'|'+me.team+(F?'|f':'');
+  const cell=(t,i)=>`<div class="tw${i===me.team?' mine':''}" data-ti="${i}" style="--tc:${t.color}"><div class="tw-n"><b></b><i class="em"></i>${F?'<u></u>':''}</div>${row||i===me.team?'<div class="tw-p"></div>':''}<div class="tw-c"><div class="bar"><i></i></div><span></span><em></em></div></div>`;
   if(el.dataset.k!==k){el.dataset.k=k;el.className='town '+(row?'row':'own');const c=ts.map((t,i)=>cell(t,i));
     el.innerHTML=`<div class="tw-h"><span id="tw-r"></span><span id="tw-t"></span></div><div class="tw-g" style="--n:${ts.length}">${row?c.join(''):c[me.team]+`<div class="tw-l">${c.filter((x,i)=>i!==me.team).join('')}</div>`}</div>`;}
-  $('#tw-r').textContent=s.phase==='end'?'🏁 The end':b.round?'Round '+b.round:'Get ready!';$('#tw-t').hidden=s.phase==='end';$('#tw-t').textContent='⏱ '+minsLeft();
+  $('#tw-r').textContent=s.phase==='end'?'🏁 The end':fm?M_NAME[fm.k].join(' '):b.round?'Round '+b.round:'Get ready!';$('#tw-t').hidden=s.phase==='end';$('#tw-t').textContent='⏱ '+minsLeft();
   el.querySelectorAll('.tw').forEach(d=>{const i=+d.dataset.ti,t=ts[i];d.querySelector('.tw-n b').textContent=t.name;d.querySelector('.tw-n i').textContent=(t.done?'🚩':'')+(leads.includes(i)?'👑':'');
-    d.querySelector('.bar i').style.width=Math.round(t.pct*100)+'%';d.querySelector('.tw-c span').textContent=`🧱 ${t.n}/${t.goal}`;d.querySelector('.tw-c em').textContent=got[i]?'+'+got[i]:'';});const cr=i=>Object.values(s.players).filter(p=>p.team===i&&(row||p.pid!==me.pid)).map(p=>({id:p.pid,char:p.char,name:p.name,me:p.pid===me.pid}));ST.town={ts:ts.map((t,i)=>({...t,crew:cr(i)})),scene:s.scene};sTownPaint();sWorker(s,me,ts[me.team],row);}
+    d.querySelector('.bar i').style.width=Math.round(t.pct*100)+'%';d.querySelector('.tw-c span').textContent=`🧱 ${t.n}/${t.goal}`;d.querySelector('.tw-c em').textContent=got[i]>0?'+'+got[i]:got[i]<0?'−'+-got[i]:'';if(F){const bs=b.base[i],mine=i===me.team,op=fm&&!mine&&fm.t.includes(i),ring=fm&&fm.t.length>2;d.querySelector('.bar').className='bar marks lk l'+(bs.lv||1);d.classList.toggle('opp',!!op&&(!ring||F.opp[me.team]===i));d.classList.toggle('dim',!!fm&&!mine&&!op);
+      d.querySelector('.tw-n u').textContent=mine||(row&&!op)?(t.done?'Finished!':`Level ${bs.lv||1}${bs.lv>1?' 🔒':''}`):op?(ring?(F.opp[me.team]===i?'💥 You can knock them':'They can knock you'):'VS your team'):'';}});const cr=i=>Object.values(s.players).filter(p=>p.team===i&&(row||p.pid!==me.pid)).map(p=>({id:p.pid,char:p.char,name:p.name,me:p.pid===me.pid}));ST.town={ts:ts.map((t,i)=>({...t,crew:cr(i)})),scene:s.scene};sTownPaint();sWorker(s,me,ts[me.team],row);}
 /* my own character next to my team's building: it moves by CSS (two pictures, hammer up / down), so it is cheap on old tablets */
 function sWorker(s,me,t,row){const box=$('#h-town .tw.mine .tw-p');if(!box)return;let e=box.querySelector('.tw-me');if(row){if(e)e.remove();return;}
   if(!e){e=document.createElement('div');e.className='tw-me';e.innerHTML='<canvas></canvas><canvas></canvas><i>🧱</i><b></b>';box.appendChild(e);}
@@ -2978,8 +3077,10 @@ function sWorker(s,me,t,row){const box=$('#h-town .tw.mine .tw-p');if(!box)retur
 function sTownPaint(){const T=ST.town;if(!T)return;document.querySelectorAll('#h-town .tw').forEach(d=>{const t=T.ts[+d.dataset.ti],pl=d.querySelector('.tw-p');if(!pl||!t)return;const w=pl.clientWidth,h=pl.clientHeight,pk=[t.n,t.goal,t.color,T.scene,w,h,...t.crew.map(c=>c.char+c.name)].join();if(!w||!h||pl.dataset.k===pk)return;pl.dataset.k=pk;
     const q=Math.min(1.5,window.devicePixelRatio||1),c=pl.querySelector('canvas.bld')||pl.insertBefore(Object.assign(document.createElement('canvas'),{className:'bld'}),pl.firstChild);c.width=w*q;c.height=h*q;const x=c.getContext('2d');x.scale(q,q);BUILD2D(x,w,h,{p:t.goal?t.n/t.goal:0,color:t.color,scene:T.scene,crew:t.crew,zoom:.98});});}
 /* what happened to my team this round, with names; stays until the next question */
-function sNews(s,me){const b=s.battle,nm=pid=>esc(s.players[pid]?s.players[pid].name:'A friend'),tn=i=>esc(s.teams[i]?s.teams[i].name:'');
+function sNews(s,me,skip){const b=s.battle,nm=pid=>esc(s.players[pid]?s.players[pid].name:'A friend'),tn=i=>esc(s.teams[i]?s.teams[i].name:'');
   const L=(b.ev||[]).map(([pid,t,n])=>{const from=pid&&s.players[pid]?s.players[pid].team:-1;if(!pid||pid===me.pid)return '';
+    if(n<0&&t===me.team&&skip){skip=0;return '';}/* already the big message */
+    if(n<0)return t===me.team?`💥 <b>${nm(pid)}</b> (${tn(from)}) knocked 1 block off your building!`:from===me.team?`💥 <b>${nm(pid)}</b> knocked 1 block off ${tn(t)}`:'';
     return t===me.team?from===me.team?`🧱 <b>${nm(pid)}</b> built ${nBlocks(n)}`:`🎁 <b>${nm(pid)}</b> (${tn(from)}) gave your team ${nBlocks(n)}!`:from===me.team?`🎁 <b>${nm(pid)}</b> gave ${nBlocks(n)} to ${tn(t)}`:'';}).filter(Boolean);
   return L.length?`<div class="s-news">${L.map(x=>`<span>${x}</span>`).join('')}</div>`:'';}
 function sPlay(s,me){sMini(s,me);
@@ -2989,7 +3090,7 @@ function sPlay(s,me){sMini(s,me);
     {let tt=$('#t-turn');if(!tt){tt=document.createElement('div');tt.id='t-turn';tt.className='turn';tt.hidden=true;const top=$('.s-top');if(top)top.insertAdjacentElement('afterend',tt);}
      if(tt){tt.hidden=!me.pair;if(me.pair){const q=s.phase==='battle'&&s.battle&&s.battle.q,both=q&&['S','P'].includes(q.type)||(s.phase==='gather'&&s.lt&&s.lt.cat==='sw');const who=me.pair[me.turn||0];const k=who+'|'+(both?1:0);if(tt.dataset.k!==k){tt.dataset.k=k;tt.innerHTML=`🎤 <b>${esc(who)}</b>'s turn${both?' · <i>Both say it!</i>':''}`;tt.classList.remove('pop');void tt.offsetWidth;tt.classList.add('pop');}}}}
   const bld=!!s.build,ts=teamStats(s),mt=ts[me.team]||{},inB=bld&&s.phase!=='gather'&&mt.goal!==undefined;
-  const afford=bld?(me.coins>=BLOCK_COST&&(me.blk||0)<BLOCK_MAX&&!mt.done&&s.phase!=='end'?1:0):(me.lv<3&&me.coins>=UPGRADE_COST[me.lv]?1:0)+(me.coins>=GEAR_COST&&(me.armor||0)<SHIELD_MAX?1:0);
+  const afford=bld?(me.coins>=BLOCK_COST&&(me.blk||0)<BLOCK_MAX&&!mt.done&&s.phase!=='end'&&!(inB&&mt.goal&&mt.n>=capOf(mt,s.battle.fin))?1:0):(me.lv<3&&me.coins>=UPGRADE_COST[me.lv]?1:0)+(me.coins>=GEAR_COST&&(me.armor||0)<SHIELD_MAX?1:0);
   const bd=$('#t-badge');bd.hidden=!afford;bd.textContent=afford;$('#t-supply').classList.toggle('has',afford>0);
   $('#t-teams').hidden=!!s.build&&s.phase!=='gather';$('#t-teams').innerHTML=ts.map(t=>`<span style="--tc:${t.color}">${esc(t.name)} <b>${s.phase==='gather'?'🪙 '+t.coins:bld?`🧱 ${t.n||0}/${t.goal||0}`:'❤️ '+Math.round(t.pct*100)+'%'}</b></span>`).join('');
   sTown(s,me,ts);
@@ -3009,7 +3110,8 @@ function sPlay(s,me){sMini(s,me);
   if(ST.shopOpen)sShop(me,c);
   if(pv){
     if(me.coins>pv.coins){sBump('#t-coins');sBurst($('#t-coins'),['🪙','✨'],8);}
-    if(bld){if(inB&&pv.base>=0&&mt.n>pv.base){const own=$('#h-town .tw.mine .tw-p')||$('#h-dio');sFloat(`+${mt.n-pv.base} 🧱`,'#d9480f',own);sBurst(own,['🧱','✨'],6);}}
+    if(bld){if(inB&&pv.base>=0&&mt.n>pv.base){const own=$('#h-town .tw.mine .tw-p')||$('#h-dio');sFloat(`+${mt.n-pv.base} 🧱`,'#d9480f',own);sBurst(own,['🧱','✨'],6);}
+      else if(inB&&mt.n<pv.base&&(s.battle.ev||[]).some(e=>e[1]===me.team&&e[2]<0)){const own=$('#h-town .tw.mine .tw-p')||$('#h-dio');sFloat(`−${pv.base-mt.n} 🧱`,'#e03131',own);sBurst(own,['💥','🧱'],8);sShake($('#h-town .tw.mine'));}}
     else if(me.down&&!pv.down){sShake();sFloat('💤 KO!','#495057');}
     else if((me.down?0:me.hp)<pv.hp){sShake();sFloat(`−${pv.hp-me.hp} ❤️`,'#e03131');}
     else if(me.hp>pv.hp&&!pv.down&&me.lv===pv.lv){sFloat(`+${me.hp-pv.hp} ❤️`,'#2f9e44');sBurst($('#h-dio'),['💚'],6);}
@@ -3027,7 +3129,8 @@ function sDock(s,me,c){
   const bld=!!s.build,mt=bld&&b&&b.base?b.base[me.team]:null,ownDone=!!(mt&&mt.done),allDone=!!(bld&&b&&b.base&&b.base.some(x=>x.goal)&&b.base.every(x=>!x.goal||x.done));
   const talk=bld&&b&&b.step==='question'&&!my.ok&&(ST.talkEnd||0)>Date.now();
   const give=bld&&my.give>=0&&b&&b.base?my.give:-1,room=i=>b.base[i]?b.base[i].goal-b.base[i].n:0;
-  const kb=b?{talk,bm:bld?[ownDone,allDone,my.ok&&!my.act&&mt?room(me.team):0,my.ok&&!my.act&&give>=0?room(give):0]:0,qid:b.qid,step:b.step,def:!!b.def,boss:!!(b.boss&&!b.boss.defeated),vote:b.vote?[b.vote.revealed,b.vote.items.length,b.vote.winner]:0,cn:q&&q.type==='C'&&my.choice>=0?b.choiceN:0}:0;
+  const F=bld&&b&&b.fin||null,opt=F&&my.opt||null;
+  const kb=b?{talk,fs:F?[F.st,F.show,(b.ev||[]).filter(e=>e[1]===me.team&&e[2]<0).length]:0,bm:bld?[ownDone,allDone,my.ok&&!my.act&&mt?room(me.team):0,my.ok&&!my.act&&give>=0?room(give):0]:0,qid:b.qid,step:b.step,def:!!b.def,boss:!!(b.boss&&!b.boss.defeated),vote:b.vote?[b.vote.revealed,b.vote.items.length,b.vote.winner]:0,cn:q&&q.type==='C'&&my.choice>=0?b.choiceN:0}:0;
   const key=JSON.stringify([s.phase,kb,my,me.down,me.armor,me.lv,me.hp,!!s.results,ST.bld&&ST.bld.qid===(b&&b.qid)?ST.bld.order:0,VOX.state,s.vox||'']);
   if(key===ST.qKey)return;ST.qKey=key;
   const pop=$('#s-pop'),dock=$('#s-dock');let ph='',pc='',d='';
@@ -3040,18 +3143,24 @@ function sDock(s,me,c){
     const fix=my.sub&&my.sub.ok===false;if(fix&&!ST.draft)ST.draft=my.sub.text;
     return todo(BT,1)+`${fix?'<div class="dock-h" style="color:#e8590c">✏️ Try again! Fix your sentence.</div>':''}<div class="answer"><textarea id="ans" maxlength="200" rows="2" placeholder="Write a sentence. ✍️  Then tap Send." autocapitalize="sentences"></textarea><button class="btn primary send" data-sact="send">Send ➤</button></div><div class="meter" id="meter"></div>`;};
   if(s.phase==='gather'){const cs=me.coins>=GEAR_COST?2:me.coins>0?1:0;d=todo([['👂','Listen'],['🙋','Answer'],['🪙','Get coins'],['🎒','Shop']],cs===2?3:cs===1?2:1)+msg('🌱 Learning Time!','Answer questions to earn 🪙. Tap <b>🎒 Supplies</b> to buy things!');}
-  else if(s.phase==='end'){const r=s.results;const mine=r?r.teams.findIndex(t=>t.name===s.teams[me.team]?.name):-1;
-    if(r&&r.build){const t=r.teams[mine]||{};d=msg(r.mission?'🎉 MISSION COMPLETE!':'🏁 The battle is over!',`${mine===0&&t.n?(t.done?'🥇 Your team finished first! ':'🥇 Your team built the most! '):''}Your ${bw()}: 🧱 ${t.n||0}/${t.goal||0}. You earned ⭐ ${me.pts||0} answer star${me.pts===1?'':'s'}${me.help?` and 🤝 ${me.help} helper star${me.help===1?'':'s'}`:''}.`);if(r.mission||mine===0)setTimeout(()=>sBurst(dock,['🏆','🎉','⭐'],18),100);}
+  else if(s.phase==='end'){const r=s.results,fr=r&&r.fin,tm=s.teams[me.team]?.name,fm=fr&&fr.find(m=>m.t.includes(tm)),fwin=!!(fm&&fm.w.length===1&&fm.w[0]===tm);const mine=r?r.teams.findIndex(t=>t.name===s.teams[me.team]?.name):-1;
+    if(r&&r.build){const t=r.teams[mine]||{};d=msg(r.mission?'🎉 MISSION COMPLETE!':'🏁 The battle is over!',`${fr?(fwin?`🏆 Your team won the ${M_NAME[fm.k][1]}! `:fm&&fm.w.length>1?'🤝 It is a tie! ':'Great building! '):mine===0&&t.n?(t.done?'🥇 Your team finished first! ':'🥇 Your team built the most! '):''}Your ${bw()}: 🧱 ${t.n||0}/${t.goal||0}. You earned ⭐ ${me.pts||0} answer star${me.pts===1?'':'s'}${me.help?` and 🤝 ${me.help} helper star${me.help===1?'':'s'}`:''}.`);if(r.mission||(fr?fwin:mine===0))setTimeout(()=>sBurst(dock,['🏆','🎉','⭐'],18),100);}
     else{d=msg('🏁 The battle is over!',`${mine===0?'🥇 Your team won! Amazing!':mine>0?'Great job! Your team placed #'+(mine+1)+'.':''} You earned ⭐ ${me.pts||0} answer star${me.pts===1?'':'s'}.`);if(mine===0)setTimeout(()=>sBurst(dock,['🏆','🎉','⭐'],18),100);}}
   else if(b&&b.vote){const v=b.vote,mv=my.vote||{mine:-1,voted:-1};
     ph=`<div class="qtag vote">🗳️ Vote for the best sentence!</div><div class="votes">${v.items.map((t,i)=>`<button data-sact="vote" data-i="${i}" class="${mv.voted===i?'sel':''}${v.revealed&&v.winner===i?' win':''}" ${v.revealed||mv.mine===i?'disabled':''}><span class="L">${'ABCD'[i]}</span><span class="tx">${esc(t)}${mv.mine===i?' <small>(yours)</small>':''}</span>${v.revealed?`<b class="vc">${v.counts[i]}</b>`:''}</button>`).join('')}</div>`;pc='vote';
     d=v.revealed?msg(v.winner===mv.mine?'🏅 Your sentence won! +3 🪙':`🏅 The winner is ${'ABCD'[v.winner]}!`,'Great reading, everyone!'):msg(mv.voted>=0?'✅ Thanks for voting!':'👆 Read them all, then tap the best one!',"You can't vote for your own sentence.");
     if(v.revealed&&v.winner===mv.mine)setTimeout(()=>sBurst(pop,['🏅','🎉','⭐'],18),100);}
+  else if(F&&F.show){const m=matchOf(F,me.team),o=m?F.opp[me.team]:-1;d=m?msg(`${M_NAME[m.k][0]} ${m.t.length===2?`${M_NAME[m.k][1]}: you play ${esc(s.teams[o]?.name||'')}!`:`The Final: you can knock ${esc(s.teams[o]?.name||'')}!`}`,`Right answer → choose 🧱 Build or 💥 Knock. Finish your ${bw()} first!`):msg('🏆 The Final!',`Finish your ${bw()}!`);}
+  else if((!b||!q||b.step==='idle')&&F)d=todo(BT,0)+msg(F.st==='final'?'🏆 The Final!':'🧱 Build Battle!',F.st==='final'?`Right answer → choose 🧱 Build or 💥 Knock. Finish your ${bw()} first!`:`Right answer → choose 🧱 Build or 🎁 Give. Build your team's ${bw()} up to Level 3. Then play the Final!`);
   else if(!b||!q||b.step==='idle')d=bld?todo(BT,0)+msg('🧱 Build Battle!',`Right answer → choose 🧱 Build or 🎁 Give. Build your team's ${bw()} together. Finished? Help the other teams!`):todo(BT,0)+msg(boss?'👹 Boss Battle!':'⚔️ Battle time!','Right answer → choose ⚔️ Attack, 🛡️ Shield or ❤️ Repair. The team with the most ❤️ at the end wins!');
   else if(b.step==='defense'&&my.defender&&!(my.ok&&!my.act)){ph=`<div class="qtag def">🛡️ DEFENSE! Your team is under attack!</div><div class="qp">${esc(b.def.q)}</div>`;pc='defense';d=my.blocked?msg('🛡️ You get a shield!','It blocks the next attack on your team.'):hand('Answer out loud to get a shield!','Raise your hand now!');}
   else if(b.step==='resolving'||b.step==='done'){const r=my.res,tn=i=>esc(s.teams[i]?.name||'');let rm='';
     const bon=my.bonus?`🎉 TEAM BONUS! Everyone was right: +${TEAM_BONUS} 🧱`:'';
-    if(r&&bld)rm=r.k==='build'?msg(`🧱 You built ${nBlocks(r.n)} for ${tn(r.t)}!`,bon||`Look at your ${bw()} on the big screen!`):r.k==='give'?msg(`🎁 You gave ${nBlocks(r.n)} to ${tn(r.t)}! 🤝 +1`,bon||'Thank you for helping!'):msg(`🎉 All the ${bw("all")} are finished!`,'Amazing teamwork!');
+    const hit=F&&(b.ev||[]).find(e=>e[1]===me.team&&e[2]<0),safe=F&&mt?(mt.lv>1?`🔒 Level ${mt.lv} is safe. `:''):'';
+    if(r&&r.k==='knock')rm=msg(`💥 You knocked 1 block off ${tn(r.t)}!`,bon||'Look at their building on the big screen!');
+    else if(r&&F&&r.k==='full')rm=msg('🔒 Every team is at Level 3!','Get ready for the Final!');
+    else if(r&&bld)rm=r.k==='build'?msg(`🧱 You built ${nBlocks(r.n)} for ${tn(r.t)}!`,bon||`Look at your ${bw()} on the big screen!`):r.k==='give'?msg(`🎁 You gave ${nBlocks(r.n)} to ${tn(r.t)}! 🤝 +1`,bon||'Thank you for helping!'):msg(`🎉 All the ${bw("all")} are finished!`,'Amazing teamwork!');
+    else if(hit)rm=msg(`💥 ${esc(s.players[hit[0]]?.name||'The other team')} knocked 1 block off your building!`,bon||`${safe}Answer the next question and build it back!`);
     else if(bon)rm=msg(bon,`Look at your ${bw()} on the big screen!`);
     else if(r)rm=r.k==='hit'?msg(`⚔️ You hit ${tn(r.t)}! −${r.n} ❤️`,r.ko?'💤 KO! A home in that team is asleep now.':'Look at their ❤️ bar on the big screen!')
       :r.k==='blocked'?msg(`🛡️ ${tn(r.t)} blocked your attack!`,'Their shield is gone now.')
@@ -3059,9 +3168,14 @@ function sDock(s,me,c){
       :r.k==='boss'?msg(`⚔️ You hit the ${esc(r.name||'Boss')}! −${r.n}`,'Keep going, everyone!')
       :r.k==='shield'?msg(r.n?`🛡️ +${r.n} shield${r.n>1?'s':''}!`:'🛡️ Your shields are full.',`Your home has ${me.armor||0}/${SHIELD_MAX} 🛡️. A shield blocks one attack on your team.`)
       :r.k==='repair'?msg(r.wake?'❤️ Your home is awake!':`❤️ +${r.n} ❤️!`,`Your home has ${me.down?0:me.hp}/${maxHp(me)} ❤️.`):'';
-    const news=bld?sNews(s,me):'';if(bld&&!rm)rm=msg(b.step==='resolving'?`🧱 The blocks are going up!`:'✅ Round finished!',news?'This happened in your team:':b.step==='resolving'?`Look at the ${bw('all')}!`:'Get ready for the next question.');
+    const news=bld?sNews(s,me,!r&&hit?1:0):'';if(bld&&!rm)rm=msg(b.step==='resolving'?`🧱 The blocks are going up!`:'✅ Round finished!',news?'This happened in your team:':b.step==='resolving'?`Look at the ${bw('all')}!`:'Get ready for the next question.');
     d=todo(BT,4)+(rm||msg('👀 Watch the big screen!',b.step==='resolving'?'The battle round is happening now.':'Wait for the next question.'))+news;}
-  else if(my.act){const a=my.act;d=todo(BT,4)+msg('✅ Ready!',`You chose ${a.kind==='build'?'🧱 Build':a.kind==='give'?'🎁 Give to '+esc(s.teams[a.target]?.name||''):a.kind==='attack'?(a.target==='boss'?'⚔️ Attack the '+esc(boss?boss.name:'Boss'):'⚔️ Attack '+esc(s.teams[a.target]?.name||'')):a.kind==='repair'?(me.down?'❤️ Wake up':'❤️ Repair'):'🛡️ Shield'}. Watch the big screen!`);}
+  else if(my.act){const a=my.act;d=todo(BT,4)+msg('✅ Ready!',`You chose ${a.kind==='build'?'🧱 Build':a.kind==='give'?'🎁 Give to '+esc(s.teams[a.target]?.name||''):a.kind==='knock'?'💥 Knock 1 block off '+esc(s.teams[a.target]?.name||''):a.kind==='attack'?(a.target==='boss'?'⚔️ Attack the '+esc(boss?boss.name:'Boss'):'⚔️ Attack '+esc(s.teams[a.target]?.name||'')):a.kind==='repair'?(me.down?'❤️ Wake up':'❤️ Repair'):'🛡️ Shield'}. Watch the big screen!`);}
+  else if(my.ok&&opt&&!allDone){const m=my.ok,own=s.teams[me.team]||{},tt=s.teams[opt.t]||{},cap=mt?capOf(mt,F)-mt.n:0,o=b.base[opt.t],kn=opt.k==='knock';
+    const head=todo(BT,3)+(m===3?'<div class="tiermsg t3">🌟 AMAZING! Build gives 3 blocks!</div>':m===2?'<div class="tiermsg t2">⭐ GREAT answer! Build gives 2 blocks!</div>':'<div class="dock-h">⚡ Good answer! Choose ONE action</div>');
+    d=opt.b&&opt.w&&!kn?msg('🔒 Every team is at Level 3!','Get ready for the Final!'):`${head}<div class="acts3 bb fin"><button style="--tc:${own.color}" data-sact="act" data-k="build" ${opt.b?'disabled':''}>🧱 Build<small>${opt.b||`+${Math.min(m,cap)} 🧱 for ${esc(own.name)}`}</small></button><button style="--tc:${opt.w?'#868e96':kn?'#7048e8':tt.color}" data-sact="act" data-k="${opt.k}" ${opt.w?'disabled':''}>${kn?'💥 Knock':'🎁 Give'}<small>${opt.w||(kn?`−1 🧱 from ${esc(tt.name)} · ${opt.left} left`:`+${Math.min(m,capOf(o,F)-o.n)} 🧱 for ${esc(tt.name)}`)}</small></button></div>`;
+    if(m===3)setTimeout(()=>sBurst(dock,['🌟','✨','⭐','🎉'],22),60);
+  }
   else if(my.ok&&bld){const m=my.ok,own=s.teams[me.team]||{};
     const head=todo(BT,3)+(m===3?'<div class="tiermsg t3">🌟 AMAZING! Your action is ×3!</div>':m===2?'<div class="tiermsg t2">⭐ GREAT answer! Your action is ×2!</div>':'<div class="dock-h">⚡ Good answer! Choose ONE action</div>');
     d=allDone?msg(`🎉 All the ${bw("all")} are finished!`,'Amazing teamwork! Watch the big screen!'):`${head}<div class="acts3 bb"><button style="--tc:${own.color}" data-sact="act" data-k="build" ${ownDone?'disabled':''}>🧱 Build<small>${ownDone?`Your ${bw()} is finished! 🚩`:`+${Math.min(m,room(me.team))} 🧱 for ${esc(own.name)}`}</small></button><button style="--tc:${give>=0?s.teams[give].color:'#868e96'}" data-sact="act" data-k="give" ${give<0?'disabled':''}>🎁 Give<small>${give<0?'No other team needs a block now':`+${Math.min(m,room(give))} 🧱 for ${esc(s.teams[give].name)}`}</small></button></div>`;
@@ -3127,9 +3241,9 @@ function sMeter(){
 }
 function sRefreshDock(){ST.qKey='';const s=ST.s,me=s&&s.players[ST.me];if(me)sDock(s,me,classOf(me));}
 function sShop(me,c){if(ST.lookOpen)return;
-  if(ST.s&&ST.s.build){const s=ST.s,x=s.battle&&s.battle.base&&s.battle.base[me.team],h=c.hab[me.lv-1],left=BLOCK_MAX-(me.blk||0),fin=!!(x&&x.done);
+  if(ST.s&&ST.s.build){const s=ST.s,x=s.battle&&s.battle.base&&s.battle.base[me.team],h=c.hab[me.lv-1],left=BLOCK_MAX-(me.blk||0),fin=!!(x&&x.done),top=!!(x&&!fin&&x.goal&&x.n>=capOf(x,s.battle.fin));
     $('#s-sheet').innerHTML=`<div class="sh-h"><span class="bag">🎒</span><b>Supplies</b><span class="sp"></span><span class="coins small"><span class="em">🪙</span><b>${me.coins}</b></span><button class="btn" data-sact="shop-close" aria-label="Close">✕</button></div>
-  <div class="shop"><div class="it big"><span class="e">🧱</span><div class="d"><b>Block</b><small>${fin?`Your team's ${bw()} is finished! 🚩`:`+1 block for your team's ${bw()} &nbsp; 🧱 ${me.blk||0}/${BLOCK_MAX}`}</small></div><button class="btn primary" data-sact="buy" data-item="block" ${me.coins<BLOCK_COST||left<=0||fin||s.phase==='end'?'disabled':''}>${BLOCK_COST} 🪙</button></div>
+  <div class="shop"><div class="it big"><span class="e">🧱</span><div class="d"><b>Block</b><small>${fin?`Your team's ${bw()} is finished! 🚩`:top?'Your team is at Level 3! Buy blocks again in the Final.':`+1 block for your team's ${bw()} &nbsp; 🧱 ${me.blk||0}/${BLOCK_MAX}`}</small></div><button class="btn primary" data-sact="buy" data-item="block" ${me.coins<BLOCK_COST||left<=0||fin||top||s.phase==='end'?'disabled':''}>${BLOCK_COST} 🪙</button></div>
   <div class="it"><span class="e">${h[1]}</span><div class="d"><b>${esc(h[0])}</b><small>Your home grows when your team's ${bw()} grows!</small></div></div></div>
   <p class="hint">Answer questions to earn more 🪙!</p>`;return;}
   const nextH=me.lv<3?c.hab[me.lv]:null,up=UPGRADE_COST[me.lv],h=c.hab[me.lv-1];
@@ -3144,7 +3258,7 @@ function sLook(){const sh=$('#s-sheet');sh.innerHTML=`<div class="sh-h"><span cl
   <div class="look"><canvas id="l-look" width="248" height="248"></canvas><div class="look-opts">${lookOptsHTML(ST.av,'data-sact="av"')}</div></div></div>`;const c=$('#l-look');drawAvatar(c.getContext('2d'),ST.av,c.width);}
 function sOpenLook(open){if(open){ST.avBak=JSON.parse(JSON.stringify(ST.av));ST.shopOpen=false;}ST.lookOpen=open;$('#s-sheet').hidden=!open;$('#s-sheet-bg').hidden=!open;if(open)sLook();}
 function sOpenShop(open){if(open)ST.lookOpen=false;ST.shopOpen=open;$('#s-sheet').hidden=!open;$('#s-sheet-bg').hidden=!open;const me=ST.s&&ST.s.players[ST.me];if(open&&me)sShop(me,classOf(me));}
-function sShake(){const d=$('#h-dio');if(!d||RM||!d.animate)return;d.animate([{transform:'none'},{transform:'translateX(-6%) rotate(-5deg)'},{transform:'translateX(6%) rotate(5deg)'},{transform:'translateX(-4%) rotate(-3deg)'},{transform:'none'}],{duration:500});const f=document.createElement('div');f.className='hitflash';d.appendChild(f);f.animate([{opacity:0},{opacity:.7},{opacity:0}],{duration:450}).finished.then(()=>f.remove());}
+function sShake(at){const d=at||$('#h-dio');if(!d||RM||!d.animate)return;d.animate((at?[0,-2,2,-1.5,1,0]:[0,-6,6,-4,0]).map(v=>({transform:v?`translateX(${v}%) rotate(${v*(at?.5:.8)}deg)`:'none'})),{duration:500});if(at)return;const f=document.createElement('div');f.className='hitflash';d.appendChild(f);f.animate([{opacity:0},{opacity:.7},{opacity:0}],{duration:450}).finished.then(()=>f.remove());}
 function sFloat(txt,col,at){const d=at||$('#h-dio');if(!d||RM||!d.animate)return;const e=document.createElement('div');e.className='sfloat';e.textContent=txt;e.style.color=col;d.appendChild(e);e.animate([{transform:'translate(-50%,0) scale(.6)',opacity:0},{transform:'translate(-50%,-30px) scale(1.15)',opacity:1,offset:.25},{transform:'translate(-50%,-80px) scale(1)',opacity:0}],{duration:1600,easing:'ease-out'}).finished.then(()=>e.remove());}
 function sGear(emoji,label,toSel){
   const to=$(toSel),from=$('#h-dio');if(!to||!from)return;if(RM||!document.body.animate){sBump(toSel);return;}

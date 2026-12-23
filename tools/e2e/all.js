@@ -1,5 +1,5 @@
 /* Everything to run before a change goes live, in one command:  node tools/e2e/all.js
-   (syntax of the three inline scripts, bank check, 3D smoke test, regression checks, Build Battle checks, one bot-played lesson per battle game, runner testbench)
+   (syntax of the three inline scripts, bank check, 3D smoke test, regression checks, Build Battle checks, Build Battle + Final checks, one bot-played lesson per battle game, runner testbench with and without the Final)
    Prints one PASS/FAIL line per step; exit code 1 if any step fails. QUICK=1 skips the lessons and the runner testbench. */
 const {spawnSync,spawn}=require('child_process');const fs=require('fs');const path=require('path');const os=require('os');
 const ROOT=path.join(__dirname,'..','..');const steps=[];
@@ -21,8 +21,11 @@ const quick=!!process.env.QUICK;
 await Promise.all([
   runA('regression checks (tools/e2e/tests.js)',['tools/e2e/tests.js'],{show:ts}),
   (async()=>{await runA('Build Battle checks (tools/e2e/build.js)',['tools/e2e/build.js'],{show:ts});
+    await runA('Build Battle + Final checks (tools/e2e/final.js)',['tools/e2e/final.js'],{show:ts});
     if(!quick)await runA('bot-played lesson OD1 U1, Classic Battle (BATTLE=fight tools/e2e/lesson.js)',['tools/e2e/lesson.js','OD1','1','.8','6'],{show:ls,env:{BATTLE:'fight'}});})(),
   quick?null:(async()=>{await runA('classroom-runner testbench (tools/e2e/runner.js)',['tools/e2e/runner.js'],{timeout:180000});
+    await runA('classroom-runner testbench in the Final (FINAL=1 tools/e2e/runner.js)',['tools/e2e/runner.js'],{timeout:180000,env:{FINAL:'1'}});
+    await runA('bot-played lesson OD1 U1, Build Battle + Final (BATTLE=final tools/e2e/lesson.js)',['tools/e2e/lesson.js','OD1','1','.8','9'],{show:ls,env:{BATTLE:'final'}});
     await runA('bot-played lesson OD1 U1, Build Battle (tools/e2e/lesson.js)',['tools/e2e/lesson.js','OD1','1','.8','6'],{show:ls});})()]);
 const bad=steps.filter(s=>!s[1]);console.log(bad.length?`\n${bad.length} step(s) failed — do not push`:'\nAll steps passed');process.exit(bad.length?1:0);
 })();
