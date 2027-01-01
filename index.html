@@ -2578,7 +2578,9 @@ function crLoadUnit(init){try{const lines=S.crLines||[];if(!lines.some(l=>/^##\s
 /* runner: index.html?mode=words|reading|grammar|speak opens that Learning Time activity right away (battle / none = normal console) */
 function crMode(){const m=(new URLSearchParams(location.search).get('mode')||'').toLowerCase();const cat={words:'words',reading:'reading',grammar:'grammar',speak:'sw',sw:'sw','speak-write':'sw'}[m];
   /* the game state is kept for the whole class session, so an activity left open by an earlier card must not take over this card (2026-12-11: a Reading card after a Words card stayed on Words); the same card reopened (board refresh) keeps its progress */
-  const cid=String((CR.init&&CR.init.card&&CR.init.card.id)||'');const same=(S.ltCard||'')===cid;S.ltCard=cid;if(S.lt&&(!same||(cat&&S.lt.cat!==cat)))S.lt=null;
+  const cid=String((CR.init&&CR.init.card&&CR.init.card.id)||'');const same=(S.ltCard||'')===cid;S.ltCard=cid;
+  if(S.phase!=='gather')return;/* a board refreshed during the battle or the results gets cr:init again: the card's activity must not open under the battle (2027-01-01) */
+  if(S.lt&&(!same||(cat&&S.lt.cat!==cat)))S.lt=null;
   if(!cat||S.lt)return;const u=ltUnit();if(!u||!ltHas(u,cat))return;try{ltStart(cat);}catch(e){}}
 /* runner groups: cr:init may carry groups (init.groups / init.teams = [{id,name,students:[ids]}]) or a group on each student (group / groupId / groupName / team / teamName); each group becomes one game team (max 4; more groups share teams) */
 function crGroups(init,studs){const key=v=>v==null||v===''?null:String(typeof v==='object'?(v.id??v.name??''):v);const of={},groups=[],idx={};
