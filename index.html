@@ -2561,7 +2561,8 @@ function crHostSetup(){const init=CR.init;const sess=init.session||{};
     if(qs.some(l=>/^##\s/.test(String(l).trim()))&&(!B.length||!L.length)){try{const us=parseBankText(qs.join('\n'));/* phonics / exam units carry no # battle or # learn: build them like 📚 Textbook does */
       if(!B.length)us.forEach(u=>(u.battle.length?u.battle:(u.choice||[]).length||(u.cloze||[]).length?examBattle(u):phonBattle(u)).forEach(x=>B.push(x)));
       if(!L.length)us.forEach(u=>(u.learn.length?u.learn:(u.choice||[]).length||(u.cloze||[]).length?[]:phonLearn(u)).forEach(x=>L.push(x)));}catch(e){}}if(!L.length&&B.length){B.forEach(l=>{const q=parseQ(l);if(!q||!q.text)return;const card=q.type==='B'?`Say this sentence: ${q.model}`:q.type==='W'?`Make a sentence with "${q.word}".`:q.text;const line=q.model&&q.type!=='B'?`${card} | ${q.model}`:card;L.push(line);S.crLearnSrc[line]=l;});}
-    if(L.length)S.qText=L.join('\n');if(B.length)S.bText=B.join('\n');S.qOrder=[];S.bOrder=[];S.bankSel=null;}
+    /* the order is drawn again only when the questions changed: a board refresh in the middle of a battle sends the same card again and must not repeat questions (2027-01-01) */
+    if(L.length&&S.qText!==L.join('\n')){S.qText=L.join('\n');S.qOrder=[];}if(B.length&&S.bText!==B.join('\n')){S.bText=B.join('\n');S.bOrder=[];}S.bankSel=null;}
   const studs=Array.isArray(init.students)?init.students:[];
   const grp=crGroups(init,studs);if(!grp&&S.crGrouped){S.teams=TEAM_DEFAULT.map(t=>({...t}));S.teamCount=2;Object.values(S.players).forEach(p=>{if(p.team>=2)p.team=p.team%2;});}S.crGrouped=!!grp;if(grp){while(S.teams.length<4)S.teams.push({...TEAM_DEFAULT[S.teams.length]});S.teamCount=Math.max(2,Math.min(4,grp.groups.length));grp.groups.slice(0,S.teamCount).forEach((g,i)=>{S.teams[i]={...S.teams[i],name:g.label,color:g.color||TEAM_DEFAULT[i].color};});}
   const counts=S.teams.slice(0,S.teamCount).map((_,i)=>Object.values(S.players).filter(p=>p.team===i).length);

@@ -397,6 +397,43 @@ const acted=(h,n)=>h.waitForFunction(n=>Object.keys(S.battle.acts).length>=n,n,{
     T('runner: the new student\'s answer is credited to the new student',coins==='k1:2 k2:1 k3:0',coins);
     tab=await tablet({id:'k2',name:'Ben'});T('runner: a board refresh / the same student again keeps the player',await who(tab)==='Ben'&&await tab.evaluate(()=>ST.s.players[ST.me].coins)===1);
     T('runner change-student: no page errors',w.errors.length===0,w.errors.join(' | ').slice(0,300));await w.close();}
+  // ---------- classroom runner: Setup team count without groups, board refresh during the battle (2027-01-01, before the 1/6 trial) ----------
+  {const w=await world();const bank=require('fs').readFileSync(require('path').join(__dirname,'..','..','bank','OD1.txt'),'utf8');const u1=bank.slice(bank.indexOf('## U1'),bank.indexOf('## U2')).split('\n').filter(l=>l.trim()&&!l.startsWith('//'));
+    const origin=w.BASE.replace(/\/index\.html$/,'');const parent=await w.mk('runner2',origin+'/__runner.html');
+    const kids='Amy Ben Cal Dan Eve Fay'.split(' ').map((n,i)=>({id:'r'+(i+1),name:n}));
+    const init=(sid,extra={})=>({type:'cr:init',screen:'board',session:{id:sid,className:'OD1B'},card:{id:'c2',title:'Grammar',minutes:15},teacher:{id:'t1',name:'T'},students:kids,questions:{level:1,series:'OD',lines:u1},points:{},...extra});
+    await parent.evaluate(()=>{document.body.innerHTML='';window.__inits={};window.onmessage=e=>{const m=e.data||{};const f=[...document.querySelectorAll('iframe')].find(f=>f.contentWindow===e.source);if(f&&m.type==='cr:hello'&&window.__inits[f.id])e.source.postMessage(window.__inits[f.id],'*');};});
+    const open=async(id,ini,url)=>{await parent.evaluate(({id,ini,url})=>{window.__inits[id]=ini;let f=document.getElementById(id);if(f)f.remove();f=document.createElement('iframe');f.id=id;f.style.cssText='width:1100px;height:800px';f.src=url;document.body.appendChild(f);},{id,ini,url});let fr;for(let i=0;i<40&&!fr;i++){await sleep(250);fr=parent.frames().find(f=>f.url().startsWith(url));}await fr.waitForFunction(()=>typeof S!=='undefined'&&CR.inRunner&&S.crSession&&!H.busy,null,{timeout:10000});await sleep(400);return fr;};
+    const teams=fr=>fr.evaluate(()=>[...Array(S.teamCount).keys()].map(i=>Object.values(S.players).filter(p=>p.team===i).map(p=>p.name).sort().join('+')).join(' | '));
+    const save3=async fr=>{await fr.click('[data-act="setup"]');await fr.click('[data-act="d-teams"][data-n="3"]');await fr.click('[data-act="d-save"]');await sleep(300);};
+    /* no groups from the runner: the teacher's 3 teams deal the students out */
+    let b=await open('b',init('s-nogroups'),origin+'/index.html?screen=board&mode=grammar');
+    T('runner, no groups: the game starts with 2 teams',await teams(b)==='Amy+Cal+Eve | Ben+Dan+Fay',await teams(b));
+    T('runner: ?mode=grammar opens Grammar on the board',await b.evaluate(()=>S.lt&&S.lt.cat==='grammar'));
+    await b.click('[data-act="lt-stop"]');await save3(b);
+    T('runner, no groups: Setup → 3 teams → Save spreads the students 2/2/2',await teams(b)==='Amy+Dan | Ben+Eve | Cal+Fay',await teams(b));
+    await b.click('[data-act="setup"]');await b.click('[data-act="d-teams"][data-n="4"]');await b.click('[data-act="d-save"]');await sleep(300);
+    T('runner, no groups: 4 teams → nobody is left in an empty team',await teams(b)==='Amy+Eve | Ben+Fay | Cal | Dan',await teams(b));
+    await b.click('[data-act="setup"]');await b.click('[data-act="d-scene"][data-k="space"]').catch(()=>{});await b.click('[data-act="d-save"]');await sleep(300);
+    T('runner, no groups: saving Setup without a new team count keeps everyone where they are',await teams(b)==='Amy+Eve | Ben+Fay | Cal | Dan',await teams(b));
+    /* board refresh during the battle: the card's activity stays closed, the question order stays */
+    await b.evaluate(()=>{S.talk=0;startBattle();});await until(b,()=>S.phase==='battle'&&!H.busy);await b.evaluate(()=>nextRound());await until(b,()=>!!S.battle.q&&!H.busy);
+    const before=await b.evaluate(()=>JSON.stringify({q:S.bOrder,p:S.bPtr,n:S.battle.q.text||S.battle.q.model}));
+    b=await open('b',init('s-nogroups'),origin+'/index.html?screen=board&mode=grammar');
+    const after=await b.evaluate(()=>JSON.stringify({q:S.bOrder,p:S.bPtr,n:S.battle.q.text||S.battle.q.model,ph:S.phase,lt:S.lt}));
+    T('runner: a board refresh in the battle does not reopen Learning Time',JSON.parse(after).ph==='battle'&&JSON.parse(after).lt===null,after.slice(0,160));
+    T('runner: a board refresh with the same card keeps the question order',JSON.parse(after).q.join()===JSON.parse(before).q.join()&&JSON.parse(after).p===JSON.parse(before).p&&JSON.parse(after).q.length>0,before.slice(0,120));
+    T('runner: the team count survives the refresh',await b.evaluate(()=>S.teamCount)===4);
+    await b.evaluate(()=>{endBattle();});await until(b,()=>S.phase==='end');b=await open('b',init('s-nogroups'),origin+'/index.html?screen=board&mode=grammar');
+    T('runner: a board refresh on the results screen does not reopen Learning Time',await b.evaluate(()=>S.phase==='end'&&S.lt===null));
+    /* a card with other questions still draws a new order */
+    const other=init('s-nogroups');other.questions={level:1,series:'OD',lines:bank.slice(bank.indexOf('## U2'),bank.indexOf('## U3')).split('\n').filter(l=>l.trim()&&!l.startsWith('//'))};
+    b=await open('b',other,origin+'/index.html?screen=board');T('runner: a card with other questions starts a new order',await b.evaluate(()=>S.bOrder.length===0&&/## U2/.test(S.crLines.join('\n'))));
+    /* groups from the runner: Setup does not move anyone */
+    const grouped=init('s-groups',{groups:[{id:'g1',name:'Group 1',students:['r1','r2','r3']},{id:'g2',name:'Group 2',students:['r4','r5','r6']}]});
+    b=await open('b',grouped,origin+'/index.html?screen=board');T('runner, 2 groups: 2 teams as the runner says',await teams(b)==='Amy+Ben+Cal | Dan+Eve+Fay',await teams(b));
+    await save3(b);T('runner, 2 groups: Setup → 3 teams keeps the groups (third team empty)',await teams(b)==='Amy+Ben+Cal | Dan+Eve+Fay | ',await teams(b));
+    T('runner Setup/refresh: no page errors',w.errors.length===0,w.errors.join(' | ').slice(0,300));await w.close();}
   // ---------- Sentence Builder: a second correct word order is right (2026-12-16 class, OD4 U5: one team was stuck for 10 minutes) ----------
   {const {w,host,studs}=await setup([['Amy'],['Ben']]);
     const fs=require('fs'),path=require('path');const bank=new Set();for(const l of ['OD1','OD2','OD3','OD4','OD5','MOONB','MOONA'])fs.readFileSync(path.join(__dirname,'..','..','bank',l+'.txt'),'utf8').split(/\r?\n/).forEach(x=>{const p=x.split('|').map(y=>y.trim());if((p[0]==='G'||p[0]==='B')&&p[1])bank.add(p[1]);});
