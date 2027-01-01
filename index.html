@@ -2520,6 +2520,8 @@ function doNewClass(){if(CR.inRunner)return;const o=S,d=H.ncDraft||{scene:o.scen
 /* fewer teams: the players of the removed teams go one by one to the smallest remaining team */
 function rebalanceTeams(){const ps=Object.values(S.players).sort((a,b)=>a.pid.localeCompare(b.pid,undefined,{numeric:true}));const n=Array(S.teamCount).fill(0);ps.forEach(p=>{if(p.team<S.teamCount)n[p.team]++;});
   ps.forEach(p=>{if(p.team>=S.teamCount){let t=0;for(let i=1;i<S.teamCount;i++)if(n[i]<n[t])t=i;p.team=t;n[t]++;}});}
+/* classroom runner without groups: students cannot pick a team on the tablet, so a new number of teams in Setup deals them out evenly (round robin in roster order; only in gather; with runner groups the groups decide) */
+function crSpreadTeams(){const ps=Object.values(S.players).sort((a,b)=>a.pid.localeCompare(b.pid,undefined,{numeric:true}));ps.forEach((p,i)=>{p.team=i%S.teamCount;});}
 function readSetupInputs(){const d=H.setupDraft;for(let i=0;i<d.teamCount;i++){const el=$('#tn'+i);if(el)d.teams[i].name=el.value.trim()||TEAM_DEFAULT[i].name;}const q=$('#qtext');if(q)d.qText=q.value;const b=$('#btext');if(b)d.bText=b.value;}
 function openBigQR(){$('#modal-root').innerHTML=`<div class="modal-bg" data-act="m-close"><div class="modal bigqr"><h2>Scan to join!</h2><div class="qr" id="bigqr"></div><div class="code">${esc(S.code)}</div><small style="color:var(--muted);word-break:break-all">${esc(joinURL())}</small><button class="btn primary" data-act="m-close">Close</button></div></div>`;makeQR($('#bigqr'),600);}
 function openAdd(){$('#modal-root').innerHTML=`<div class="modal-bg"><div class="modal" role="dialog" aria-label="Add a player"><h2>Add a player</h2><p style="margin:0;color:var(--muted)">For a student without a tablet. You can choose actions for them with the buttons in their row.</p>
@@ -2840,8 +2842,8 @@ function onHostClick(e){
     case 'd-min':readSetupInputs();H.setupDraft.battleMin=+b.dataset.n;renderSetup();break;
     case 'd-mode':readSetupInputs();H.setupDraft.mode=b.dataset.k;renderSetup();break;
     case 'd-tab3d':readSetupInputs();H.setupDraft.tab3d=b.dataset.v==='1';renderSetup();break;
-    case 'd-save':{readSetupInputs();const d=H.setupDraft;if(d.qText!==S.qText)S.qOrder=[];if(d.bText!==S.bText)S.bOrder=[];S.scene=d.scene;S.teamCount=d.teamCount;S.teams=d.teams;S.qText=d.qText;S.bText=d.bText;S.battleMin=d.battleMin;S.mode=d.mode==='fight'?'fight':'build';S.final=d.mode==='final';S.tab3d=!!d.tab3d;S.vox=d.vox!==false;
-      rebalanceTeams();log(`Welcome to ${SCENES[S.scene].name}!`);$('#modal-root').innerHTML='';changed();break;}
+    case 'd-save':{readSetupInputs();const d=H.setupDraft,tc0=S.teamCount;if(d.qText!==S.qText)S.qOrder=[];if(d.bText!==S.bText)S.bOrder=[];S.scene=d.scene;S.teamCount=d.teamCount;S.teams=d.teams;S.qText=d.qText;S.bText=d.bText;S.battleMin=d.battleMin;S.mode=d.mode==='fight'?'fight':'build';S.final=d.mode==='final';S.tab3d=!!d.tab3d;S.vox=d.vox!==false;
+      if(CR.inRunner&&!S.crGrouped&&S.phase==='gather'&&d.teamCount!==tc0)crSpreadTeams();else rebalanceTeams();log(`Welcome to ${SCENES[S.scene].name}!`);$('#modal-root').innerHTML='';changed();break;}
     case 'reset-game':case 'end-game':{const fromSetup=setupOpen();if(fromSetup)readSetupInputs();openEndGame();H.egFromSetup=fromSetup;if(fromSetup)H.ncDraft=H.setupDraft;break;}
     case 'eg-go':{if(H.busy){doEndGame();break;}const back=H.egFromSetup;H.egFromSetup=false;doEndGame();if(back&&H.setupDraft)renderSetup();break;}
     case 'new-game':openNewClass();break;
