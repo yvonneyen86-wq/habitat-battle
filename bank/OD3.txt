@@ -8,7 +8,7 @@ C | What do folk dancers wear in Turkey? | Folk dancers in Turkey wear colorful 
 G | How do the people feel at the soccer game? | The people at the game are very excited. | excited · people · game
 G | Is a long race tiring or boring? | A long race is very tiring. | tiring · long race
 G | How do you feel after a long race? | I feel very tired after a long race. | tired · feel · race
-G | What does Jay think about races? | Jay thinks that races are very boring. | boring · Jay · races
+G | What does Harry think about races? | Harry thinks that races are very boring. | boring · Harry · races
 V | Diwali is the ___ of lights in India. | festival
 V | A ___ is always a big celebration in Egypt. | wedding
 V | The first team to reach a ___ of 25 wins. | score
@@ -72,10 +72,10 @@ G | The people are excited.
 G | The game is exciting.
 G | Are you interested in soccer?
 G | Animals are very interesting.
-G | Jay thinks races are boring.
+G | Harry thinks races are boring.
 G | We are excited to go to the festival.
 # speak-write
-SP | A: Look at the two weddings. What is the same? | B: Everyone is {dancing} in both pictures. | A: What is different? | B: The colors of the dresses are different. | dancing / eating / smiling / singing / happy / outside
+SP | A: Look at the two weddings. What is the same? | B: I can see {flowers} in both pictures. | A: What is different? | B: The colors of the dresses are different. | flowers / a bride / a groom / men / women / happy people
 SW | {Last Saturday}, I went to {a fair} with my family. We {ate delicious food and played fun games}. It was {exciting}! | Write three sentences about a fun event you went to, using a time word and past tense verbs.
 ## U2 | The Red Rubber Ball | How do people have fun?
 # learn
@@ -371,7 +371,7 @@ G | What was Sarah doing yesterday afternoon?
 G | She was playing in the park.
 G | I was eating breakfast with my mom.
 # speak-write
-SP | A: Look. There are three {butterflies} in this picture. | B: Yes, I see. In this picture, there are only two. | A: What else is different? | B: The ladybug is red here, but it's green there. | butterflies / beetles / bees / crickets / grasshoppers / ladybugs
+SP | A: Look. There are two ladybugs in this picture. | B: Yes, I see. In this picture, there is only one. | A: What else is different? | B: Look at the {flower}. It's different, too! | flower / sun / bee / cricket
 SW | I see a {big green} {grasshopper}. It is {jumping in the thicket}. I wonder {how it sings}. | Write three short lines about an insect, with the size word before the color word.
 ## U6 | You Can Be a Poet | Why do people write poems?
 # learn
@@ -474,7 +474,7 @@ C | Is it better to measure time with the sun or with a clock? | The sun | A clo
 Z | Name three words for measuring time.
 S | Say what time it is now and what time it will be in ten hours.
 # words
-january | jan·u·ar·y | jan/u/ar/y | 📅
+January | Jan·u·ar·y | Jan/u/ar/y | ❄️
 second | sec·ond | sec/ond | ⏱️
 minute | min·ute | min/ute | ⏲️
 hour | hour | h/our | 🕐

@@ -1171,7 +1171,7 @@ G | Are we having fun?
 # speak-write
 SP | A: What are we doing? | B: You're playing instruments and walking. It's a {parade}! | A: Yes, that's right! | parade / concert / ballet / play / puppet show / circus
 SW | My favorite performance is a {concert}. Are the people {singing}? Yes, they are! | Write about your favorite kind of performance.
-## U17 | Living and Nonliving Things (partial) | What are living things?
+## U17 | Living and Nonliving Things | What are living things?
 # learn
 C | What can a living thing do? | A living thing can grow and change.
 C | What do living things need? | Living things need food, water, and air.
@@ -1205,6 +1205,8 @@ breathe | breathe | br/eathe | 🌬️
 move | move | m/ove | 🏃
 change | change | ch/ange | 🦋
 air | air | a/ir | 💨
+people | peo·ple | peo/ple | 👫
+plant | plant | pl/ant | 🪴
 bench | bench | b/ench | 🪑
 bush | bush | b/ush | 🌳
 statue | stat·ue | stat/ue | 🗽
