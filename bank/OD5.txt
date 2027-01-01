@@ -471,7 +471,7 @@ G | I'm meeting my friends at the pizza place tomorrow.
 # speak-write
 SP | A: Oh, no! {I missed the bus}. What should I do? | B: Why don't you ask your dad for help? | A: Good idea. Anything else? | B: You should tell your teacher what happened. | I missed the bus / My bicycle has a flat tire / I forgot my homework / I lost my key / I broke my skateboard / I'm late for school
 SW | Last week, I {drew a picture of a car}. Yesterday, I {felt very happy} because {my team won the game}. | Write three sentences about last week using past tense verbs like drew, felt, became, dug, gave, and lit.
-## U7 (partial) | Magdi and the Dolphin | How do animals communicate?
+## U7 | Magdi and the Dolphin | How do animals communicate?
 # learn
 C | What did Magdi see out of the window in the morning? | Magdi looked out of the window and saw clear blue skies.
 C | What did Magdi put on the hook of his fishing rod? | He put a piece of bread on the hook to attract fish.
@@ -625,7 +625,7 @@ G | How many words do you know?
 # speak-write
 SP | A: What did you learn about animals? | B: I learned that {honeybees communicate by dancing}. | A: What else did you learn? | B: I learned that hippos bellow to defend their territory. | honeybees communicate by dancing / hippos bellow underwater / rabbits thump their back paws / rattlesnakes shake their rattles / wolves growl and show their teeth / parrots imitate words
 SW | {Dolphins} are communicative animals. {They} use sounds and movement. Everybody {likes} dolphins. | Write three sentences about an animal, and make sure each pronoun and verb matches its noun.
-## U9 (partial) | Journey Back in Time: Ancient Civilizations | What do different cultures give to the world?
+## U9 | Journey Back in Time: Ancient Civilizations | What do different cultures give to the world?
 # learn
 C | What did the Mesopotamians invent five thousand years ago? | Five thousand years ago, the Mesopotamians invented a new type of sailboat.
 C | How did the people in Sumer tell a story? | They made pictures on clay tablets to tell a story.
@@ -698,14 +698,14 @@ G | Who did you see yesterday?
 # speak-write
 SP | A: What invention do you think is important? | B: I think the {compass} is a very important invention. | A: Who invented it? | B: It was invented a long time ago, and we still use it today. | compass / sailboat / paper / whiteboard / telephone / computer
 SW | {Madrid} ({the capital of Spain}) is a beautiful city. {Mr. Sonn} ({my math teacher}) lives near my house. | Write two sentences that use parentheses to give extra information.
-## U10 (partial) | Choco Choco Boom Boom! | What do different cultures give to the world?
+## U10 | Choco Choco Boom Boom! | What do different cultures give to the world?
 # learn
 C | How did Akiko travel to Brussels? | Akiko traveled to Brussels, the capital of Belgium, by train.
 C | What did Akiko spot on the roof of the palace? | She spotted a black, yellow, and red flag on the roof.
 C | Who invented pralines, and when? | Jean Neuhaus invented pralines in 1912 in Belgium.
 C | What did Jean and Akiko mix to make pralines? | They mixed butter, sugar, chocolate, and almonds, and ladled it into molds.
 G | Is there a chocolate store near the square? | Yes, there is one right down that street. | Yes · there is · down that street
-G | Has Akiko ever tasted Belgian chocolate before this trip? | No, she hasn't, but she has always wanted to. | No · she hasn't · always wanted to
+G | Has the praline taken Akiko back in time? | Yes, it has, and now she is in a strange kitchen. | Yes · it has · strange kitchen
 G | Did Akiko bite the praline exactly in half? | Yes, she did, and then everything went dark around her. | Yes · she did · went dark
 G | Does Akiko know the recipe for pralines now? | Yes, she does, because she made them with Jean. | Yes · she does · made them · Jean
 V | The air was full of ___ smells, creamy, nutty smells. | delicious

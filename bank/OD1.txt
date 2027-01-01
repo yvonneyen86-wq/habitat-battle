@@ -22,12 +22,12 @@ F | I is six years old. | I am six years old. / I'm six years old.
 F | My family are big. | My family is big.
 W | brother | Make a sentence with the word "brother".
 W | grandfather | Make a sentence with the word "grandfather".
-P | 👨‍👩‍👧‍👦🏠❤️ | Who is in this family? Tell us.
+P | 👩👨👧👦🏠❤️ | Who is in this family? Tell us.
 C | Is a big family better than a small family? | A big family | A small family
 Z | Name three family words.
 S | Introduce a friend. Say: This is my friend. He or she is ...
 # words
-family | fam·i·ly | fam/i/ly | 👨‍👩‍👧‍👦
+family | fam·i·ly | fam/i/ly | 👩👨👧👦
 mother | moth·er | moth/er | 👩
 father | fa·ther | fa/ther | 👨
 sister | sis·ter | sis/ter | 👧

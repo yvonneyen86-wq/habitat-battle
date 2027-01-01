@@ -474,7 +474,6 @@ C | Is it better to measure time with the sun or with a clock? | The sun | A clo
 Z | Name three words for measuring time.
 S | Say what time it is now and what time it will be in ten hours.
 # words
-January | Jan·u·ar·y | Jan/u/ar/y | ❄️
 second | sec·ond | sec/ond | ⏱️
 minute | min·ute | min/ute | ⏲️
 hour | hour | h/our | 🕐
