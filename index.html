@@ -2557,7 +2557,8 @@ function crHostSetup(){const init=CR.init;const sess=init.session||{};
   if(S.crSession!==sess.id){const wasG=S.crGrouped;S=newState({scene:S.scene,teamCount:wasG?2:S.teamCount,teams:wasG?TEAM_DEFAULT.map(t=>({...t})):S.teams,battleMin:(init.card&&init.card.minutes)||S.battleMin});S.crSession=sess.id;}
   S.showQR=false;
   const qs=init.questions&&Array.isArray(init.questions.lines)?init.questions.lines.map(String):null;
-  if(qs){S.crLines=qs;const{L,B}=crSplitLines(qs);S.crLearnSrc={};
+  const sameCard=!!qs&&Array.isArray(S.crLines)&&S.crLines.length===qs.length&&S.crLines.every((l,i)=>l===qs[i]);/* the same questions again (board refresh, same card): the teacher's 📚 choice, the text and the order stay (2027-01-01) */
+  if(qs&&!sameCard){S.crLines=qs;const{L,B}=crSplitLines(qs);S.crLearnSrc={};
     if(qs.some(l=>/^##\s/.test(String(l).trim()))&&(!B.length||!L.length)){try{const us=parseBankText(qs.join('\n'));/* phonics / exam units carry no # battle or # learn: build them like 📚 Textbook does */
       if(!B.length)us.forEach(u=>(u.battle.length?u.battle:(u.choice||[]).length||(u.cloze||[]).length?examBattle(u):phonBattle(u)).forEach(x=>B.push(x)));
       if(!L.length)us.forEach(u=>(u.learn.length?u.learn:(u.choice||[]).length||(u.cloze||[]).length?[]:phonLearn(u)).forEach(x=>L.push(x)));}catch(e){}}if(!L.length&&B.length){B.forEach(l=>{const q=parseQ(l);if(!q||!q.text)return;const card=q.type==='B'?`Say this sentence: ${q.model}`:q.type==='W'?`Make a sentence with "${q.word}".`:q.text;const line=q.model&&q.type!=='B'?`${card} | ${q.model}`:card;L.push(line);S.crLearnSrc[line]=l;});}

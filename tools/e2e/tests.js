@@ -416,7 +416,8 @@ const acted=(h,n)=>h.waitForFunction(n=>Object.keys(S.battle.acts).length>=n,n,{
     T('runner, no groups: 4 teams → nobody is left in an empty team',await teams(b)==='Amy+Eve | Ben+Fay | Cal | Dan',await teams(b));
     await b.click('[data-act="setup"]');await b.click('[data-act="d-scene"][data-k="space"]').catch(()=>{});await b.click('[data-act="d-save"]');await sleep(300);
     T('runner, no groups: saving Setup without a new team count keeps everyone where they are',await teams(b)==='Amy+Eve | Ben+Fay | Cal | Dan',await teams(b));
-    /* board refresh during the battle: the card's activity stays closed, the question order stays */
+    /* the teacher picks another unit with 📚 Textbook, then a board refresh during the battle: the card's activity stays closed, the teacher's questions and their order stay */
+    await useUnit(b,'OD1',2);T('runner: 📚 Textbook OD1 U2 replaces the card\'s questions',await b.evaluate(()=>JSON.stringify(S.bankSel)==='{"level":"OD1","units":[2]}'&&!/## U1 /.test(S.bText)&&/\| 2 · /.test('x')===false));
     await b.evaluate(()=>{S.talk=0;startBattle();});await until(b,()=>S.phase==='battle'&&!H.busy);await b.evaluate(()=>nextRound());await until(b,()=>!!S.battle.q&&!H.busy);
     const before=await b.evaluate(()=>JSON.stringify({q:S.bOrder,p:S.bPtr,n:S.battle.q.text||S.battle.q.model}));
     b=await open('b',init('s-nogroups'),origin+'/index.html?screen=board&mode=grammar');
@@ -424,11 +425,12 @@ const acted=(h,n)=>h.waitForFunction(n=>Object.keys(S.battle.acts).length>=n,n,{
     T('runner: a board refresh in the battle does not reopen Learning Time',JSON.parse(after).ph==='battle'&&JSON.parse(after).lt===null,after.slice(0,160));
     T('runner: a board refresh with the same card keeps the question order',JSON.parse(after).q.join()===JSON.parse(before).q.join()&&JSON.parse(after).p===JSON.parse(before).p&&JSON.parse(after).q.length>0,before.slice(0,120));
     T('runner: the team count survives the refresh',await b.evaluate(()=>S.teamCount)===4);
+    T('runner: the teacher\'s 📚 OD1 U2 choice survives the refresh (button and questions)',await b.evaluate(()=>JSON.stringify(S.bankSel)==='{"level":"OD1","units":[2]}'&&/OD1 U2/.test(document.querySelector('[data-act="bank"]').innerText)),await b.evaluate(()=>document.querySelector('[data-act="bank"]').innerText));
     await b.evaluate(()=>{endBattle();});await until(b,()=>S.phase==='end');b=await open('b',init('s-nogroups'),origin+'/index.html?screen=board&mode=grammar');
     T('runner: a board refresh on the results screen does not reopen Learning Time',await b.evaluate(()=>S.phase==='end'&&S.lt===null));
     /* a card with other questions still draws a new order */
-    const other=init('s-nogroups');other.questions={level:1,series:'OD',lines:bank.slice(bank.indexOf('## U2'),bank.indexOf('## U3')).split('\n').filter(l=>l.trim()&&!l.startsWith('//'))};
-    b=await open('b',other,origin+'/index.html?screen=board');T('runner: a card with other questions starts a new order',await b.evaluate(()=>S.bOrder.length===0&&/## U2/.test(S.crLines.join('\n'))));
+    const other=init('s-nogroups');other.questions={level:1,series:'OD',lines:bank.slice(bank.indexOf('## U3'),bank.indexOf('## U4')).split('\n').filter(l=>l.trim()&&!l.startsWith('//'))};
+    b=await open('b',other,origin+'/index.html?screen=board');T('runner: a card with other questions takes over and starts a new order',await b.evaluate(()=>S.bOrder.length===0&&S.bankSel===null&&/## U3/.test(S.crLines.join('\n'))&&S.bText===crSplitLines(S.crLines).B.join('\n')));
     /* groups from the runner: Setup does not move anyone */
     const grouped=init('s-groups',{groups:[{id:'g1',name:'Group 1',students:['r1','r2','r3']},{id:'g2',name:'Group 2',students:['r4','r5','r6']}]});
     b=await open('b',grouped,origin+'/index.html?screen=board');T('runner, 2 groups: 2 teams as the runner says',await teams(b)==='Amy+Ben+Cal | Dan+Eve+Fay',await teams(b));
